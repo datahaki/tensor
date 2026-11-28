@@ -55,8 +55,10 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
   public Tensor leverages() {
     if (Objects.nonNull(matrix))
       return Diagonal.of(matrix);
-    Int i = new Int();
+    //TODO check
+//    Slash.of(Tensor::dot, design, Transpose.of( d_pinv));
     // compute diagonal of dot product: design . d_pinv
+    Int i = new Int();
     return Slash.of(design, row -> row.dot(d_pinv.get(Tensor.ALL, i.getAndIncrement())));
   }
 

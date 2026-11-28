@@ -66,13 +66,14 @@ class IntList implements List<Integer>, RandomAccess, Serializable {
 
   @Override // from List
   public IntList subList(int fromIndex, int toIndex) {
-    if (fromIndex < 0) // asserts that 0 <= fromIndex
-      throw new IllegalArgumentException();
-    if (len < toIndex) // asserts that toIndex <= len
-      throw new IllegalArgumentException();
+    Objects.checkFromToIndex(fromIndex, toIndex, len);
+    // if (fromIndex < 0) // asserts that 0 <= fromIndex
+    // throw new IndexOutOfBoundsException();
+    // if (len < toIndex) // asserts that toIndex <= len
+    // throw new IndexOutOfBoundsException();
     int dif = Math.subtractExact(toIndex, fromIndex);
-    if (dif < 0) // asserts that fromIndex <= toIndex
-      throw new IllegalArgumentException();
+    // if (dif < 0) // asserts that fromIndex <= toIndex
+    // throw new IndexOutOfBoundsException();
     // implied: 0 <= fromIndex <= len
     // implied: fromIndex + dif <= len because fromIndex + toIndex - fromIndex <= len is toIndex <= len
     return new IntList(array, ofs + fromIndex, dif);
@@ -189,7 +190,8 @@ class IntList implements List<Integer>, RandomAccess, Serializable {
   @Override // from List
   public int hashCode() {
     int hashCode = 1;
-    for (int i = ofs; i < ofs + len; ++i)
+    int end = ofs + len;
+    for (int i = ofs; i < end; ++i)
       hashCode = 31 * hashCode + array[i];
     return hashCode;
   }
