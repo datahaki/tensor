@@ -59,7 +59,7 @@ public class SchurDecomposition implements Serializable {
   private final Scalar[][] pam;
 
   private SchurDecomposition(HessenbergDecomposition hessenbergDecomposition) {
-    zero = EqualsReduce.zero(hessenbergDecomposition.getH());
+    zero = EqualsReduce.A0.apply(hessenbergDecomposition.getH());
     hmt = ScalarArray.ofMatrix(hessenbergDecomposition.getH());
     pam = ScalarArray.ofMatrix(hessenbergDecomposition.getUnitary());
     // ---

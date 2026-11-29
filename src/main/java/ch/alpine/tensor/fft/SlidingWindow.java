@@ -65,7 +65,7 @@ public record SlidingWindow(Integer windowLength, Integer offset) implements Ser
     int highestOneBit = Integer.highestOneBit(windowLength);
     return windowLength == highestOneBit //
         ? t -> t
-        : PadRight.with(EqualsReduce.zero(vector), highestOneBit * 2);
+        : PadRight.with(EqualsReduce.A0.apply(vector), highestOneBit * 2);
   }
 
   /** @param vector

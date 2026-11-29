@@ -69,8 +69,8 @@ class InfluenceMatrixImplTest {
         String string = influenceMatrix.toString();
         assertTrue(string.startsWith("InfluenceMatrix["));
         SingularValueDecomposition svd = SingularValueDecomposition.of(design);
-        assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
-        assertEquals(EqualsReduce.zero(svd.values()), Quantity.of(0, "m"));
+        assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
+        assertEquals(EqualsReduce.A0.apply(svd.values()), Quantity.of(0, "m"));
       }
   }
 
@@ -106,7 +106,7 @@ class InfluenceMatrixImplTest {
     Distribution distribution = DiscreteUniformDistribution.of(-20, 20);
     Tensor design = RandomVariate.of(distribution, n, m);
     SingularValueDecomposition svd = SingularValueDecomposition.of(design);
-    assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
     assumeTrue(MatrixRank.of(design) == m);
     InfluenceMatrix influenceMatrix = Serialization.copy(InfluenceMatrix.of(design));
     assertInstanceOf(InfluenceMatrixImpl.class, influenceMatrix);
@@ -139,7 +139,7 @@ class InfluenceMatrixImplTest {
       assertTrue(string.startsWith("InfluenceMatrix["));
     }
     SingularValueDecomposition svd = SingularValueDecomposition.of(design);
-    assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
   }
 
   @Test

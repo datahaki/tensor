@@ -46,7 +46,7 @@ public record LagrangeMultiplier(int n, Tensor matrix) implements Serializable {
     int d = linear.length();
     Tensor matrix = ArrayFlatten.of(new Tensor[][] { //
         { square, ConjugateTranspose.of(linear) }, //
-        { linear, ConstantArray.of(EqualsReduce.zero(square), d, d) } });
+        { linear, ConstantArray.of(EqualsReduce.A0.apply(square), d, d) } });
     return new LagrangeMultiplier(n, matrix);
   }
 

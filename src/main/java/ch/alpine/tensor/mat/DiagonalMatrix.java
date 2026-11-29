@@ -21,7 +21,7 @@ public enum DiagonalMatrix {
    * @return sparse diagonal matrix with vector as diagonal
    * @throws Exception if given vector is empty or a {@link Scalar} */
   public static Tensor sparse(Tensor vector) {
-    Scalar zero = EqualsReduce.zero(vector);
+    Scalar zero = EqualsReduce.A0.apply(vector);
     int n = vector.length();
     Tensor tensor = SparseArray.of(zero, n, n);
     IntStream.range(0, n).forEach(i -> tensor.set(vector.Get(i), i, i));

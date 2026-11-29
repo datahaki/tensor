@@ -25,7 +25,7 @@ public class ArrayPad {
    * @param post number of zeros to be appended for each dimension of tensor
    * @return tensor padded with zeros */
   public static Tensor of(Tensor tensor, List<Integer> ante, List<Integer> post) {
-    return of(tensor, EqualsReduce.zero(tensor), ante, post);
+    return of(tensor, EqualsReduce.A0.apply(tensor), ante, post);
   }
 
   /** @param tensor

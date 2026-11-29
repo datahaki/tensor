@@ -37,20 +37,20 @@ public enum SingularValueDecompositionWrap {
       assertTrue(Unprotect.isUnitUnique(init.u));
       assertTrue(Unprotect.isUnitUnique(init.v));
       assertEquals( //
-          EqualsReduce.zero(init.w), //
-          EqualsReduce.zero(init.r));
+          EqualsReduce.A0.apply(init.w), //
+          EqualsReduce.A0.apply(init.r));
     }
-    Unit unit = QuantityUnit.of(EqualsReduce.zero(matrix));
+    Unit unit = QuantityUnit.of(EqualsReduce.A0.apply(matrix));
     List<Integer> dims = Dimensions.of(matrix);
     int N = dims.get(1);
     final Tensor U = svd.getU();
-    assertEquals(EqualsReduce.zero(U), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(U), RealScalar.ZERO);
     assertEquals(dims, Dimensions.of(U));
     final Tensor w = svd.values();
-    Unit unitUnique = QuantityUnit.of(EqualsReduce.zero(w));
+    Unit unitUnique = QuantityUnit.of(EqualsReduce.A0.apply(w));
     assertEquals(unit, unitUnique);
     final Tensor V = svd.getV();
-    assertEquals(EqualsReduce.zero(V), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(V), RealScalar.ZERO);
     Tensor W = DiagonalMatrix.sparse(w);
     Tolerance.CHOP.requireClose(Transpose.of(U).dot(U), IdentityMatrix.of(N));
     Tolerance.CHOP.requireClose(MatrixDotTranspose.of(V, V), IdentityMatrix.of(N));

@@ -68,7 +68,7 @@ class InfluenceMatrixSvdTest {
       Tensor design = m1.dot(m2);
       ExactTensorQ.require(design);
       SingularValueDecomposition svd = SingularValueDecomposition.of(design);
-      assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
+      assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
       InfluenceMatrix influenceMatrix = InfluenceMatrix.of(design);
       InfluenceMatrixQ.INSTANCE.require(influenceMatrix.matrix());
       influenceMatrix.residualMaker();

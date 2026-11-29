@@ -43,7 +43,7 @@ class Init {
       throw new IllegalArgumentException("rows=" + matrix.length() + " cols=" + cols);
     // ---
     u = matrix.copy();
-    w = Array.same(EqualsReduce.zero(matrix), cols);
+    w = Array.same(EqualsReduce.A0.apply(matrix), cols);
     r = w.copy();
     // ---
     for (int i = 0; i < cols; ++i) {

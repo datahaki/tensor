@@ -22,28 +22,28 @@ import ch.alpine.tensor.qty.Quantity;
 class EqualsReduceTest {
   @Test
   void testNumeric() {
-    assertInstanceOf(Rational.class, EqualsReduce.zero(Tensors.fromString("{0,0.0,0.0,0}")));
-    assertInstanceOf(Rational.class, EqualsReduce.zero(Tensors.fromString("{0,0,0.0,0}")));
-    assertInstanceOf(Rational.class, EqualsReduce.zero(Tensors.fromString("{0,0,0,0}")));
+    assertInstanceOf(Rational.class, EqualsReduce.A0.apply(Tensors.fromString("{0,0.0,0.0,0}")));
+    assertInstanceOf(Rational.class, EqualsReduce.A0.apply(Tensors.fromString("{0,0,0.0,0}")));
+    assertInstanceOf(Rational.class, EqualsReduce.A0.apply(Tensors.fromString("{0,0,0,0}")));
   }
 
   @Test
   void testGetUnitUnique() {
-    assertEquals(EqualsReduce.zero(Range.of(1, 10)), RealScalar.ZERO);
-    assertEquals(EqualsReduce.zero(Tensors.vector(2, 3, 4)), RealScalar.ZERO);
-    assertEquals(EqualsReduce.zero(Tensors.fromString("{{1[m],2+I[m],3[m]}}")), Quantity.of(0, "m"));
-    assertEquals(EqualsReduce.zero(DiagonalMatrix.of(3, Quantity.of(1, "s^2*m^-1"))), Quantity.of(0, "s^2*m^-1"));
+    assertEquals(EqualsReduce.A0.apply(Range.of(1, 10)), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(Tensors.vector(2, 3, 4)), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(Tensors.fromString("{{1[m],2+I[m],3[m]}}")), Quantity.of(0, "m"));
+    assertEquals(EqualsReduce.A0.apply(DiagonalMatrix.of(3, Quantity.of(1, "s^2*m^-1"))), Quantity.of(0, "s^2*m^-1"));
   }
 
   @Test
   void testOne() {
-    assertEquals(EqualsReduce.one(Tensors.fromString("{2,2.1,3[m],2+I}")), RealScalar.ONE);
+    assertEquals(EqualsReduce.M1.apply(Tensors.fromString("{2,2.1,3[m],2+I}")), RealScalar.ONE);
     GaussScalar gs1 = GaussScalar.of(1, 5);
     GaussScalar gs2 = GaussScalar.of(2, 5);
-    assertEquals(EqualsReduce.one(Tensors.of(gs1, gs2)), gs1);
+    assertEquals(EqualsReduce.M1.apply(Tensors.of(gs1, gs2)), gs1);
     GaussScalar gs3 = GaussScalar.of(2, 7);
-    assertThrows(Exception.class, () -> EqualsReduce.one(Tensors.of(gs1, gs3)));
-    assertThrows(Exception.class, () -> EqualsReduce.one(Tensors.of(gs1, Pi.VALUE)));
+    assertThrows(Exception.class, () -> EqualsReduce.M1.apply(Tensors.of(gs1, gs3)));
+    assertThrows(Exception.class, () -> EqualsReduce.M1.apply(Tensors.of(gs1, Pi.VALUE)));
   }
   // @Test
   // void testFailUnique() {
@@ -53,13 +53,13 @@ class EqualsReduceTest {
 
   @Test
   void testGetUnitUniqueFail1() {
-    assertThrows(Exception.class, () -> EqualsReduce.zero(Tensors.fromString("{{1[m],2[s],3[m]}}")));
+    assertThrows(Exception.class, () -> EqualsReduce.A0.apply(Tensors.fromString("{{1[m],2[s],3[m]}}")));
   }
 
   @Test
   void testGetUnitUniqueFail2() {
     Tensor tensor = Tensors.fromString("{1[m], 2[s]}");
     assertFalse(StringScalarQ.any(tensor));
-    assertThrows(Exception.class, () -> EqualsReduce.zero(tensor));
+    assertThrows(Exception.class, () -> EqualsReduce.A0.apply(tensor));
   }
 }

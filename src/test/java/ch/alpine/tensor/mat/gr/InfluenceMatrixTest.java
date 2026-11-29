@@ -246,8 +246,8 @@ class InfluenceMatrixTest {
   void testZeroQuantity() {
     Tensor design = ConstantArray.of(Quantity.of(0, "m"), 4, 3);
     SingularValueDecomposition svd = SingularValueDecompositionWrap.of(design);
-    assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
-    assertEquals(EqualsReduce.zero(svd.values()), Quantity.of(0, "m"));
+    assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(svd.values()), Quantity.of(0, "m"));
     InfluenceMatrix influenceMatrix = InfluenceMatrix.of(design);
     Tensor matrix = SymmetricMatrixQ.INSTANCE.require(influenceMatrix.matrix());
     ExactTensorQ.require(matrix);
@@ -265,8 +265,8 @@ class InfluenceMatrixTest {
     Tensor matrix = SymmetricMatrixQ.INSTANCE.require(influenceMatrix.matrix());
     assertEquals(matrix, Array.zeros(4, 4));
     SingularValueDecomposition svd = SingularValueDecompositionWrap.of(design);
-    assertEquals(EqualsReduce.zero(svd.getU()), RealScalar.ZERO);
-    assertEquals(EqualsReduce.zero(svd.values()), Quantity.of(0, "m"));
+    assertEquals(EqualsReduce.A0.apply(svd.getU()), RealScalar.ZERO);
+    assertEquals(EqualsReduce.A0.apply(svd.values()), Quantity.of(0, "m"));
   }
 
   @Test

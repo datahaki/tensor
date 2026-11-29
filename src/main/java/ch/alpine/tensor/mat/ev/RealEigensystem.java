@@ -54,7 +54,7 @@ public class RealEigensystem implements Serializable {
   private final Scalar[] eigenvalues;
 
   public RealEigensystem(Tensor matrix) {
-    zero = EqualsReduce.zero(matrix);
+    zero = EqualsReduce.A0.apply(matrix);
     SchurDecomposition schurDecomposition = SchurDecomposition.of(matrix);
     final int n = matrix.length();
     eigenvalues = ScalarArray.ofVector(Array.zeros(n));

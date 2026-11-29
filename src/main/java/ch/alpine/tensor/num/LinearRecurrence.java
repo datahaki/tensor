@@ -28,7 +28,7 @@ public class LinearRecurrence implements Serializable {
     this.reverse = Reverse.of(VectorQ.require(kernel));
     n = reverse.length();
     this.init = VectorQ.requireLength(init, n);
-    matrix = Array.same(EqualsReduce.zero(reverse), n, n);
+    matrix = Array.same(EqualsReduce.A0.apply(reverse), n, n);
     last = n - 1;
     matrix.set(reverse, last);
     Scalar one = reverse.Get(0).one();

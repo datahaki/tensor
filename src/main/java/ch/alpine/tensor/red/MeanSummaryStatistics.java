@@ -39,7 +39,7 @@ public class MeanSummaryStatistics implements Consumer<Tensor> {
   @Override // from Consumer
   public void accept(Tensor tensor) {
     if (isEmpty()) {
-      cnt = EqualsReduce.one(tensor);
+      cnt = EqualsReduce.M1.apply(tensor);
       avg = tensor.copy();
     } else {
       cnt = cnt.add(cnt.one());

@@ -29,7 +29,7 @@ abstract class HungarianAlgorithmGraph implements BipartiteMatching, Serializabl
     rows = Integers.requirePositive(_matrix.length());
     cols = Unprotect.dimension1(_matrix);
     int dim = Math.max(rows, cols);
-    Tensor normal = PadRight.with(EqualsReduce.zero(_matrix), dim, dim).apply(rows <= cols //
+    Tensor normal = PadRight.with(EqualsReduce.A0.apply(_matrix), dim, dim).apply(rows <= cols //
         ? _matrix
         : Transpose.of(_matrix));
     matrix = ScalarArray.ofMatrix(normal);

@@ -138,7 +138,7 @@ public enum FourierDCT implements DiscreteFourierTransform {
   static Tensor raw2(Tensor vector) {
     int n = vector.length();
     int tail = n * 4;
-    Tensor tensor = Array.same(EqualsReduce.zero(vector), tail);
+    Tensor tensor = Array.same(EqualsReduce.A0.apply(vector), tail);
     int head = -1;
     ++tail;
     for (Tensor scalar : vector) {
@@ -153,7 +153,7 @@ public enum FourierDCT implements DiscreteFourierTransform {
   @PackageTestAccess
   static Tensor raw3(Tensor vector) {
     int n = vector.length();
-    Tensor tensor = Join.of(vector, Array.same(EqualsReduce.zero(vector), 1), Reverse.of(Drop.head(vector, 1).negate()));
+    Tensor tensor = Join.of(vector, Array.same(EqualsReduce.A0.apply(vector), 1), Reverse.of(Drop.head(vector, 1).negate()));
     Tensor result = Fourier.INVERSE.transform(Join.of(tensor, tensor.negate()));
     return Tensors.vector(i -> result.Get(i + i + 1), n);
   }
