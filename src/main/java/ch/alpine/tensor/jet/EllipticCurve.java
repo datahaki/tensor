@@ -1,4 +1,4 @@
-// code by jph
+// code by jph, gemini
 // https://de.wikipedia.org/wiki/Elliptische_Kurve
 package ch.alpine.tensor.jet;
 
@@ -64,15 +64,15 @@ public class EllipticCurve extends ZeroDefectArrayQ implements GroupInterface<Te
    * @return */
   public static EllipticCurve montgomery(Scalar A, Scalar B) {
     Scalar one = A.one();
-    Scalar A2 = A.multiply(A);
-    Scalar B2 = B.multiply(B);
-    Scalar P03 = Scalars.add().raise(one, 3);
-    Scalar P02 = Scalars.add().raise(one, 2);
-    Scalar P09 = Scalars.add().raise(one, 9);
-    Scalar P27 = Scalars.add().raise(one, 27);
-    return of( //
-        P03.subtract(A2).divide(P03.multiply(B2)), //
-        Times.of(P02, A2, A).subtract(P09.multiply(A)).divide(Times.of(P27, B2, B)));
+    Scalar a2 = A.multiply(A);
+    Scalar a3 = a2.multiply(A);
+    Scalar p02 = Scalars.add().raise(one, 2);
+    Scalar p03 = Scalars.add().raise(one, 3);
+    Scalar p09 = Scalars.add().raise(one, 9);
+    Scalar p27 = Scalars.add().raise(one, 27);
+    Scalar a = p03.subtract(a2).divide(p03);
+    Scalar b = p02.multiply(a3).subtract(p09.multiply(A)).multiply(B).divide(p27);
+    return of(a, b);
   }
 
   public static boolean isNeutral(Tensor p) {
@@ -129,11 +129,18 @@ public class EllipticCurve extends ZeroDefectArrayQ implements GroupInterface<Te
     return raise(p, BigInteger.valueOf(exponent));
   }
 
-  /** Quote from Wikipedia:
-   * The real graph of a non-singular curve has two components if its
-   * discriminant is positive, and one component if it is negative.
-   * 
-   * @return */
+  /** Computes the standard Weierstrass discriminant
+   *
+   * <pre>
+   * discriminant = -16 * (4 * a^3 + 27 * b^2)
+   * </pre>
+   *
+   * <p>A curve is non-singular when the discriminant is non-zero (assuming
+   * characteristic different from 2 and 3). For a non-singular curve over the
+   * reals, the graph has two connected components when the discriminant is
+   * positive, and one connected component when it is negative.
+   *
+   * @return discriminant of the curve */
   public Scalar discriminant() {
     return discriminant;
   }

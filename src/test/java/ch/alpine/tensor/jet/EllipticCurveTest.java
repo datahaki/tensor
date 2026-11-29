@@ -15,6 +15,7 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import ch.alpine.tensor.RealScalar;
@@ -386,6 +387,15 @@ class EllipticCurveTest {
     Map<Tensor, Long> map = Tally.of(Flatten.stream(matrix, 1));
     assertEquals(map.size(), 46 * 47 / 2);
     // System.out.println(ellipticCurve.polynomial());
+  }
+
+  @ParameterizedTest
+  @CsvSource({ "0, 2, -64", "1, 2, -1216/9", "-1, 3, -7568/27" })
+  void testMontgomeryDiscriminant(String aStr, String bStr, String expectedDiscStr) {
+    Scalar A = Scalars.fromString(aStr);
+    Scalar B = Scalars.fromString(bStr);
+    EllipticCurve curve = EllipticCurve.montgomery(A, B);
+    assertEquals(Scalars.fromString(expectedDiscStr), curve.discriminant());
   }
 
   @Test
