@@ -5,6 +5,8 @@ import java.io.Serializable;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Dimensions;
+import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.ScalarTensorFunction;
@@ -49,7 +51,9 @@ public class BSplineInterpolation extends AbstractInterpolation implements Seria
   private BSplineInterpolation(int degree, Tensor control) {
     this.degree = degree;
     scalarTensorFunction = BSplineFunctionString.of(degree, solve(degree, control));
-    cbb = CoordinateBoundingBox.of(Clips.positive(control.length() - 1));
+    cbb = CoordinateBoundingBox.of(Dimensions.of(control).stream() //
+        .map(i -> i - 1) //
+        .map(Clips::positive));
   }
 
   @Override // from Interpolation
@@ -58,7 +62,7 @@ public class BSplineInterpolation extends AbstractInterpolation implements Seria
     // TODO IMPL SERIOUS can be improved by truncating data to a neighborhood
     return index.length() == 1 //
         ? interp
-        : of(degree, interp).get(Tensor.of(index.stream().skip(1), index.length() - 1));
+        : of(degree, interp).get(Drop.head(index, 1));
   }
 
   @Override // from Interpolation
@@ -68,7 +72,6 @@ public class BSplineInterpolation extends AbstractInterpolation implements Seria
 
   @Override
   public CoordinateBoundingBox domain() {
-    // TODO not sure, but for sure add tests
     return cbb;
   }
 }

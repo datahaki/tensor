@@ -19,6 +19,7 @@ public class MappedInterpolation extends AbstractInterpolation implements Serial
    * @param function non-null
    * @return
    * @throws Exception if given tensor is null */
+  // FIXME the function is require to output Integer values! this is not reflected in the type SUO
   public static Interpolation of(Tensor tensor, ScalarUnaryOperator function) {
     return new MappedInterpolation(tensor, Objects.requireNonNull(function));
   }

@@ -18,6 +18,7 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.io.Import;
 import ch.alpine.tensor.lie.LeviCivitaTensor;
 import ch.alpine.tensor.mat.Tolerance;
+import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
@@ -27,6 +28,17 @@ import ch.alpine.tensor.sca.Clips;
 import test.wrap.InterpolationQ;
 
 class LanczosInterpolationTest {
+  @Test
+  void testSingle() {
+    Tensor vector = Tensors.of(Pi.VALUE);
+    Interpolation interpolation = LanczosInterpolation.of(vector, 3);
+    Scalar scalar = interpolation.Get(Tensors.vector(0));
+    Chop._14.requireClose(vector.Get(0), scalar);
+    // for some reason this ...
+    // Scalar get = interpolation.Get(Tensors.vector(0.1));
+    // IO.println(get);
+  }
+
   @Test
   void testVector() {
     Tensor vector = Tensors.vector(-1, 0, 3, 2, 0, -4, 2);

@@ -12,7 +12,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Collector;
 
-import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.MathematicaFormat;
@@ -66,15 +65,19 @@ public class MeanSummaryStatistics implements Consumer<Tensor> {
     return this;
   }
 
-  /** @return average of scalars in stream or null if stream is empty
-   * @throws Exception if scalar type does not support division by {@link RealScalar} */
+  /** @return average of tensors in stream or empty if stream is empty */
   public Optional<Tensor> getMean() {
     return Optional.ofNullable(avg).map(Tensor::copy);
   }
 
+  /** @return may be null */
+  public Scalar getMeanScalar() {
+    return (Scalar) avg;
+  }
+
   @Override // from Object
   public String toString() {
-    return MathematicaFormat.concise("MeanSummaryStatistics", getMean());
+    return MathematicaFormat.concise("MeanSummaryStatistics", avg);
   }
 
   enum MeanSummaryStatisticsCollector implements //

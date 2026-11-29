@@ -28,7 +28,7 @@ enum MathematicaForm {
   MathematicaForm() {
     Set<String> block = ResourceData.properties("ch/alpine/tensor/qty/si.properties").stringPropertyNames();
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/names.properties");
-    for (String key : properties.stringPropertyNames()) {
+    for (String key : properties.stringPropertyNames())
       if (key.charAt(0) == UnitSystemInflator.INFLATOR) {
         String value = properties.getProperty(key);
         key = key.substring(1);
@@ -39,7 +39,6 @@ enum MathematicaForm {
         }
       } else
         map.put(key, properties.getProperty(key));
-    }
   }
 
   private void set(String key, String value) {

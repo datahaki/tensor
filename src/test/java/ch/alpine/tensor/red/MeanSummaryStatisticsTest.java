@@ -1,20 +1,29 @@
 // code by jph
 package ch.alpine.tensor.red;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.qty.DateTime;
 
 class MeanSummaryStatisticsTest {
   @Test
   void test() {
-    MeanSummaryStatistics meanSummaryStatistics = new MeanSummaryStatistics();
-    meanSummaryStatistics.accept(DateTime.of(1234, 11, 3, 12, 23));
-    meanSummaryStatistics.accept(DateTime.of(1834, 10, 3, 12, 23));
-    Tensor mean = meanSummaryStatistics.getMean().orElseThrow();
+    MeanSummaryStatistics mss = new MeanSummaryStatistics();
+    assertNull(mss.getMeanScalar());
+    mss.toString();
+    Scalar in = DateTime.of(1234, 11, 3, 12, 23);
+    mss.accept(in);
+    assertEquals(in, mss.getMeanScalar());
+    mss.toString();
+    mss.accept(DateTime.of(1834, 10, 3, 12, 23));
+    mss.toString();
+    Tensor mean = mss.getMean().orElseThrow();
     assertInstanceOf(DateTime.class, mean);
   }
 

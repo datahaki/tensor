@@ -50,7 +50,9 @@ public class LanczosInterpolation extends AbstractInterpolation implements Seria
   private LanczosInterpolation(Tensor tensor, LanczosKernel lanczosKernel) {
     this.tensor = Objects.requireNonNull(tensor);
     this.lanczosKernel = lanczosKernel;
-    cbb = CoordinateBoundingBox.of(Dimensions.of(tensor).stream().map(Clips::positive));
+    cbb = CoordinateBoundingBox.of(Dimensions.of(tensor).stream() //
+        .map(i -> i - 1) //
+        .map(Clips::positive));
   }
 
   @Override // from Interpolation
@@ -91,7 +93,8 @@ public class LanczosInterpolation extends AbstractInterpolation implements Seria
     int center = Floor.intValueExact(index);
     return IntStream.range(center - lanczosKernel.semi() + 1, center + lanczosKernel.semi()) //
         .mapToObj(count -> flow(tensor, count, index)) //
-        .reduce(Tensor::add).orElseThrow();
+        .reduce(Tensor::add) //
+        .orElseThrow();
   }
 
   private Tensor flow(Tensor tensor, int count, Scalar value) {

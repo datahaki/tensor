@@ -6,6 +6,7 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
 
 // TODO name is not ideal
+// TODO make code similar to AffineAppend
 public enum EqualsReduce {
   ;
   /** @param tensor
