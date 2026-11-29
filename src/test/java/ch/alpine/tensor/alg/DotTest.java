@@ -1,8 +1,10 @@
 // code by jph
 package ch.alpine.tensor.alg;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Arrays;
@@ -205,5 +207,46 @@ class DotTest {
   @Test
   void testDot0Fail() {
     assertThrows(ArrayIndexOutOfBoundsException.class, Dot::of);
+  }
+
+  // ---
+  // test by gemini:
+  @Test
+  void testSingleTensorReturnsCopy() {
+    Tensor a = Tensors.fromString("{{1,2},{3,4}}");
+    Tensor copy = Dot.of(a);
+    assertAll(() -> assertEquals(a, copy), () -> assertNotSame(a, copy));
+  }
+
+  @Test
+  void testEmptyArrayThrows() {
+    assertThrows(Exception.class, Dot::of);
+    assertThrows(Exception.class, Dot::new);
+  }
+
+  @Test
+  void testRankOneVectorDotAndContractionCount() {
+    Tensor left = Tensors.fromString("{2,3}");
+    Tensor right = Tensors.fromString("{4,5}");
+    Dot dot = new Dot(left, right);
+    assertAll(() -> assertEquals(RealScalar.of(23), Dot.of(left, right)), () -> assertEquals(RealScalar.of(23), dot.product()),
+        () -> assertEquals(0, dot.multiplications()), () -> assertEquals(List.of(), dot.dimensions()));
+  }
+
+  @Test
+  void testRankOneTensorWithMatrix() {
+    Tensor vector = Tensors.fromString("{1,2}");
+    Tensor matrix = Tensors.fromString("{{3,4,5},{6,7,8}}");
+    Dot dot = new Dot(vector, matrix);
+    assertAll(() -> assertEquals(Tensors.fromString("{15,18,21}"), dot.product()), () -> assertEquals(0, dot.multiplications()),
+        () -> assertEquals(List.of(3), dot.dimensions()));
+  }
+
+  @Test
+  void testMismatchedDimensionsThrow() {
+    Tensor m2x2 = Tensors.fromString("{{1,2},{3,4}}");
+    Tensor m3x3 = Tensors.fromString("{{1,2,3},{4,5,6},{7,8,9}}");
+    assertAll(() -> assertThrows(Exception.class, () -> Dot.of(m2x2, m3x3)),
+        () -> assertThrows(Exception.class, () -> Dot.combine(List.of(2, 2), List.of(3, 3))));
   }
 }
