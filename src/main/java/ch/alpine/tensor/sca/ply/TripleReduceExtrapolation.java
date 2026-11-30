@@ -59,7 +59,9 @@ public abstract class TripleReduceExtrapolation implements TensorUnaryOperator {
    * @return */
   protected abstract Tensor reduce(Tensor p, Tensor q, Tensor r);
 
-  /** @param sequence of length 0, 1, or 2
+  /** fallback because 3 elements are needed for reduce(...)
+   * 
+   * @param sequence of length 0, 1, or 2
    * @return */
   protected abstract Tensor petite(Tensor sequence);
 }

@@ -183,6 +183,7 @@ public enum MathematicaFormat {
    * @param objects
    * @return */
   public static String concise(String string, Object... objects) {
+    // TODO also truncate other string
     return Arrays.stream(objects) //
         .map(object -> object instanceof Tensor tensor //
             ? MathematicaFormat.format(tensor)

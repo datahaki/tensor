@@ -26,6 +26,11 @@ class DoubleScalarTest {
   }
 
   @Test
+  void testParse() {
+    assertEquals(Scalars.fromString("1E-10"), RealScalar.of(1.0e-10));
+  }
+
+  @Test
   void testAdd() {
     RealScalar.ZERO.hashCode();
     Tensor a = DoubleScalar.of(1.23);

@@ -9,8 +9,8 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.TensorRank;
 import ch.alpine.tensor.alg.Transpose;
@@ -32,8 +32,9 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
     @Override
     protected Tensor petite(Tensor matrix) {
       // function invoked if matrix has length 0, 1, or 2
-      // TODO could be improved
-      return matrix.maps(Scalar::zero);
+      return matrix.length() == 2 //
+          ? ConstantArray.of(matrix.get(1).subtract(matrix.get(0)), 2)
+          : matrix.maps(Scalar::zero);
     }
   };
 
@@ -49,11 +50,11 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
   }
 
   public Tensor array() {
-    return Transpose.of(Tensors.of(dx, dy), sigma());
+    return Transpose.of(Unprotect.byRef(dx, dy), sigma());
   }
 
   public Tensor cross() {
-    return Transpose.of(Tensors.of(dy.negate(), dx), sigma());
+    return Transpose.of(Unprotect.byRef(dy.negate(), dx), sigma());
   }
 
   public Tensor Get(int i, int j) {

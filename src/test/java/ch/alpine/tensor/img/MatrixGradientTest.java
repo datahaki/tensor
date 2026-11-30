@@ -28,6 +28,22 @@ class MatrixGradientTest {
     assertEquals(list.get(2), 2);
   }
 
+  @Test
+  void testHilbert2a() {
+    Tensor matrix = HilbertMatrix.of(2, 5);
+    MatrixGradient matrixGradient = MatrixGradient.of(matrix);
+    assertEquals(Dimensions.of(matrix), Dimensions.of(matrixGradient.dx()));
+    assertEquals(Dimensions.of(matrix), Dimensions.of(matrixGradient.dy()));
+  }
+
+  @Test
+  void testHilbert2b() {
+    Tensor matrix = HilbertMatrix.of(5, 2);
+    MatrixGradient matrixGradient = MatrixGradient.of(matrix);
+    assertEquals(Dimensions.of(matrix), Dimensions.of(matrixGradient.dx()));
+    assertEquals(Dimensions.of(matrix), Dimensions.of(matrixGradient.dy()));
+  }
+
   @RepeatedTest(7)
   void testSmall(RepetitionInfo repetitionInfo) {
     int k = repetitionInfo.getCurrentRepetition();
