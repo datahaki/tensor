@@ -70,7 +70,9 @@ public enum VectorQ {
       return tensor;
     throw new Throw(tensor, length);
   }
-  
+
+  /** @param length non-negative
+   * @return */
   public static TensorUnaryOperator requireLength(int length) {
     Integers.requirePositiveOrZero(length);
     return tensor -> requireLength(tensor, length);

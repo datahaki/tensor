@@ -1,10 +1,13 @@
 // code by jph
 package ch.alpine.tensor.alg;
 
-import java.util.stream.Gatherers;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.TensorBinaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ScalarQ;
@@ -22,12 +25,16 @@ import ch.alpine.tensor.chq.ScalarQ;
 public record AdjacentReduce(TensorBinaryOperator reduce) implements TensorUnaryOperator {
   @Override
   public Tensor apply(Tensor tensor) {
-    if (tensor.length() <= 1) {
+    int result = tensor.length() - 1;
+    if (result < 1) {
       ScalarQ.thenThrow(tensor);
       return Tensors.empty();
     }
-    return Tensor.of(tensor.stream() //
-        .gather(Gatherers.windowSliding(2)) //
-        .map(list -> reduce.apply(list.get(0), list.get(1))), tensor.length() - 1);
+    Iterator<Tensor> iterator = tensor.iterator();
+    Tensor prev = iterator.next();
+    List<Tensor> list = new ArrayList<>(result);
+    while (iterator.hasNext())
+      list.add(reduce.apply(prev, prev = iterator.next()));
+    return Unprotect.using(list);
   }
 }

@@ -64,5 +64,4 @@ enum RootsExplicit implements TensorUnaryOperator {
       return new RootsDegree4(coeffs).roots();
     }
   }
-
 }

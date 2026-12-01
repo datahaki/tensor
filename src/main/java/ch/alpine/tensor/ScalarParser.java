@@ -28,8 +28,12 @@ enum ScalarParser {
   /** suffix that is appended to imaginary part of {@link Complex} in function toString() */
   private static final String I_SYMBOL = "I";
 
-  private static boolean isNotE(char chr) {
-    return chr != 'e' && chr != 'E';
+  /** relevant for expressions like 1.0e-3, 3.1E-4
+   * 
+   * @param c
+   * @return */
+  private static boolean isNotE(char c) {
+    return c != 'e' && c != 'E';
   }
 
   /** @param _string

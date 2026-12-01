@@ -62,7 +62,7 @@ public class BSplineInterpolation extends AbstractInterpolation implements Seria
     // TODO IMPL SERIOUS can be improved by truncating data to a neighborhood
     return index.length() == 1 //
         ? interp
-        : of(degree, interp).get(Drop.head(index, 1));
+        : of(degree, interp).get(Drop.HEAD.of(index, 1));
   }
 
   @Override // from Interpolation

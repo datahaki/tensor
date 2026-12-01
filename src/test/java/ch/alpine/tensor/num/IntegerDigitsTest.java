@@ -59,7 +59,7 @@ class IntegerDigitsTest {
     while (c < 1000) {
       Scalar scalar = Power.of(c, 2);
       Tensor tensor = IntegerDigits.of(scalar);
-      Tensor list = Drop.head(tensor, tensor.length() - 3);
+      Tensor list = Drop.HEAD.of(tensor, tensor.length() - 3);
       if (Tally.of(list).size() == 1) {
         assertEquals(c, 38);
         assertEquals(scalar, RealScalar.of(1444));

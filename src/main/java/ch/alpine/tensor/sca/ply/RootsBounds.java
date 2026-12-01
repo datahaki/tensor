@@ -131,7 +131,7 @@ public enum RootsBounds {
    * cubic polynomial a + b*x + c*x^2 + d*x^3
    * @return upper bound on absolute value of any root of given polynomial */
   public final Scalar of(Tensor coeffs) {
-    return ofMonic(Drop.tail(coeffs, 1).divide(Last.of(coeffs)));
+    return ofMonic(Drop.TAIL.of(coeffs, 1).divide(Last.of(coeffs)));
   }
 
   /** for a polynomial with coefficient vector {a, b, c, d}

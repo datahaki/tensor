@@ -112,7 +112,7 @@ public class Jet extends MultiplexScalar implements //
    * @param vector
    * @return */
   private static Tensor opD(Tensor vector) {
-    return Drop.head(vector, 1);
+    return Drop.HEAD.of(vector, 1);
   }
 
   /** keep function and derivatives, and decrease order by 1
@@ -120,7 +120,7 @@ public class Jet extends MultiplexScalar implements //
    * @param vector
    * @return */
   private static Tensor opF(Tensor vector) {
-    return Drop.tail(vector, 1);
+    return Drop.TAIL.of(vector, 1);
   }
 
   /** implementation by gemini

@@ -1,77 +1,55 @@
 // code by gemini
+// adapted by jph
 package ch.alpine.tensor.sca.ply;
 
 import java.math.BigInteger;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.TreeMap;
 
+import ch.alpine.tensor.Rational;
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
+import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Flatten;
+import ch.alpine.tensor.alg.Reverse;
+import ch.alpine.tensor.num.LCM;
+
 class RationalRootFinder {
-  public record Rational(BigInteger numerator, BigInteger denominator) implements Comparable<Rational> {
-    public static final Rational ZERO = new Rational(BigInteger.ZERO, BigInteger.ONE);
-
-    public Rational {
-      if (denominator.signum() == 0) {
-        throw new IllegalArgumentException("Denominator cannot be zero");
-      }
-      if (denominator.signum() < 0) {
-        numerator = numerator.negate();
-        denominator = denominator.negate();
-      }
-      if (numerator.signum() == 0) {
-        denominator = BigInteger.ONE;
-      } else {
-        BigInteger gcd = numerator.abs().gcd(denominator);
-        numerator = numerator.divide(gcd);
-        denominator = denominator.divide(gcd);
-      }
-    }
-
-    public static Rational of(BigInteger n) {
-      return new Rational(n, BigInteger.ONE);
-    }
-
-    public Rational add(Rational other) {
-      return new Rational(this.numerator.multiply(other.denominator).add(other.numerator.multiply(this.denominator)),
-          this.denominator.multiply(other.denominator));
-    }
-
-    public Rational multiply(Rational other) {
-      return new Rational(this.numerator.multiply(other.numerator), this.denominator.multiply(other.denominator));
-    }
-
-    public boolean isZero() {
-      return numerator.signum() == 0;
-    }
-
-    @Override
-    public int compareTo(Rational other) {
-      return this.numerator.multiply(other.denominator).compareTo(other.numerator.multiply(this.denominator));
-    }
+  private record DivisionOutcome(List<Scalar> quotient, boolean exactRoot) {
   }
 
-  public record RootMultiplicity(Rational root, int multiplicity) {
+  public static Map<Scalar, Integer> of(Polynomial polynomial) {
+    Tensor coeffs = Reverse.of(polynomial.coeffs());
+    Scalar gcd = coeffs.stream() //
+        .map(Rational.class::cast) //
+        .map(Rational::denominator) //
+        .map(RealScalar::of) //
+        .reduce(LCM::of).orElseThrow();
+    Tensor whole = coeffs.multiply(gcd);
+    List<BigInteger> list = Flatten.scalars(whole).map(Scalars::bigIntegerValueExact).toList();
+    return findRationalRoots(list);
   }
 
-  private record DivisionOutcome(List<Rational> quotient, boolean exactRoot) {
-  }
-
-  public static List<RootMultiplicity> findRationalRoots(List<BigInteger> coeffs) {
+  public static Map<Scalar, Integer> findRationalRoots(List<BigInteger> coeffs) {
     int end = coeffs.size();
     while (end > 0 && coeffs.get(end - 1).signum() == 0) {
       end--;
     }
     if (end == 0 || coeffs.get(0).signum() == 0) {
-      return List.of();
+      return Map.of();
     }
-    List<Rational> current = new ArrayList<>(end);
+    List<Scalar> current = new ArrayList<>(end);
     for (int i = 0; i < end; i++) {
-      current.add(Rational.of(coeffs.get(i)));
+      current.add(RealScalar.of(coeffs.get(i)));
     }
-    TreeMap<Rational, Integer> multiplicities = new TreeMap<>();
+    Map<Scalar, Integer> multiplicities = new TreeMap<>();
     int zeroCount = coeffs.size() - end;
     if (zeroCount > 0) {
-      multiplicities.put(Rational.ZERO, zeroCount);
+      multiplicities.put(RealScalar.ZERO, zeroCount);
     }
     List<BigInteger> pDivisors = positiveDivisors(coeffs.get(end - 1).abs());
     List<BigInteger> qDivisors = positiveDivisors(coeffs.get(0).abs());
@@ -80,19 +58,19 @@ class RationalRootFinder {
         if (!p.gcd(q).equals(BigInteger.ONE) || current.size() <= 1) {
           continue;
         }
-        current = deflateRoot(current, new Rational(p, q), multiplicities);
+        current = deflateRoot(current, Rational.of(p, q), multiplicities);
         if (current.size() > 1) {
-          current = deflateRoot(current, new Rational(p.negate(), q), multiplicities);
+          current = deflateRoot(current, Rational.of(p.negate(), q), multiplicities);
         }
       }
     }
-    List<RootMultiplicity> result = new ArrayList<>(multiplicities.size());
-    multiplicities.forEach((root, mult) -> result.add(new RootMultiplicity(root, mult)));
+    Map<Scalar, Integer> result = new HashMap<>();
+    multiplicities.forEach((root, mult) -> result.put(root, mult));
     return result;
   }
 
-  private static List<Rational> deflateRoot(List<Rational> poly, Rational candidate, TreeMap<Rational, Integer> multiplicities) {
-    List<Rational> current = poly;
+  private static List<Scalar> deflateRoot(List<Scalar> poly, Scalar candidate, Map<Scalar, Integer> multiplicities) {
+    List<Scalar> current = poly;
     int mult = 0;
     while (current.size() > 1) {
       DivisionOutcome outcome = syntheticStep(current, candidate);
@@ -108,17 +86,17 @@ class RationalRootFinder {
     return current;
   }
 
-  private static DivisionOutcome syntheticStep(List<Rational> poly, Rational root) {
+  private static DivisionOutcome syntheticStep(List<Scalar> poly, Scalar root) {
     int last = poly.size() - 1;
-    List<Rational> quotient = new ArrayList<>(last);
-    Rational acc = poly.get(0);
+    List<Scalar> quotient = new ArrayList<>(last);
+    Scalar acc = poly.get(0);
     quotient.add(acc);
     for (int i = 1; i < last; i++) {
       acc = poly.get(i).add(acc.multiply(root));
       quotient.add(acc);
     }
-    Rational remainder = poly.get(last).add(acc.multiply(root));
-    return new DivisionOutcome(quotient, remainder.isZero());
+    Scalar remainder = poly.get(last).add(acc.multiply(root));
+    return new DivisionOutcome(quotient, Scalars.isZero(remainder));
   }
 
   private static List<BigInteger> positiveDivisors(BigInteger n) {

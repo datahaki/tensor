@@ -10,7 +10,12 @@ import java.io.InputStream;
 import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
+import ch.alpine.tensor.RealScalar;
+import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.ext.ReadLine;
@@ -59,5 +64,20 @@ class LowercaseETest {
     MatrixQ.require(tensor.extract(0, 3));
     assertTrue(SquareMatrixQ.INSTANCE.test(tensor.extract(0, 3)));
     assertEquals(Dimensions.of(tensor.extract(3, 6)), Arrays.asList(3, 2));
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = { "1e+3", "1e-3", "1E+3", "1E-3", })
+  void testString(String s) {
+    Scalar expect = RealScalar.of(Double.parseDouble(s));
+    assertEquals(expect, Scalars.fromString(s).add(RealScalar.ZERO));
+    assertEquals(expect, Scalars.fromString("0+" + s));
+    assertEquals(expect, Scalars.fromString("0.0+" + s));
+    assertEquals(expect, Scalars.fromString(s + "+0"));
+    assertEquals(expect, Scalars.fromString(s + "+0.0"));
+    assertEquals(expect, Scalars.fromString("0-(-" + s + ")"));
+    assertEquals(expect, Scalars.fromString("0.0-(-" + s + ")"));
+    assertEquals(expect, Scalars.fromString(s + "-0"));
+    assertEquals(expect, Scalars.fromString(s + "-0.0"));
   }
 }

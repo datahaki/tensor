@@ -277,6 +277,10 @@ public class Polynomial extends HornerScheme {
     return of(coeffs.multiply(scalar));
   }
 
+  public Polynomial power(int exponent) {
+    return StaticHelper.BINARY_POWER.raise(this, exponent);
+  }
+
   /** @param scalar
    * @return polynomial this divided by given scalar */
   public Polynomial divide(Scalar scalar) {

@@ -15,7 +15,7 @@ public enum FromContinuedFraction {
   public static Scalar of(Tensor coeffs) {
     coeffs = Reverse.of(coeffs);
     Scalar x = coeffs.Get(0);
-    for (Tensor _x : Drop.head(coeffs, 1))
+    for (Tensor _x : Drop.HEAD.of(coeffs, 1))
       x = x.reciprocal().add(_x);
     return x;
   }
