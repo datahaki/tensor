@@ -4,6 +4,7 @@ package ch.alpine.tensor.mat.cd;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Modifier;
@@ -13,9 +14,11 @@ import java.util.random.RandomGenerator;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.DecimalScalar;
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Dot;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.ext.Serialization;
@@ -28,6 +31,7 @@ import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.mat.re.Inverse;
 import ch.alpine.tensor.mat.re.Pivots;
 import ch.alpine.tensor.num.GaussScalar;
+import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.N;
 
 class LDLDecompositionImplTest {
@@ -80,5 +84,34 @@ class LDLDecompositionImplTest {
   void testPackageVisibility() {
     assertTrue(Modifier.isPublic(LDLDecomposition.class.getModifiers()));
     assertFalse(Modifier.isPublic(LDLDecompositionImpl.class.getModifiers()));
+  }
+
+  /* tests by gemini */
+  @Test
+  void testChopZeroesNearZeroDiagonalEntry() {
+    Tensor matrix = Tensors.fromString("{{1.0, 2.0}, {2.0, 4.0}}");
+    LDLDecomposition ldl = new LDLDecompositionImpl(matrix, Chop._12);
+    assertEquals(RealScalar.ZERO, ldl.diagonal().Get(1));
+    assertThrows(Throw.class, () -> ldl.solve(Tensors.vector(1.0, 2.0)));
+  }
+
+  @Test
+  void testChopThresholdBoundaryOnPivot() {
+    Tensor above = Tensors.fromString("{{2.0, 0.0}, {0.0, 1e-11}}");
+    LDLDecomposition ldlAbove = new LDLDecompositionImpl(above, Chop._12);
+    assertEquals(RealScalar.of(1e-11), ldlAbove.diagonal().Get(1));
+    assertTrue(Chop._08.isClose(above.dot(ldlAbove.solve(Tensors.vector(4.0, 1e-11))), Tensors.vector(4.0, 1e-11)));
+    Tensor below = Tensors.fromString("{{2.0, 0.0}, {0.0, 1e-13}}");
+    LDLDecomposition ldlBelow = new LDLDecompositionImpl(below, Chop._12);
+    assertEquals(RealScalar.ZERO, ldlBelow.diagonal().Get(1));
+    assertThrows(Throw.class, () -> ldlBelow.solve(Tensors.vector(4.0, 1e-13)));
+  }
+
+  @Test
+  void testNegativeResidualSnappedByChop() {
+    Tensor matrix = Tensors.fromString("{{4.0, 2.0}, {2.0, 1.0 - 5e-14}}");
+    LDLDecomposition ldl = new LDLDecompositionImpl(matrix, Chop._12);
+    assertEquals(RealScalar.ZERO, ldl.diagonal().Get(1));
+    assertThrows(Throw.class, () -> ldl.solve(Tensors.vector(1.0, 1.0)));
   }
 }

@@ -162,10 +162,15 @@ class BenIsraelCohenTest {
   }
 
   @Test
+  void testBIC() {
+    Tensor tensor = BenIsraelCohen.of(Tensors.fromString("{{1.7976931348623157E+308}}"));
+    assertEquals(tensor, Tensors.fromString("{{0}}"));
+  }
+
+  @Test
   void testAbsurd() {
     assertThrows(Exception.class, () -> BenIsraelCohen.of(Tensors.fromString("{{NaN}}")));
     assertThrows(Exception.class, () -> BenIsraelCohen.of(Tensors.fromString("{{Infinity}}")));
-    assertThrows(Exception.class, () -> BenIsraelCohen.of(Tensors.fromString("{{1.7976931348623157e+308}}")));
   }
 
   @Test

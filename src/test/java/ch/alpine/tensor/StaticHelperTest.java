@@ -13,6 +13,13 @@ import org.junit.jupiter.api.Test;
 
 class StaticHelperTest {
   @Test
+  void testLowerCaseE() {
+    double double1 = 2 - Double.parseDouble("1e-3");
+    Scalar fromString = Scalars.fromString("2-1e-3");
+    assertEquals(RealScalar.of(double1), fromString);
+  }
+
+  @Test
   void testZeroOne() {
     assertEquals(StaticHelper.sqrt(BigInteger.ZERO).orElseThrow(), BigInteger.ZERO);
     assertEquals(StaticHelper.sqrt(BigInteger.ONE).orElseThrow(), BigInteger.ONE);

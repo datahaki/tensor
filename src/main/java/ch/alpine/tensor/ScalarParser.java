@@ -28,6 +28,10 @@ enum ScalarParser {
   /** suffix that is appended to imaginary part of {@link Complex} in function toString() */
   private static final String I_SYMBOL = "I";
 
+  private static boolean isNotE(char chr) {
+    return chr != 'e' && chr != 'E';
+  }
+
   /** @param _string
    * @return
    * @throws Exception if given string cannot be parsed to a scalar of instance
@@ -46,7 +50,7 @@ enum ScalarParser {
           ++level;
         if (level == 0) {
           if (c == ADD || c == SUBTRACT) {
-            if (index == 0 || chars[index - 1] != 'E')
+            if (index == 0 || isNotE(chars[index - 1]))
               plusMinus.add(index);
           } else //
           if (c == MULTIPLY)
