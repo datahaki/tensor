@@ -195,7 +195,7 @@ class UnprotectTest {
   void testAddColumn() {
     Tensor x = Range.of(0, 11);
     Tensor gather = Partition.gather(x, 7);
-    IO.println(gather);
+    assertEquals(gather, Tensors.fromString("{{0, 1, 2, 3, 4, 5, 6}, {7, 8, 9, 10}}"));
   }
 
   @Test
