@@ -166,7 +166,7 @@ class TensorParserTest {
   @Test
   void testEMatlab() {
     Tensor tensor = Tensors.fromString("3e-2");
-    assertTrue(StringScalarQ.any(tensor));
+    assertFalse(StringScalarQ.any(tensor));
   }
 
   @Test

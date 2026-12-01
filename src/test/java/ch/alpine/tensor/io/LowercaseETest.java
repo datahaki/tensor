@@ -22,8 +22,6 @@ import ch.alpine.tensor.mat.SquareMatrixQ;
  * When exporting numeric values with MATLAB
  * there is a risk of using lowercase 'e' for the exponent.
  * For example: "1.23e-45"
- * The tensor library parses the expression as a {@link StringScalar},
- * which results in errors further down the pipeline.
  * 
  * For now, the solution is
  * 1) to fix this in MATLAB. For instance to ensure that uppercase 'E' is used. Can fprintf do that?
@@ -37,7 +35,7 @@ class LowercaseETest {
   @Test
   void testConventional() {
     Tensor tensor = Import.of(RESOURCE);
-    assertTrue(StringScalarQ.any(tensor));
+    assertFalse(StringScalarQ.any(tensor));
     assertEquals(tensor.length(), 6);
     assertEquals(tensor.get(0).length(), 3);
     MatrixQ.require(tensor.extract(0, 3));

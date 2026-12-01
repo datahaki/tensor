@@ -4,10 +4,12 @@ package ch.alpine.tensor.mat.pi;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Modifier;
 import java.util.Random;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -17,10 +19,12 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.Import;
+import ch.alpine.tensor.mat.ConjugateTranspose;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.mat.Tolerance;
@@ -176,5 +180,52 @@ class BenIsraelCohenTest {
   @Test
   void testVisibility() {
     assertFalse(Modifier.isPublic(BenIsraelCohen.class.getModifiers()));
+  }
+  // by gemini:
+
+  private static void assertPseudoInverseIdentities(Tensor a, Tensor pinv) {
+    Tensor aPinv = a.dot(pinv);
+    Tensor pinvA = pinv.dot(a);
+    // 1. A * A+ * A = A
+    assertTrue(Tolerance.CHOP.isClose(aPinv.dot(a), a));
+    // 2. A+ * A * A+ = A+
+    assertTrue(Tolerance.CHOP.isClose(pinvA.dot(pinv), pinv));
+    // 3. (A * A+)* = A * A+
+    IO.println(aPinv);
+    assertTrue(Tolerance.CHOP.isClose(ConjugateTranspose.of(aPinv), aPinv));
+    // 4. (A+ * A)* = A+ * A
+    assertTrue(Tolerance.CHOP.isClose(ConjugateTranspose.of(pinvA), pinvA));
+  }
+
+  // TODO
+  @Disabled
+  @Test
+  void testMixedUnitsSquare1() {
+    Tensor matrix = Tensors.fromString("{{-4/5[m^-2], 3/10[m^-1*rad^-1]}, {3/10[m^-1*rad^-1], -1/20[rad^-2]}}");
+    Tensor pinv = BenIsraelCohen.of(matrix);
+    assertPseudoInverseIdentities(matrix, pinv);
+  }
+
+  @Test
+  void testComplexEntries() {
+    Tensor matrix = Tensors.fromString("{{1 + 2*I, 3 - I, 0.5 + 0.5*I}, {-2*I, 4 + 0.5*I, -1 + 3*I}}");
+    Tensor pinv = BenIsraelCohen.of(matrix);
+    assertPseudoInverseIdentities(matrix, pinv);
+  }
+
+  @Test
+  void testZeroMatrixWithUnits() {
+    Tensor matrix = Tensors.fromString("{{0[m], 0[s]}, {0[m], 0[s]}}");
+    Tensor pinv = BenIsraelCohen.of(matrix);
+    Tensor expected = ConjugateTranspose.of(matrix.maps(Unprotect::negateUnit));
+    assertTrue(Tolerance.CHOP.isClose(pinv, expected));
+  }
+
+  @Test
+  void testComplexZeroMatrix() {
+    Tensor matrix = Tensors.fromString("{{0 + 0*I, 0 + 0*I}, {0 + 0*I, 0 + 0*I}}");
+    Tensor pinv = BenIsraelCohen.of(matrix);
+    Tensor expected = ConjugateTranspose.of(matrix);
+    assertTrue(Tolerance.CHOP.isClose(pinv, expected));
   }
 }
