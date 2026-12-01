@@ -21,6 +21,7 @@ import ch.alpine.tensor.sca.Re;
  * <a href="https://reference.wolfram.com/language/ref/Roots.html">Roots</a>
  * 
  * @see Polynomial */
+// TODO can be enhanced since one could check for exact rational solutions
 public enum Roots {
   ;
   /** these work for polynomials with coefficients of type Quantity */
@@ -86,8 +87,9 @@ public enum Roots {
       return roots.append(roots.Get(0).zero());
     }
     return switch (degree) {
-    case 2 -> RootsExplicit.DEGREE_2.apply(coeffs); // a + b*x + c*x^2 == 0
-    case 3 -> RootsExplicit.DEGREE_3.apply(coeffs); // a + b*x + c*x^2 + d*x^3 == 0
+    case 2 -> RootsExplicit.DEGREE_2.apply(coeffs);
+    case 3 -> RootsExplicit.DEGREE_3.apply(coeffs);
+    case 4 -> RootsExplicit.DEGREE_4.apply(coeffs);
     default -> AberthEhrlich.of(Polynomial.of(coeffs));
     };
   }

@@ -7,6 +7,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
+import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.Chop;
@@ -68,5 +69,10 @@ public enum VectorQ {
         tensor.stream().allMatch(Scalar.class::isInstance))
       return tensor;
     throw new Throw(tensor, length);
+  }
+  
+  public static TensorUnaryOperator requireLength(int length) {
+    Integers.requirePositiveOrZero(length);
+    return tensor -> requireLength(tensor, length);
   }
 }

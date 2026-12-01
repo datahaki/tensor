@@ -50,5 +50,19 @@ enum RootsExplicit implements TensorUnaryOperator {
     public Tensor apply(Tensor coeffs) {
       return new RootsDegree3(coeffs).roots();
     }
+  },
+  /** finds the roots of the polynomial
+   * <pre>
+   * e + d*x + c*x^2 + b*x^3 + a*x^4 == 0
+   * </pre>
+   * 
+   * @param coeffs vector of the form {e, d, c, b, a} with last entry non-zero
+   * @return vector of length 4 containing the roots of the polynomial */
+  DEGREE_4 {
+    @Override
+    public Tensor apply(Tensor coeffs) {
+      return new RootsDegree4(coeffs).roots();
+    }
   }
+
 }
