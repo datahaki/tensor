@@ -55,28 +55,13 @@ public enum Slash {
     return Unprotect.using(list);
   }
 
-  /** @param tbo typically Tensor::add
-   * @param bif
-   * @param a
-   * @param b
-   * @return */
-  public static <T extends Tensor> Tensor reduce(BinaryOperator<Tensor> tbo, BiFunction<Tensor, T, Tensor> bif, Tensor a, Tensor b) {
+  public static Tensor sum(BiFunction<Tensor, Scalar, Tensor> bif, Tensor a, Tensor b) {
     Integers.requireEquals(a.length(), b.length());
     Iterator<Tensor> ia = a.iterator();
     Iterator<Tensor> ib = b.iterator();
-    Tensor first = bif.apply(ia.next(), (T) ib.next());
+    Tensor first = bif.apply(ia.next(), (Scalar) ib.next());
     while (ia.hasNext())
-      first = tbo.apply(first, bif.apply(ia.next(), (T) ib.next()));
-    return first;
-  }
-
-  public static <T extends Tensor> Tensor sum(BiFunction<Tensor, T, Tensor> bif, Tensor a, Tensor b) {
-    Integers.requireEquals(a.length(), b.length());
-    Iterator<Tensor> ia = a.iterator();
-    Iterator<Tensor> ib = b.iterator();
-    Tensor first = bif.apply(ia.next(), (T) ib.next());
-    while (ia.hasNext())
-      first = first.add(bif.apply(ia.next(), (T) ib.next()));
+      first = first.add(bif.apply(ia.next(), (Scalar) ib.next()));
     return first;
   }
 

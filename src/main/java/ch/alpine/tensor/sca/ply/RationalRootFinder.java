@@ -17,10 +17,9 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.num.LCM;
 
-class RationalRootFinder {
-  private record DivisionOutcome(List<Scalar> quotient, boolean exactRoot) {
-  }
-
+public class RationalRootFinder {
+  /** @param polynomial
+   * @return */
   public static Map<Scalar, Integer> of(Polynomial polynomial) {
     Tensor coeffs = polynomial.coeffs();
     Scalar lcm = coeffs.stream() //
@@ -29,11 +28,13 @@ class RationalRootFinder {
         .map(RealScalar::of) //
         .reduce(LCM::of).orElseThrow();
     Tensor whole = coeffs.multiply(lcm);
-    List<BigInteger> list = Flatten.scalars(whole).map(Scalars::bigIntegerValueExact).toList();
-    return findRationalRoots(list);
+    List<BigInteger> list = Flatten.scalars(whole) //
+        .map(Scalars::bigIntegerValueExact) //
+        .toList();
+    return of(list);
   }
 
-  public static Map<Scalar, Integer> findRationalRoots(List<BigInteger> coeffs) {
+  private static Map<Scalar, Integer> of(List<BigInteger> coeffs) {
     int end = coeffs.size();
     while (end > 0 && coeffs.get(end - 1).signum() == 0) {
       end--;
@@ -83,6 +84,9 @@ class RationalRootFinder {
       }
     }
     return new HashMap<>(multiplicities);
+  }
+
+  private record DivisionOutcome(List<Scalar> quotient, boolean exactRoot) {
   }
 
   private static List<Scalar> deflateRoot(List<Scalar> poly, Scalar candidate, Map<Scalar, Integer> multiplicities) {

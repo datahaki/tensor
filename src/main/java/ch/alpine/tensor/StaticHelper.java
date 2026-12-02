@@ -51,9 +51,7 @@ enum StaticHelper {
    * @throws IllegalArgumentException if value is negative */
   public static Optional<BigInteger> sqrt(BigInteger value) {
     BigInteger[] sar = value.sqrtAndRemainder();
-    return sar[1].signum() == 0 //
-        ? Optional.of(sar[0])
-        : Optional.empty();
+    return sar[1].signum() == 0 ? Optional.of(sar[0]) : Optional.empty();
   }
 
   // ---
@@ -85,6 +83,10 @@ enum StaticHelper {
     }
     return Rational.integer(bigInteger);
   }
+  // TODO test gemini s suggestion:
+  // public static Scalar floor(BigDecimal bigDecimal) {
+  // return Rational.integer(bigDecimal.setScale(0, RoundingMode.FLOOR).toBigInteger());
+  // }
 
   /** @param bigDecimal
    * @return
