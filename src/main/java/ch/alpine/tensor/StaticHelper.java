@@ -47,25 +47,13 @@ enum StaticHelper {
 
   // ---
   /** @param value
-   * @return exact root of value
-   * @throws IllegalArgumentException if value is not a square number */
+   * @return exact root of value, or Optional.empty()
+   * @throws IllegalArgumentException if value is negative */
   public static Optional<BigInteger> sqrt(BigInteger value) {
-    return Optional.of(sqrtApproximation(value)) //
-        .filter(root -> root.multiply(root).equals(value));
-  }
-
-  public static BigInteger sqrtApproximation(BigInteger n) {
-    if (n.signum() < 0)
-      throw new ArithmeticException();
-    if (n.equals(BigInteger.ZERO) || n.equals(BigInteger.ONE))
-      return n;
-    BigInteger x = n.shiftRight(n.bitLength() / 2); // initial guess
-    while (true) {
-      BigInteger y = x.add(n.divide(x)).shiftRight(1);
-      if (y.equals(x) || y.equals(x.subtract(BigInteger.ONE)))
-        return y;
-      x = y;
-    }
+    BigInteger[] sar = value.sqrtAndRemainder();
+    return sar[1].signum() == 0 //
+        ? Optional.of(sar[0])
+        : Optional.empty();
   }
 
   // ---

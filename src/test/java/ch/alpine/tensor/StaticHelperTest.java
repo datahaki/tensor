@@ -45,7 +45,7 @@ class StaticHelperTest {
 
   @Test
   void testNegativeFail() {
-    assertThrows(Exception.class, () -> StaticHelper.sqrtApproximation(new BigInteger("-16")));
+    assertThrows(Exception.class, () -> StaticHelper.sqrt(new BigInteger("-16")));
   }
 
   @Test
