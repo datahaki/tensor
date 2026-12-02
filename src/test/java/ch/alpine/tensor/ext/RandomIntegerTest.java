@@ -25,6 +25,13 @@ import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.sca.Clips;
 
 class RandomIntegerTest {
+  @Test
+  void testNegative() {
+    assertEquals(RandomInteger.of(BigInteger.ZERO), BigInteger.ZERO);
+    assertThrows(Exception.class, () -> RandomInteger.of(new BigInteger("-1")));
+    assertThrows(Exception.class, () -> RandomInteger.of(new BigInteger("-12")));
+  }
+
   @RepeatedTest(18)
   void testRandom(RepetitionInfo repetitionInfo) {
     NavigableSet<BigInteger> set = new TreeSet<>();

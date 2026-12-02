@@ -12,13 +12,16 @@ import java.util.random.RandomGenerator;
  * <a href="https://reference.wolfram.com/language/ref/RandomInteger.html">RandomInteger</a> */
 public enum RandomInteger {
   ;
-  /** @param max_inclusive
+  /** @param max_inclusive non-negative
    * @param randomGenerator
-   * @return random BigInteger from 0, 1, ..., max_inclusive */
+   * @return random BigInteger from 0, 1, ..., max_inclusive
+   * @throws Exception if given max_inclusive is negative */
   public static BigInteger of(BigInteger max_inclusive, RandomGenerator randomGenerator) {
+    Integers.requirePositiveOrZero(max_inclusive.signum());
+    int bits = max_inclusive.bitLength();
     BigInteger bigInteger;
     do {
-      bigInteger = random(max_inclusive.bitLength(), randomGenerator);
+      bigInteger = random(bits, randomGenerator);
     } while (0 < bigInteger.compareTo(max_inclusive));
     return bigInteger;
   }

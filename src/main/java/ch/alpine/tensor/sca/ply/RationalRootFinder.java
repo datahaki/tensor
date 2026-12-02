@@ -15,7 +15,6 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Flatten;
-import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.num.LCM;
 
 class RationalRootFinder {
@@ -23,13 +22,13 @@ class RationalRootFinder {
   }
 
   public static Map<Scalar, Integer> of(Polynomial polynomial) {
-    Tensor coeffs = Reverse.of(polynomial.coeffs());
-    Scalar gcd = coeffs.stream() //
+    Tensor coeffs = polynomial.coeffs();
+    Scalar lcm = coeffs.stream() //
         .map(Rational.class::cast) //
         .map(Rational::denominator) //
         .map(RealScalar::of) //
         .reduce(LCM::of).orElseThrow();
-    Tensor whole = coeffs.multiply(gcd);
+    Tensor whole = coeffs.multiply(lcm);
     List<BigInteger> list = Flatten.scalars(whole).map(Scalars::bigIntegerValueExact).toList();
     return findRationalRoots(list);
   }
@@ -39,34 +38,51 @@ class RationalRootFinder {
     while (end > 0 && coeffs.get(end - 1).signum() == 0) {
       end--;
     }
-    if (end == 0 || coeffs.get(0).signum() == 0) {
+    int start = 0;
+    while (start < end && coeffs.get(start).signum() == 0) {
+      start++;
+    }
+    if (start >= end) {
       return Map.of();
     }
-    List<Scalar> current = new ArrayList<>(end);
-    for (int i = 0; i < end; i++) {
+    List<Scalar> current = new ArrayList<>(end - start);
+    for (int i = start; i < end; i++) {
       current.add(RealScalar.of(coeffs.get(i)));
     }
     Map<Scalar, Integer> multiplicities = new TreeMap<>();
-    int zeroCount = coeffs.size() - end;
-    if (zeroCount > 0) {
-      multiplicities.put(RealScalar.ZERO, zeroCount);
+    if (start > 0) {
+      multiplicities.put(RealScalar.ZERO, start);
     }
-    List<BigInteger> pDivisors = positiveDivisors(coeffs.get(end - 1).abs());
-    List<BigInteger> qDivisors = positiveDivisors(coeffs.get(0).abs());
-    for (BigInteger p : pDivisors) {
-      for (BigInteger q : qDivisors) {
-        if (!p.gcd(q).equals(BigInteger.ONE) || current.size() <= 1) {
-          continue;
+    while (current.size() > 1) {
+      BigInteger pMax = Scalars.bigIntegerValueExact(current.get(0)).abs();
+      BigInteger qMax = Scalars.bigIntegerValueExact(current.get(current.size() - 1)).abs();
+      List<BigInteger> pDivisors = positiveDivisors(pMax);
+      List<BigInteger> qDivisors = positiveDivisors(qMax);
+      boolean deflated = false;
+      for (BigInteger p : pDivisors) {
+        for (BigInteger q : qDivisors) {
+          if (!p.gcd(q).equals(BigInteger.ONE) || current.size() <= 1) {
+            continue;
+          }
+          int sizeBefore = current.size();
+          current = deflateRoot(current, Rational.of(p, q), multiplicities);
+          if (current.size() > 1) {
+            current = deflateRoot(current, Rational.of(p.negate(), q), multiplicities);
+          }
+          if (current.size() < sizeBefore) {
+            deflated = true;
+            break;
+          }
         }
-        current = deflateRoot(current, Rational.of(p, q), multiplicities);
-        if (current.size() > 1) {
-          current = deflateRoot(current, Rational.of(p.negate(), q), multiplicities);
+        if (deflated || current.size() <= 1) {
+          break;
         }
       }
+      if (!deflated) {
+        break;
+      }
     }
-    Map<Scalar, Integer> result = new HashMap<>();
-    multiplicities.forEach((root, mult) -> result.put(root, mult));
-    return result;
+    return new HashMap<>(multiplicities);
   }
 
   private static List<Scalar> deflateRoot(List<Scalar> poly, Scalar candidate, Map<Scalar, Integer> multiplicities) {
@@ -88,15 +104,18 @@ class RationalRootFinder {
 
   private static DivisionOutcome syntheticStep(List<Scalar> poly, Scalar root) {
     int last = poly.size() - 1;
+    Scalar acc = poly.get(last);
     List<Scalar> quotient = new ArrayList<>(last);
-    Scalar acc = poly.get(0);
     quotient.add(acc);
-    for (int i = 1; i < last; i++) {
+    for (int i = last - 1; i > 0; i--) {
       acc = poly.get(i).add(acc.multiply(root));
       quotient.add(acc);
     }
-    Scalar remainder = poly.get(last).add(acc.multiply(root));
-    return new DivisionOutcome(quotient, Scalars.isZero(remainder));
+    Scalar remainder = poly.get(0).add(acc.multiply(root));
+    if (!Scalars.isZero(remainder)) {
+      return new DivisionOutcome(List.of(), false);
+    }
+    return new DivisionOutcome(quotient.reversed(), true);
   }
 
   private static List<BigInteger> positiveDivisors(BigInteger n) {
