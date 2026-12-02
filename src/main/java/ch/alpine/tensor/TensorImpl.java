@@ -56,7 +56,9 @@ class TensorImpl extends AbstractTensor implements Serializable {
       if (head == ALL) {
         Integers.requireEquals(length(), tensor.length());
         Int i = new Int();
-        tensor.stream().map(Tensor::copy).forEach(entry -> list.set(i.getAndIncrement(), entry)); // insert copies
+        tensor.stream() //
+            .map(Tensor::copy) //
+            .forEach(entry -> list.set(i.getAndIncrement(), entry)); // insert copies
       } else
         list.set(head, tensor.copy()); // insert copy
     else { // function set is called with tensor provided by reference
@@ -76,7 +78,8 @@ class TensorImpl extends AbstractTensor implements Serializable {
     int head = index.getFirst();
     if (index.size() == 1) // terminal case
       if (head == ALL)
-        IntStream.range(0, length()).forEach(i -> list.set(i, function.apply((T) list.get(i)).copy()));
+        IntStream.range(0, length()) //
+            .forEach(i -> list.set(i, function.apply((T) list.get(i)).copy()));
       else
         list.set(head, function.apply((T) list.get(head)).copy());
     else {
@@ -101,7 +104,8 @@ class TensorImpl extends AbstractTensor implements Serializable {
 
   @Override // from Tensor
   public Tensor extract(int fromIndex, int toIndex) {
-    return Tensor.of(list.subList(fromIndex, toIndex).stream().map(Tensor::copy), toIndex - fromIndex);
+    return Tensor.of(list.subList(fromIndex, toIndex).stream() //
+        .map(Tensor::copy), toIndex - fromIndex);
   }
 
   @Override // from Tensor
@@ -141,7 +145,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
       Integers.requireEquals(length, tensor.length());
       return length == 0 //
           ? Hold.zero()
-          : Slash.reduce(Tensor::add, Tensor::multiply, tensor, this);
+          : Slash.sum(Tensor::multiply, tensor, this);
     }
     return Slash.of(this, entry -> entry.dot(tensor));
   }
@@ -160,6 +164,10 @@ class TensorImpl extends AbstractTensor implements Serializable {
     List<Integer> _len = Lists.rest(len);
     return Tensor.of(subList.stream().map(entry -> entry.block(_ofs, _len)), len0);
   }
+  // @Override
+  // public Tensor block(int head, int len0) {
+  // return new TensorImpl(list.subList(head, head + len0));
+  // }
 
   @Override // from Tensor
   public Stream<Tensor> stream() {

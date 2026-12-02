@@ -339,6 +339,7 @@ public interface Tensor extends Iterable<Tensor> {
    * @return references to entries in block located at fromIndex of this tensor with given dimensions
    * @throws Exception if this tensor in unmodifiable and given dimensions are non-empty */
   Tensor block(List<Integer> ofs, List<Integer> len);
+  // Tensor block(int ofs, int len);
 
   /** For instance, if this tensor is the vector {0, 8, 1}, the function
    * stream() provides the three scalars 0, 8, 1 in a {@link Stream}.

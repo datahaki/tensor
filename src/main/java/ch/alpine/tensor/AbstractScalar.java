@@ -110,6 +110,10 @@ public abstract class AbstractScalar implements Scalar {
       return this;
     throw new Throw(this, fromIndex, dimensions);
   }
+  // @Override
+  // public final Tensor block(int ofs, int len) {
+  // throw new Throw(this, ofs, len);
+  // }
 
   @Override // from Tensor
   public final Tensor dot(Tensor tensor) {

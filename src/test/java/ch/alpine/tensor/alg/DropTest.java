@@ -12,6 +12,7 @@ import org.junit.jupiter.params.provider.EnumSource;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.mat.HilbertMatrix;
+import ch.alpine.tensor.num.Pi;
 
 class DropTest {
   @Test
@@ -39,11 +40,15 @@ class DropTest {
   @ParameterizedTest
   @EnumSource
   void testTailFail(Drop drop) {
-    drop.of(Tensors.vector(1, 2), 0);
-    drop.of(Tensors.vector(1, 2), 2);
-    assertThrows(Exception.class, () -> drop.of(Tensors.vector(1, 2), 3));
-    assertThrows(Exception.class, () -> drop.of(Tensors.vector(1, 2), -1));
+    Tensor tensor = Tensors.vector(1, 2);
+    drop.of(tensor, 0);
+    drop.of(tensor, 2);
+    assertThrows(Exception.class, () -> drop.of(tensor, 3)); // insufficient elements
+    assertThrows(Exception.class, () -> drop.of(tensor, -1));
+    assertThrows(Exception.class, () -> drop.of(Pi.VALUE, -1));
+    assertThrows(Exception.class, () -> drop.of(Pi.VALUE, 0));
+    assertThrows(Exception.class, () -> drop.of(Pi.VALUE, 1));
     assumeFalse(drop.equals(Drop.H__T));
-    drop.of(Tensors.vector(1, 2), 1);
+    drop.of(tensor, 1);
   }
 }

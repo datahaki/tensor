@@ -283,6 +283,10 @@ public class SparseArray extends AbstractTensor implements Serializable {
         navigableMap.subMap(head, head + len0).entrySet().stream() //
             .collect(_map(entry -> entry.getKey() - head, entry -> entry.getValue().block(_ofs, _len))));
   }
+  // @Override
+  // public Tensor block(int ofs, int len) {
+  // throw new RuntimeException(); // FIXME
+  // }
 
   @Override // from Tensor
   public Stream<Tensor> stream() {
