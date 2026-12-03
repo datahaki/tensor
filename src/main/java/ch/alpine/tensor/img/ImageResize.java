@@ -34,7 +34,7 @@ public enum ImageResize {
   /** bicubic */
   DEGREE_3(RenderingHints.VALUE_INTERPOLATION_BICUBIC);
 
- private final Object object;
+  private final Object object;
 
   private ImageResize(Object object) {
     this.object = object;

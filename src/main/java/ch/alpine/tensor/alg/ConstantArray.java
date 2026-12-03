@@ -20,7 +20,7 @@ import ch.alpine.tensor.ext.Integers;
 public enum ConstantArray {
   ;
   /** @param entry non-null
-   * @param dimensions
+   * @param dimensions may also be an empty list
    * @return unmodifiable tensor with given dimensions and entries as given entry */
   public static Tensor of(Tensor entry, List<Integer> dimensions) {
     Tensor tensor = entry.copy();
@@ -30,7 +30,7 @@ public enum ConstantArray {
   }
 
   /** @param entry non-null
-   * @param dimensions
+   * @param dimensions may also be an empty array
    * @return unmodifiable tensor with given dimensions and entries as given entry */
   public static Tensor of(Tensor entry, int... dimensions) {
     return of(entry, Integers.asList(dimensions));
