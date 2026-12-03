@@ -2,6 +2,7 @@
 package ch.alpine.tensor.img;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -102,6 +103,7 @@ class ImageResizeTest {
   void testFactorNegativeFail(ImageResize imageResize) {
     Tensor tensor = Import.of("ch/alpine/tensor/img/album_au_gray.jpg");
     assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, Pi.VALUE.negate()));
+    assertNotNull(imageResize.interpolationHint());
   }
 
   @ParameterizedTest

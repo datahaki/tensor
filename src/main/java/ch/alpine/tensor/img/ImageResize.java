@@ -2,6 +2,7 @@
 package ch.alpine.tensor.img;
 
 import java.awt.Dimension;
+import java.awt.RenderingHints;
 import java.awt.geom.AffineTransform;
 import java.awt.image.AffineTransformOp;
 import java.awt.image.BufferedImage;
@@ -27,11 +28,21 @@ import ch.alpine.tensor.sca.Round;
  * @see MappedInterpolation */
 public enum ImageResize {
   /** nearest neighbor */
-  DEGREE_0,
+  DEGREE_0(RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR),
   /** bilinear */
-  DEGREE_1,
+  DEGREE_1(RenderingHints.VALUE_INTERPOLATION_BILINEAR),
   /** bicubic */
-  DEGREE_3;
+  DEGREE_3(RenderingHints.VALUE_INTERPOLATION_BICUBIC);
+
+ private final Object object;
+
+  private ImageResize(Object object) {
+    this.object = object;
+  }
+
+  public Object interpolationHint() {
+    return object;
+  }
 
   /** Careful: width and height may be constrained to be less equal to {@link Short#MAX_VALUE}
    * 
