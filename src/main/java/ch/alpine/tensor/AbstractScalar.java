@@ -29,7 +29,7 @@ public abstract class AbstractScalar implements Scalar {
   }
 
   @Override // from Tensor
-  public Tensor byRef(int i) {
+  public Tensor ref(int i) {
     throw new Throw(this, i);
   }
 

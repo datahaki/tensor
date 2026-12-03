@@ -341,8 +341,8 @@ class SparseArrayTest {
     Tensor expect = Tensors.fromString("{{1,0,3,0,0},{5,6,8,0,0},{1,2,3,4,5},{0,0,0,0,0}}");
     assertEquals(sparse, expect);
     SparseArray sa = (SparseArray) sparse;
-    assertInstanceOf(SparseArray.class, sa.byRef(1));
-    assertInstanceOf(SparseArray.class, sa.byRef(2));
+    assertInstanceOf(SparseArray.class, sa.ref(1));
+    assertInstanceOf(SparseArray.class, sa.ref(2));
   }
 
   @Test

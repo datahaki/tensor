@@ -34,7 +34,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
   }
 
   @Override // from AbstractTensor
-  public Tensor byRef(int i) {
+  public Tensor ref(int i) {
     return list.get(i);
   }
 
@@ -46,7 +46,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
     List<Integer> _index = Lists.rest(index);
     return head == ALL //
         ? Slash.of(this, tensor -> tensor.get(_index))
-        : byRef(head).get(_index);
+        : ref(head).get(_index);
   }
 
   @Override // from Tensor
@@ -141,7 +141,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
   @Override // from Tensor
   public Tensor dot(Tensor tensor) {
     int length = length();
-    if (length == 0 || byRef(0) instanceof Scalar) { // quick hint whether this is a vector
+    if (length == 0 || ref(0) instanceof Scalar) { // quick hint whether this is a vector
       Integers.requireEquals(length, tensor.length());
       return length == 0 //
           ? Hold.zero()

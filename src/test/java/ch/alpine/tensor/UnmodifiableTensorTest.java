@@ -128,7 +128,7 @@ class UnmodifiableTensorTest {
   void testByRefAccess() {
     Tensor tensor = HilbertMatrix.of(4).unmodifiable();
     AbstractTensor abstractTensor = (AbstractTensor) tensor;
-    assertThrows(UnsupportedOperationException.class, () -> abstractTensor.byRef(2).set(RealScalar.ZERO, 0));
+    assertThrows(UnsupportedOperationException.class, () -> abstractTensor.ref(2).set(RealScalar.ZERO, 0));
   }
 
   @Test

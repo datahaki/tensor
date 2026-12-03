@@ -11,17 +11,17 @@ import ch.alpine.tensor.spa.SparseArray;
 public abstract class AbstractTensor implements Tensor {
   @Override // from Tensor
   public final Scalar Get(int i) {
-    return (Scalar) byRef(i);
+    return (Scalar) ref(i);
   }
 
   @Override // from Tensor
   public final Scalar Get(int i, int j) {
-    return byRef(i).Get(j);
+    return ref(i).Get(j);
   }
 
   @Override // from Tensor
   public final Tensor get(int i) {
-    return byRef(i).copy();
+    return ref(i).copy();
   }
 
   @Override // from Tensor
@@ -52,7 +52,7 @@ public abstract class AbstractTensor implements Tensor {
     if (object instanceof Tensor tensor && //
         length() == tensor.length()) {
       Int i = new Int();
-      return tensor.stream().allMatch(entry -> entry.equals(byRef(i.getAndIncrement())));
+      return tensor.stream().allMatch(entry -> entry.equals(ref(i.getAndIncrement())));
     }
     return false;
   }

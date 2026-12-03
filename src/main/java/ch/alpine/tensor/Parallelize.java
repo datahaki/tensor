@@ -28,7 +28,7 @@ public enum Parallelize {
     if (lhs.length() == 0 || lhs.get(0) instanceof Scalar) // quick hint whether lhs is a vector
       return IntStream.range(0, Integers.requireEquals(lhs.length(), rhs.length())) //
           .parallel() //
-          .mapToObj(index -> rhs.byRef(index).multiply(lhs.Get(index))) //
+          .mapToObj(index -> rhs.ref(index).multiply(lhs.Get(index))) //
           .reduce(Tensor::add) //
           .orElse(Hold.zero());
     return Tensor.of(lhs.stream().parallel().map(entry -> entry.dot(rhs)));

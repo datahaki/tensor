@@ -17,8 +17,8 @@ class UnmodifiableSparseArray extends SparseArray {
   }
 
   @Override // from TensorImpl
-  public Tensor byRef(int i) {
-    return super.byRef(i).unmodifiable();
+  public Tensor ref(int i) {
+    return super.ref(i).unmodifiable();
   }
 
   @Override // from TensorImpl

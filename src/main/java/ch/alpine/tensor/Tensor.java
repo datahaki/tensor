@@ -125,7 +125,7 @@ public interface Tensor extends Iterable<Tensor> {
 
   /** @param i in the range 0, 1, ..., length() - 1
    * @return reference to i-th element */
-  Tensor byRef(int i);
+  Tensor ref(int i);
 
   /** non-negative index[...] refer to the position in the tensor
    * 

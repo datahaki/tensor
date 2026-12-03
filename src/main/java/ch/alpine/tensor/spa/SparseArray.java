@@ -84,7 +84,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
   }
 
   @Override // from AbstractTensor
-  public Tensor byRef(int i) {
+  public Tensor ref(int i) {
     Tensor tensor = navigableMap.get(requireInRange(i));
     if (Objects.isNull(tensor))
       return size.size() == 1 //
@@ -107,7 +107,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
       return new SparseArray(fallback, list, navigableMap.entrySet().stream() //
           .collect(_map(Entry::getKey, entry -> entry.getValue().get(_index)))); //
     }
-    return byRef(head).get(_index);
+    return ref(head).get(_index);
   }
 
   @Override // from Tensor
@@ -143,9 +143,9 @@ public class SparseArray extends AbstractTensor implements Serializable {
     int head = index.getFirst();
     if (index.size() == 1) // terminal case
       if (head == ALL)
-        IntStream.range(0, length()).forEach(i -> _set(i, function.apply((T) byRef(i)), _size));
+        IntStream.range(0, length()).forEach(i -> _set(i, function.apply((T) ref(i)), _size));
       else
-        _set(head, function.apply((T) byRef(head)), _size);
+        _set(head, function.apply((T) ref(head)), _size);
     else {
       List<Integer> _index = Lists.rest(index);
       if (head == ALL)
@@ -203,7 +203,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
       Integers.requireEquals(length(), tensor.length());
       return new SparseArray(fallback.add(sparseArray.fallback), size, //
           Stream.concat(navigableMap.keySet().stream(), sparseArray.navigableMap.keySet().stream()) //
-              .distinct().collect(_map(i -> i, i -> byRef(i).add(sparseArray.byRef(i))))).trim();
+              .distinct().collect(_map(i -> i, i -> ref(i).add(sparseArray.ref(i))))).trim();
     }
     return tensor.add(this);
   }
@@ -214,7 +214,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
       Integers.requireEquals(length(), tensor.length());
       return new SparseArray(fallback.subtract(sparseArray.fallback), size, //
           Stream.concat(navigableMap.keySet().stream(), sparseArray.navigableMap.keySet().stream()) //
-              .distinct().collect(_map(i -> i, i -> byRef(i).subtract(sparseArray.byRef(i))))).trim();
+              .distinct().collect(_map(i -> i, i -> ref(i).subtract(sparseArray.ref(i))))).trim();
     }
     return tensor.negate().add(this);
   }
@@ -290,7 +290,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
 
   @Override // from Tensor
   public Stream<Tensor> stream() {
-    return IntStream.range(0, length()).mapToObj(this::byRef);
+    return IntStream.range(0, length()).mapToObj(this::ref);
   }
 
   @Override // from Iterable
@@ -305,7 +305,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
 
       @Override
       public Tensor next() {
-        return byRef(count++);
+        return ref(count++);
       }
     };
   }
