@@ -47,7 +47,8 @@ class PlausibleRationalTest {
     Polynomial polynomial = Polynomial.fromRoots(Tensors.fromString("{1/2,7/5,20/3}"));
     Tensor roots = polynomial.roots();
     ScalarUnaryOperator suo = PlausibleRational.of(10);
-    Tensor maps = roots.maps(suo);
-    IO.println(maps);
+    Tensor raional = roots.maps(suo);
+    Tensor evalply = raional.maps(polynomial);
+    assertEquals(evalply, Tensors.vector(0, 0, 0));
   }
 }
