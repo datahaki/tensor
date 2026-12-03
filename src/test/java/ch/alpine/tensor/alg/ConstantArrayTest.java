@@ -3,7 +3,6 @@ package ch.alpine.tensor.alg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -13,11 +12,9 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Serialization;
-import ch.alpine.tensor.num.Pi;
 
 class ConstantArrayTest {
   @Test
@@ -45,14 +42,9 @@ class ConstantArrayTest {
 
   @Test
   void testScalar() {
-    Tensor repmat = ConstantArray.of(RealScalar.ZERO);
-    assertInstanceOf(Scalar.class, repmat);
-  }
-
-  @Test
-  void testScalar1() {
-    Tensor repmat = ConstantArray.of(Pi.VALUE, List.of());
-    assertInstanceOf(Scalar.class, repmat);
+    assertEquals(RealScalar.ONE, ConstantArray.of(RealScalar.ONE));
+    assertEquals(RealScalar.ONE, ConstantArray.of(RealScalar.ONE, new int[] {}));
+    assertEquals(RealScalar.ONE, ConstantArray.of(RealScalar.ONE, List.of()));
   }
 
   @Test
