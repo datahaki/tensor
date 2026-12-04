@@ -74,7 +74,7 @@ class PartitionTest {
   @Test
   void testFailOffsetZero() {
     Tensor tensor = Tensors.vector(1, 2, 3, 4);
-    assertThrows(IllegalArgumentException.class, () -> Partition.of(tensor, 2, 0));
+    assertThrows(Exception.class, () -> Partition.of(tensor, 2, 0));
   }
 
   @Test

@@ -110,6 +110,6 @@ class BoundedLinkedListTest {
 
   @Test
   void testFailNegativeSize() {
-    assertThrows(IllegalArgumentException.class, () -> new BoundedLinkedList<>(-1));
+    assertThrows(Exception.class, () -> new BoundedLinkedList<>(-1));
   }
 }

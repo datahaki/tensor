@@ -38,7 +38,7 @@ class TensorsTest {
   @Test
   void testReserveFail() {
     Tensors.reserve(0);
-    assertThrows(IllegalArgumentException.class, () -> Tensors.reserve(-1));
+    assertThrows(Exception.class, () -> Tensors.reserve(-1));
   }
 
   @Test

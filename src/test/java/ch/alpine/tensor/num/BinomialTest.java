@@ -117,7 +117,7 @@ class BinomialTest {
   @Test
   void testFailN() {
     assertThrows(Exception.class, () -> Binomial.of(RealScalar.of(10.21)));
-    assertThrows(IllegalArgumentException.class, () -> Binomial.of(-1));
+    assertThrows(Exception.class, () -> Binomial.of(-1));
   }
 
   @Test

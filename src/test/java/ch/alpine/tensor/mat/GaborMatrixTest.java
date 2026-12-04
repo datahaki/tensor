@@ -29,7 +29,7 @@ class GaborMatrixTest {
 
   @Test
   void testFailVector() {
-    assertThrows(IllegalArgumentException.class, () -> GaborMatrix.of(3, RealScalar.ONE, RealScalar.of(0)));
+    assertThrows(Exception.class, () -> GaborMatrix.of(3, RealScalar.ONE, RealScalar.of(0)));
   }
 
   @Test

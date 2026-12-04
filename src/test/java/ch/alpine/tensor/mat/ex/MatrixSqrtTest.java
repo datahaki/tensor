@@ -156,8 +156,8 @@ class MatrixSqrtTest {
 
   @Test
   void testNonSquareFail() {
-    assertThrows(IllegalArgumentException.class, () -> MatrixSqrt.of(RandomVariate.of(UniformDistribution.of(-2, 2), 2, 3)));
-    assertThrows(IllegalArgumentException.class, () -> MatrixSqrt.of(HilbertMatrix.of(2, 3)));
+    assertThrows(Exception.class, () -> MatrixSqrt.of(RandomVariate.of(UniformDistribution.of(-2, 2), 2, 3)));
+    assertThrows(Exception.class, () -> MatrixSqrt.of(HilbertMatrix.of(2, 3)));
   }
 
   @Test

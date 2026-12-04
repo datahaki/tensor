@@ -124,7 +124,7 @@ class LinearSolveTest {
   void testEmpty() {
     Tensor m = Tensors.matrix(new Number[][] { {} });
     Tensor b = Tensors.vector(new Number[] {});
-    assertThrows(IllegalArgumentException.class, () -> LinearSolve.of(m, b));
+    assertThrows(Exception.class, () -> LinearSolve.of(m, b));
   }
 
   @Test

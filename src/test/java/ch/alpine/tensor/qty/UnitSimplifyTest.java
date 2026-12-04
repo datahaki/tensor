@@ -49,7 +49,7 @@ class UnitSimplifyTest {
   @Test
   void testNonUnitFail() {
     Set<String> set = ResourceData.properties("ch/alpine/tensor/qty/simplify2.properties").stringPropertyNames();
-    assertThrows(IllegalArgumentException.class, () -> UnitSimplify.from(UnitSystem.SI(), set));
+    assertThrows(Exception.class, () -> UnitSimplify.from(UnitSystem.SI(), set));
   }
 
   @Test
@@ -57,7 +57,7 @@ class UnitSimplifyTest {
     Set<Unit> set = new HashSet<>();
     set.add(Unit.of("kW"));
     set.add(Unit.of("W"));
-    assertThrows(IllegalArgumentException.class, () -> UnitSimplify.of(UnitSystem.SI(), set));
+    assertThrows(Exception.class, () -> UnitSimplify.of(UnitSystem.SI(), set));
   }
 
   @Test

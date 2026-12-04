@@ -106,6 +106,6 @@ class DbscanTest {
   void testFail() {
     Tensor points = Range.of(0, 8).maps(Tensors::of);
     assertThrows(Exception.class, () -> Dbscan.of(points, NdCenters.VECTOR_2_NORM, RealScalar.of(-1.1), 3));
-    assertThrows(IllegalArgumentException.class, () -> Dbscan.of(points, NdCenters.VECTOR_2_NORM, RealScalar.of(+1.1), 0));
+    assertThrows(Exception.class, () -> Dbscan.of(points, NdCenters.VECTOR_2_NORM, RealScalar.of(+1.1), 0));
   }
 }

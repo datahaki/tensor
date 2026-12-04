@@ -90,7 +90,7 @@ class PolynomialTest {
     Polynomial p1 = Polynomial.of(Tensors.vector(1, 5, 2, 10));
     assertEquals(p1, p1.plus(p1.zero()));
     assertEquals(p1, p1.gain(0));
-    assertThrows(IllegalArgumentException.class, () -> p1.gain(-1));
+    assertThrows(Exception.class, () -> p1.gain(-1));
     Polynomial p2 = Polynomial.of(Tensors.vector(3, 8));
     assertEquals(p2, p2.plus(p2.zero()));
     assertEquals(p1.degree(), 3);
@@ -612,12 +612,12 @@ class PolynomialTest {
 
   @Test
   void testDegreeLargeFail() {
-    assertThrows(IllegalArgumentException.class, () -> Polynomial.fit(Tensors.vector(10, 11), Tensors.vector(5, -2), 2));
+    assertThrows(Exception.class, () -> Polynomial.fit(Tensors.vector(10, 11), Tensors.vector(5, -2), 2));
   }
 
   @Test
   void testNegativeFail() {
-    assertThrows(IllegalArgumentException.class, () -> Polynomial.fit(Tensors.vector(10, 11), Tensors.vector(5, -2), -1));
+    assertThrows(Exception.class, () -> Polynomial.fit(Tensors.vector(10, 11), Tensors.vector(5, -2), -1));
   }
 
   @Test

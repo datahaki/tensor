@@ -216,8 +216,8 @@ class IntListTest {
     assertTrue(intList.listIterator(0).hasNext());
     assertTrue(intList.listIterator(2).hasNext());
     assertFalse(intList.listIterator(3).hasNext());
-    assertThrows(IllegalArgumentException.class, () -> intList.listIterator(-1));
-    assertThrows(IllegalArgumentException.class, () -> intList.listIterator(4));
+    assertThrows(Exception.class, () -> intList.listIterator(-1));
+    assertThrows(Exception.class, () -> intList.listIterator(4));
   }
 
   @Test

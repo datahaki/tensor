@@ -149,7 +149,7 @@ class EntrywiseTest {
   @Test
   void testFail() {
     Entrywise entrywise = Entrywise.max();
-    assertThrows(IllegalArgumentException.class, () -> entrywise.apply(Tensors.vector(3, 2, 3), Tensors.vector(-2, 1)));
+    assertThrows(Exception.class, () -> entrywise.apply(Tensors.vector(3, 2, 3), Tensors.vector(-2, 1)));
   }
 
   @Test

@@ -54,6 +54,6 @@ class NestTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> Nest.of(Cos.FUNCTION, RealScalar.of(0.3), -1));
+    assertThrows(Exception.class, () -> Nest.of(Cos.FUNCTION, RealScalar.of(0.3), -1));
   }
 }

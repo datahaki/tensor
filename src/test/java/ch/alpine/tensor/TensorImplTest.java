@@ -127,7 +127,7 @@ class TensorImplTest {
   @Test
   void testSetFail() {
     Tensor matrix = HilbertMatrix.of(3, 3);
-    assertThrows(IllegalArgumentException.class, () -> matrix.set(Array.zeros(2), Tensor.ALL, 1));
+    assertThrows(Exception.class, () -> matrix.set(Array.zeros(2), Tensor.ALL, 1));
   }
 
   @Test

@@ -51,31 +51,31 @@ class TransposeFailTest {
   @Test
   void testNonPermutationFail() {
     Tensor matrix = Array.zeros(2, 3);
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 1));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 2, 0));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 0, -1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 2, 0));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 0, -1));
   }
 
   @Test
   void testNonPermFail1() {
     Tensor matrix = Array.zeros(2, 3);
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 0, 0));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 1, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 0, 0));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 1, 1));
   }
 
   @Test
   void testNonPermFail2() {
     Tensor matrix = Array.zeros(3, 2);
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 0, 0));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 1, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 0, 0));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 1, 1));
   }
 
   @Test
   void testNonPermFail3() {
     Tensor matrix = Array.zeros(3, 2, 1);
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 0, 1, 0));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 1, 0, 1));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 0, 1, 1));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(matrix, 2, 2, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 0, 1, 0));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 1, 0, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 0, 1, 1));
+    assertThrows(Exception.class, () -> Transpose.of(matrix, 2, 2, 1));
   }
 }

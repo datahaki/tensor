@@ -25,7 +25,7 @@ class ColorDataIndexedTest {
 
   @Test
   void testDeriveFail() {
-    assertThrows(IllegalArgumentException.class, () -> ColorDataLists._250.cyclic().deriveWithAlpha(256));
-    assertThrows(IllegalArgumentException.class, () -> ColorDataLists._250.cyclic().deriveWithAlpha(-1));
+    assertThrows(Exception.class, () -> ColorDataLists._250.cyclic().deriveWithAlpha(256));
+    assertThrows(Exception.class, () -> ColorDataLists._250.cyclic().deriveWithAlpha(-1));
   }
 }

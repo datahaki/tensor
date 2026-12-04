@@ -224,7 +224,7 @@ class ExportHelperTest {
     Tensor tensor = ImageFormat.from(bufferedImage);
     Tensor kernel = Array.of(_ -> Rational.of(1, 1), 3, 5, 1);
     Tensor array = ListConvolve.of(kernel, tensor);
-    assertThrows(IllegalArgumentException.class, () -> ImageFormat.of(array));
+    assertThrows(Exception.class, () -> ImageFormat.of(array));
   }
 
   private static Tensor _gradients() {

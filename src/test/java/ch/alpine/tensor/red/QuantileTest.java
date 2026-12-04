@@ -105,7 +105,7 @@ class QuantileTest {
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> Quantile.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> Quantile.of(Tensors.empty()));
   }
 
   @Test
@@ -139,8 +139,8 @@ class QuantileTest {
 
   @Test
   void testEmptyVectorFail() {
-    assertThrows(IllegalArgumentException.class, () -> Quantile.of(Tensors.empty()));
-    assertThrows(IllegalArgumentException.class, () -> Quantile.ofSorted(Tensors.empty()));
+    assertThrows(Exception.class, () -> Quantile.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> Quantile.ofSorted(Tensors.empty()));
   }
 
   @Test

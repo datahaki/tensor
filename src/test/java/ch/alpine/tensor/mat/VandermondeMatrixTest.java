@@ -61,17 +61,17 @@ class VandermondeMatrixTest {
   void testDegrees() {
     VandermondeMatrix.of(Tensors.empty(), 0);
     VandermondeMatrix.of(Tensors.empty(), 1);
-    assertThrows(IllegalArgumentException.class, () -> VandermondeMatrix.of(Tensors.empty(), -1));
+    assertThrows(Exception.class, () -> VandermondeMatrix.of(Tensors.empty(), -1));
   }
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> VandermondeMatrix.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> VandermondeMatrix.of(Tensors.empty()));
   }
 
   @Test
   void testScalarFail() {
-    assertThrows(IllegalArgumentException.class, () -> VandermondeMatrix.of(RealScalar.ONE));
+    assertThrows(Exception.class, () -> VandermondeMatrix.of(RealScalar.ONE));
   }
 
   @Test

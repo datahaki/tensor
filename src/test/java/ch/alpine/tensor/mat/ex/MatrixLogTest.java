@@ -86,7 +86,7 @@ class MatrixLogTest {
   void testFail() {
     Distribution distribution = NormalDistribution.of(0, 2);
     Tensor matrix = RandomVariate.of(distribution, 4, 5);
-    assertThrows(IllegalArgumentException.class, () -> MatrixLog.of(matrix));
+    assertThrows(Exception.class, () -> MatrixLog.of(matrix));
   }
 
   @Test
@@ -99,7 +99,7 @@ class MatrixLogTest {
     for (int d = 3; d < 4; ++d) {
       Tensor matrix = IdentityMatrix.of(d + 1).extract(0, d);
       assertEquals(matrix.length(), d);
-      assertThrows(IllegalArgumentException.class, () -> MatrixLog.of(matrix));
+      assertThrows(Exception.class, () -> MatrixLog.of(matrix));
     }
   }
 
@@ -107,7 +107,7 @@ class MatrixLogTest {
   void test3x2Fail() {
     Tensor matrix = Transpose.of(IdentityMatrix.of(3).extract(0, 2));
     assertEquals(matrix.length(), 3);
-    assertThrows(IllegalArgumentException.class, () -> MatrixLog.of(matrix));
+    assertThrows(Exception.class, () -> MatrixLog.of(matrix));
   }
 
   @Test

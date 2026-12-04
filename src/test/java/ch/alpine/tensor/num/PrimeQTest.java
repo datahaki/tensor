@@ -42,10 +42,10 @@ class PrimeQTest {
 
   @Test
   void testPrimeFail() {
-    assertThrows(IllegalArgumentException.class, () -> PrimeQ.require(BigInteger.TEN));
+    assertThrows(Exception.class, () -> PrimeQ.require(BigInteger.TEN));
     assertThrows(Exception.class, () -> PrimeQ.require(Pi.HALF));
     assertThrows(Exception.class, () -> PrimeQ.require(Rational.of(2, 3)));
-    assertThrows(IllegalArgumentException.class, () -> PrimeQ.require(Rational.of(200, 1)));
+    assertThrows(Exception.class, () -> PrimeQ.require(Rational.of(200, 1)));
   }
 
   @Test

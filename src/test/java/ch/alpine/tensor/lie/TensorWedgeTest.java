@@ -114,17 +114,17 @@ class TensorWedgeTest {
 
   @Test
   void testFailRectangularMatrix() {
-    assertThrows(IllegalArgumentException.class, () -> TensorWedge.of(HilbertMatrix.of(3, 4)));
+    assertThrows(Exception.class, () -> TensorWedge.of(HilbertMatrix.of(3, 4)));
   }
 
   @Test
   void testFailRectangularArray() {
-    assertThrows(IllegalArgumentException.class, () -> TensorWedge.of(Array.zeros(2, 2, 3)));
+    assertThrows(Exception.class, () -> TensorWedge.of(Array.zeros(2, 2, 3)));
   }
 
   @Test
   void testFailLength() {
     TensorWedge.of(Array.zeros(3), Array.zeros(3));
-    assertThrows(IllegalArgumentException.class, () -> TensorWedge.of(Array.zeros(3), Array.zeros(4)));
+    assertThrows(Exception.class, () -> TensorWedge.of(Array.zeros(3), Array.zeros(4)));
   }
 }

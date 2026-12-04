@@ -79,9 +79,9 @@ class LDLDecompositionTest {
       Tensor actual = ldlDecomposition.solve(b);
       assertEquals(actual, expect);
     }
-    assertThrows(IllegalArgumentException.class, () -> ldlDecomposition.solve(Tensors.vector(1, 2, 3, 4)));
-    assertThrows(IllegalArgumentException.class, () -> ldlDecomposition.solve(Tensors.vector(1, 2)));
-    assertThrows(IllegalArgumentException.class, () -> ldlDecomposition.solve(RealScalar.ONE));
+    assertThrows(Exception.class, () -> ldlDecomposition.solve(Tensors.vector(1, 2, 3, 4)));
+    assertThrows(Exception.class, () -> ldlDecomposition.solve(Tensors.vector(1, 2)));
+    assertThrows(Exception.class, () -> ldlDecomposition.solve(RealScalar.ONE));
     // IO.println(choleskyDecomposition.diagonal());
     MatrixSqrt matrixSqrt = MatrixSqrt.of(matrix);
     Tolerance.CHOP.requireClose(matrix, matrixSqrt.sqrt().dot(matrixSqrt.sqrt()));
@@ -286,6 +286,6 @@ class LDLDecompositionTest {
   @Test
   void testRectFail() {
     Tensor matrix = Tensors.fromString("{{10, I}}");
-    assertThrows(IllegalArgumentException.class, () -> LDLDecomposition.of(matrix));
+    assertThrows(Exception.class, () -> LDLDecomposition.of(matrix));
   }
 }

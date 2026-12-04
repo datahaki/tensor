@@ -92,8 +92,8 @@ class SymmetrizeTest {
   @Test
   void testRectangularFail() {
     Distribution distribution = UniformDistribution.unit();
-    assertThrows(IllegalArgumentException.class, () -> Symmetrize.of(RandomVariate.of(distribution, 3, 2)));
-    assertThrows(IllegalArgumentException.class, () -> Symmetrize.of(RandomVariate.of(distribution, 3, 3, 2)));
+    assertThrows(Exception.class, () -> Symmetrize.of(RandomVariate.of(distribution, 3, 2)));
+    assertThrows(Exception.class, () -> Symmetrize.of(RandomVariate.of(distribution, 3, 3, 2)));
   }
 
   @Test

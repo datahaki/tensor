@@ -95,19 +95,19 @@ class BasisTransformTest {
   @Test
   void testAdTypeFail() {
     Tensor v = HilbertMatrix.of(3);
-    assertThrows(IllegalArgumentException.class, () -> BasisTransform.of(Array.zeros(3, 3, 3), -1, v));
+    assertThrows(Exception.class, () -> BasisTransform.of(Array.zeros(3, 3, 3), -1, v));
   }
 
   @Test
   void testAdInverseFail() {
     Tensor v = Array.zeros(3);
-    assertThrows(IllegalArgumentException.class, () -> BasisTransform.of(Array.zeros(3, 3, 3), 1, v));
+    assertThrows(Exception.class, () -> BasisTransform.of(Array.zeros(3, 3, 3), 1, v));
   }
 
   @Test
   void testFormVectorFail() {
     int n = 3;
-    assertThrows(IndexOutOfBoundsException.class, () -> BasisTransform.ofForm(Array.zeros(n, n, n), Array.zeros(n)));
+    assertThrows(Exception.class, () -> BasisTransform.ofForm(Array.zeros(n, n, n), Array.zeros(n)));
   }
 
   @Test

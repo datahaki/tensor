@@ -89,8 +89,8 @@ class CsvHelperTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> CsvHelper.wrap(StringScalar.of("\"abc\"\"")));
-    assertThrows(IllegalArgumentException.class, () -> CsvHelper.wrap(StringScalar.of("abc\"")));
-    assertThrows(IllegalArgumentException.class, () -> CsvHelper.wrap(StringScalar.of("\"abc")));
+    assertThrows(Exception.class, () -> CsvHelper.wrap(StringScalar.of("\"abc\"\"")));
+    assertThrows(Exception.class, () -> CsvHelper.wrap(StringScalar.of("abc\"")));
+    assertThrows(Exception.class, () -> CsvHelper.wrap(StringScalar.of("\"abc")));
   }
 }

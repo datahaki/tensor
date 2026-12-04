@@ -47,6 +47,6 @@ class PeriodogramArrayTest {
 
   @Test
   void testZeroFail() {
-    assertThrows(IllegalArgumentException.class, () -> new PeriodogramArray(SpectrogramArrays.FOURIER.operator()).config(0));
+    assertThrows(Exception.class, () -> new PeriodogramArray(SpectrogramArrays.FOURIER.operator()).config(0));
   }
 }

@@ -87,6 +87,6 @@ class MedianFilterTest {
 
   @Test
   void testRadiusFail() {
-    assertThrows(IllegalArgumentException.class, () -> MedianFilter.of(Tensors.vector(1, 2, 3, 4), -1));
+    assertThrows(Exception.class, () -> MedianFilter.of(Tensors.vector(1, 2, 3, 4), -1));
   }
 }

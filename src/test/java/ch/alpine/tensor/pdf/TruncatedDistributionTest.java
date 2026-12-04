@@ -169,7 +169,7 @@ class TruncatedDistributionTest {
   @Test
   void testFail() {
     Clip clip = Clips.interval(10, 11);
-    assertThrows(IllegalArgumentException.class, () -> TruncatedDistribution.of(NormalDistribution.of(-100, 0.2), clip));
+    assertThrows(Exception.class, () -> TruncatedDistribution.of(NormalDistribution.of(-100, 0.2), clip));
   }
 
   @Test

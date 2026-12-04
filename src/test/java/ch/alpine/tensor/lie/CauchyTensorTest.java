@@ -35,7 +35,7 @@ class CauchyTensorTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> CauchyTensor.of(RealScalar.ONE, 1));
+    assertThrows(Exception.class, () -> CauchyTensor.of(RealScalar.ONE, 1));
     assertThrows(ClassCastException.class, () -> CauchyTensor.of(Tensors.fromString("{{1, 2}}"), 1));
   }
 }

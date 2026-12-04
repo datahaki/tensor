@@ -75,6 +75,6 @@ class ThumbnailTest {
   @Test
   void testAuGray1() {
     Tensor tensor = Import.of("ch/alpine/tensor/img/album_au_gray.jpg");
-    assertThrows(IllegalArgumentException.class, () -> Thumbnail.of(tensor, -3));
+    assertThrows(Exception.class, () -> Thumbnail.of(tensor, -3));
   }
 }

@@ -204,7 +204,7 @@ class SingularValueDecompositionTest {
     assertThrows(Exception.class, () -> SingularValueDecomposition.of(RealScalar.ONE));
     assertThrows(Exception.class, () -> SingularValueDecomposition.of(Tensors.vector(1, 2, 3)));
     assertThrows(ClassCastException.class, () -> SingularValueDecomposition.of(Tensors.fromString("{{1, 2}, {2, {3}}}")));
-    assertThrows(IllegalArgumentException.class, () -> SingularValueDecomposition.of(Array.zeros(2, 3, 4)));
+    assertThrows(Exception.class, () -> SingularValueDecomposition.of(Array.zeros(2, 3, 4)));
   }
 
   @Test

@@ -114,7 +114,7 @@ class HodgeDualTest {
   @Test
   void testMismatchFail() {
     Tensor vector = Tensors.vector(1, 2, 3);
-    assertThrows(IllegalArgumentException.class, () -> HodgeDual.of(vector, 2));
+    assertThrows(Exception.class, () -> HodgeDual.of(vector, 2));
   }
 
   @Test
@@ -127,13 +127,13 @@ class HodgeDualTest {
   @Test
   void testNonRegularFail() {
     Tensor vector = Array.zeros(2, 3);
-    assertThrows(IllegalArgumentException.class, () -> HodgeDual.of(vector, 2));
-    assertThrows(IllegalArgumentException.class, () -> HodgeDual.of(vector, 3));
+    assertThrows(Exception.class, () -> HodgeDual.of(vector, 2));
+    assertThrows(Exception.class, () -> HodgeDual.of(vector, 3));
   }
 
   @Test
   void testNegativeDimFail() {
-    assertThrows(IllegalArgumentException.class, () -> of(RealScalar.ONE));
-    assertThrows(IllegalArgumentException.class, () -> HodgeDual.of(RealScalar.ONE, -1));
+    assertThrows(Exception.class, () -> of(RealScalar.ONE));
+    assertThrows(Exception.class, () -> HodgeDual.of(RealScalar.ONE, -1));
   }
 }

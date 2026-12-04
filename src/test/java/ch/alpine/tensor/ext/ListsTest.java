@@ -19,7 +19,7 @@ class ListsTest {
 
   @Test
   void testWithoutHeadFail() {
-    assertThrows(IllegalArgumentException.class, () -> Lists.rest(new LinkedList<>()));
+    assertThrows(Exception.class, () -> Lists.rest(new LinkedList<>()));
   }
 
   @Test

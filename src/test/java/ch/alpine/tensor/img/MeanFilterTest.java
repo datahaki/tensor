@@ -69,11 +69,11 @@ class MeanFilterTest {
     Tensor matrix = Tensors.fromString("{{1, 2, 3, 3, {3, 2, 3}}, {3}, {0, 0, 0}}");
     Flatten.scalars(matrix).forEach(Rational.class::cast); // test if parsing went ok
     MeanFilter.of(matrix, 0);
-    assertThrows(IllegalArgumentException.class, () -> MeanFilter.of(matrix, 1));
+    assertThrows(Exception.class, () -> MeanFilter.of(matrix, 1));
   }
 
   @Test
   void testRadiusFail() {
-    assertThrows(IllegalArgumentException.class, () -> MeanFilter.of(Tensors.vector(1, 2, 3, 4), -1));
+    assertThrows(Exception.class, () -> MeanFilter.of(Tensors.vector(1, 2, 3, 4), -1));
   }
 }

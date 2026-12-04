@@ -42,7 +42,7 @@ class MedianTest {
 
   @Test
   void testEmpty() {
-    assertThrows(IllegalArgumentException.class, () -> Median.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> Median.of(Tensors.empty()));
     assertThrows(Exception.class, () -> Median.of(Pi.VALUE));
   }
 

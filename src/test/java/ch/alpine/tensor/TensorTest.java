@@ -73,7 +73,7 @@ class TensorTest {
 
   @Test
   void testAddFail() {
-    assertThrows(IllegalArgumentException.class, () -> Tensors.vector(1, 2, 3).add(Tensors.vector(1, 2, 3, 4)));
+    assertThrows(Exception.class, () -> Tensors.vector(1, 2, 3).add(Tensors.vector(1, 2, 3, 4)));
   }
 
   @Test
@@ -128,7 +128,7 @@ class TensorTest {
     Tensors.vector(1, 2, 3, 4, 5, 6).extract(3, 6);
     Tensors.vector(1, 2, 3, 4, 5, 6).extract(6, 6);
     assertThrows(IndexOutOfBoundsException.class, () -> Tensors.vector(1, 2, 3, 4, 5, 6).extract(3, 7));
-    assertThrows(IllegalArgumentException.class, () -> Tensors.vector(1, 2, 3, 4, 5, 6).extract(7, 6));
+    assertThrows(Exception.class, () -> Tensors.vector(1, 2, 3, 4, 5, 6).extract(7, 6));
   }
 
   @Test

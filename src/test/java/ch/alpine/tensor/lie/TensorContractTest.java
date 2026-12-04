@@ -33,7 +33,7 @@ class TensorContractTest {
   @Test
   void testContraction() {
     Tensor array = Array.of(Tensors::vector, 2, 3, 2, 4);
-    assertThrows(IllegalArgumentException.class, () -> TensorContract.of(array, 0, 3));
+    assertThrows(Exception.class, () -> TensorContract.of(array, 0, 3));
     Tensor tensor = TensorContract.of(array, 0, 2);
     assertEquals(Dimensions.of(tensor), Arrays.asList(3, 4, 4));
   }

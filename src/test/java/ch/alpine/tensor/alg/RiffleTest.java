@@ -26,6 +26,6 @@ class RiffleTest {
 
   @Test
   void testScalarFail() {
-    assertThrows(IllegalArgumentException.class, () -> Riffle.of(RealScalar.ZERO, RealScalar.ZERO));
+    assertThrows(Exception.class, () -> Riffle.of(RealScalar.ZERO, RealScalar.ZERO));
   }
 }

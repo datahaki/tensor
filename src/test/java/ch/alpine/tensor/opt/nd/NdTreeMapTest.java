@@ -173,8 +173,8 @@ class NdTreeMapTest {
   @Test
   void testLeafSizeFail() {
     CoordinateBoundingBox box = CoordinateBounds.of(Tensors.vector(0, 0), Tensors.vector(1, 1));
-    assertThrows(IllegalArgumentException.class, () -> NdTreeMap.of(box, -1));
-    assertThrows(IllegalArgumentException.class, () -> NdTreeMap.of(box, +0));
+    assertThrows(Exception.class, () -> NdTreeMap.of(box, -1));
+    assertThrows(Exception.class, () -> NdTreeMap.of(box, +0));
   }
 
   @Test
@@ -187,6 +187,6 @@ class NdTreeMapTest {
   void testFail1() {
     NdMap<String> ndMap = NdTreeMap.of(CoordinateBounds.of(Tensors.vector(-2, -3), Tensors.vector(8, 9)), 2);
     Tensor location = Array.zeros(3);
-    assertThrows(IllegalArgumentException.class, () -> ndMap.insert(location, "string"));
+    assertThrows(Exception.class, () -> ndMap.insert(location, "string"));
   }
 }

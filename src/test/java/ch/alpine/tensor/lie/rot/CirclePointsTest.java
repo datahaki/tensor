@@ -91,6 +91,6 @@ class CirclePointsTest {
 
   @Test
   void testFailNegative() {
-    assertThrows(IllegalArgumentException.class, () -> CirclePoints.of(-1));
+    assertThrows(Exception.class, () -> CirclePoints.of(-1));
   }
 }

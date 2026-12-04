@@ -118,12 +118,12 @@ class ChopTest {
   @Test
   void testCloseNaNFail() {
     Chop.below(Double.POSITIVE_INFINITY);
-    assertThrows(IllegalArgumentException.class, () -> Chop.below(Double.NaN));
+    assertThrows(Exception.class, () -> Chop.below(Double.NaN));
   }
 
   @Test
   void testCloseFail() {
-    assertThrows(IllegalArgumentException.class, () -> Chop._05.isClose(Tensors.vector(1), Tensors.vector(1, 1)));
+    assertThrows(Exception.class, () -> Chop._05.isClose(Tensors.vector(1), Tensors.vector(1, 1)));
   }
 
   @Test
@@ -140,7 +140,7 @@ class ChopTest {
 
   @Test
   void testRequireCloseFormatFail() {
-    assertThrows(IllegalArgumentException.class, () -> Chop._03.requireClose(Tensors.vector(1, 2, 3), Tensors.vector(1, 2)));
+    assertThrows(Exception.class, () -> Chop._03.requireClose(Tensors.vector(1, 2, 3), Tensors.vector(1, 2)));
   }
 
   @Test

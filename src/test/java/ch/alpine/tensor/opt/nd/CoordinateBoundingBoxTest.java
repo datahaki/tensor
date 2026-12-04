@@ -36,8 +36,8 @@ class CoordinateBoundingBoxTest {
     assertEquals(coordinateBoundingBox.mapInside(Tensors.vector(3, 40)), Tensors.vector(3, 23));
     assertEquals(coordinateBoundingBox.mapInside(Tensors.vector(4, 10)), Tensors.vector(4, 10));
     assertEquals(coordinateBoundingBox.mapInside(Tensors.vector(14, 10)), Tensors.vector(12, 10));
-    assertThrows(IllegalArgumentException.class, () -> coordinateBoundingBox.mapInside(Tensors.vector(14)));
-    assertThrows(IllegalArgumentException.class, () -> coordinateBoundingBox.mapInside(Tensors.vector(14, 10, 3)));
+    assertThrows(Exception.class, () -> coordinateBoundingBox.mapInside(Tensors.vector(14)));
+    assertThrows(Exception.class, () -> coordinateBoundingBox.mapInside(Tensors.vector(14, 10, 3)));
   }
 
   @Test

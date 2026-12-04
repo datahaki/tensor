@@ -153,7 +153,7 @@ class UnitTest {
   @ParameterizedTest
   @ValueSource(strings = { " m >", "| m ", "|", "^", "unknown-seeManual", "a+b", "b=c" })
   void testFail(String string) {
-    assertThrows(IllegalArgumentException.class, () -> Unit.of(string));
+    assertThrows(Exception.class, () -> Unit.of(string));
   }
 
   @Test

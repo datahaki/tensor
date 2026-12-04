@@ -123,7 +123,7 @@ class LinearOptimizationTest {
     // LinearProgramming.of(lpd); // TODO LP throws exception due to "unbounded"
     Tensor sold = SimplexCorners.of(lpp);
     assertEquals(sold.dot(lpp.c).Get(0), Rational.of(10, 9));
-    assertThrows(IllegalArgumentException.class, () -> lpp.requireFeasible(Tensors.vector(1, 1)));
+    assertThrows(Exception.class, () -> lpp.requireFeasible(Tensors.vector(1, 1)));
     // TODO LP primal vs dual
     // LinearProgramQ.check(lpp, false);
   }

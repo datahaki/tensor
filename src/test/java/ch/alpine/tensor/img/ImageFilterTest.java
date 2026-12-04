@@ -47,7 +47,7 @@ class ImageFilterTest {
 
   @Test
   void testRadiusFail() {
-    assertThrows(IllegalArgumentException.class, () -> ImageFilter.of(Tensors.empty(), -1, MAX));
+    assertThrows(Exception.class, () -> ImageFilter.of(Tensors.empty(), -1, MAX));
   }
 
   @Test

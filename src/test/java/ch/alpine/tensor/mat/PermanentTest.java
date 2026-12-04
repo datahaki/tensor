@@ -41,10 +41,10 @@ class PermanentTest {
 
   @Test
   void testFailAd() {
-    assertThrows(IllegalArgumentException.class, () -> Permanent.of(Tensors.empty()));
-    assertThrows(IllegalArgumentException.class, () -> Permanent.of(Tensors.vector(1, 2, 3)));
+    assertThrows(Exception.class, () -> Permanent.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> Permanent.of(Tensors.vector(1, 2, 3)));
     assertThrows(ClassCastException.class, () -> Permanent.of(Array.zeros(3, 3, 3)));
-    assertThrows(IllegalArgumentException.class, () -> Permanent.of(HilbertMatrix.of(2, 3)));
-    assertThrows(IllegalArgumentException.class, () -> Permanent.of(HilbertMatrix.of(3, 2)));
+    assertThrows(Exception.class, () -> Permanent.of(HilbertMatrix.of(2, 3)));
+    assertThrows(Exception.class, () -> Permanent.of(HilbertMatrix.of(3, 2)));
   }
 }

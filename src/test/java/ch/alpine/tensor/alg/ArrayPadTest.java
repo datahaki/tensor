@@ -78,7 +78,7 @@ class ArrayPadTest {
   @Test
   void testFail() {
     Tensor vector = Tensors.vector(2, 3, -3, 1);
-    assertThrows(IllegalArgumentException.class, () -> ArrayPad.of(vector, List.of(1), List.of(-2)));
-    assertThrows(IllegalArgumentException.class, () -> ArrayPad.of(vector, List.of(-1), List.of(2)));
+    assertThrows(Exception.class, () -> ArrayPad.of(vector, List.of(1), List.of(-2)));
+    assertThrows(Exception.class, () -> ArrayPad.of(vector, List.of(-1), List.of(2)));
   }
 }

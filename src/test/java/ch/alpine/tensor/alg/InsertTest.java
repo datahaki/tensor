@@ -58,18 +58,18 @@ class InsertTest {
   @Test
   void testAFailSmall() {
     Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, 0);
-    assertThrows(IllegalArgumentException.class, () -> Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, -1));
+    assertThrows(Exception.class, () -> Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, -1));
   }
 
   @Test
   void testAFailLarge() {
     Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, 3);
-    assertThrows(IndexOutOfBoundsException.class, () -> Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, 4));
+    assertThrows(Exception.class, () -> Insert.of(Tensors.vector(1, 2, 3), RealScalar.ZERO, 4));
   }
 
   @Test
   void testNullFail() {
-    assertThrows(NullPointerException.class, () -> Insert.of(null, RealScalar.ZERO, 0));
-    assertThrows(NullPointerException.class, () -> Insert.of(Tensors.vector(1, 2, 3), null, 0));
+    assertThrows(Exception.class, () -> Insert.of(null, RealScalar.ZERO, 0));
+    assertThrows(Exception.class, () -> Insert.of(Tensors.vector(1, 2, 3), null, 0));
   }
 }

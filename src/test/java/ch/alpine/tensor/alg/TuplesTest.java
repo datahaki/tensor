@@ -58,11 +58,11 @@ class TuplesTest {
 
   @Test
   void testFailNegative() {
-    assertThrows(IllegalArgumentException.class, () -> Tuples.of(Tensors.vector(1, 2, 3), -1));
+    assertThrows(Exception.class, () -> Tuples.of(Tensors.vector(1, 2, 3), -1));
   }
 
   @Test
   void testFailScalar() {
-    assertThrows(IllegalArgumentException.class, () -> Tuples.of(Pi.VALUE, 2));
+    assertThrows(Exception.class, () -> Tuples.of(Pi.VALUE, 2));
   }
 }

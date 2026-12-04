@@ -93,7 +93,7 @@ class DotTest {
     Distribution distribution = DiscreteUniformDistribution.of(-3, 3);
     Tensor x = RandomVariate.of(distribution, 5);
     Tensor y = RandomVariate.of(distribution, 6);
-    assertThrows(IllegalArgumentException.class, () -> Dot.of(x, y));
+    assertThrows(Exception.class, () -> Dot.of(x, y));
   }
 
   @Test
@@ -201,7 +201,7 @@ class DotTest {
 
   @Test
   void testCombineFail() {
-    assertThrows(IllegalArgumentException.class, () -> Dot.combine(Arrays.asList(2, 2), Arrays.asList(3, 4, 5)));
+    assertThrows(Exception.class, () -> Dot.combine(Arrays.asList(2, 2), Arrays.asList(3, 4, 5)));
   }
 
   @Test

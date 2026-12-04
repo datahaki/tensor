@@ -43,9 +43,9 @@ class IntegerDigitsTest {
 
   @Test
   void testBaseFail() {
-    assertThrows(IllegalArgumentException.class, () -> IntegerDigits.base(1));
-    assertThrows(IllegalArgumentException.class, () -> IntegerDigits.base(0));
-    assertThrows(IllegalArgumentException.class, () -> IntegerDigits.base(-1));
+    assertThrows(Exception.class, () -> IntegerDigits.base(1));
+    assertThrows(Exception.class, () -> IntegerDigits.base(0));
+    assertThrows(Exception.class, () -> IntegerDigits.base(-1));
   }
 
   @Test

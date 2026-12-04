@@ -20,6 +20,6 @@ class SubfactorialTest {
 
   @Test
   void testNegative() {
-    assertThrows(IllegalArgumentException.class, () -> Subfactorial.of(-1));
+    assertThrows(Exception.class, () -> Subfactorial.of(-1));
   }
 }

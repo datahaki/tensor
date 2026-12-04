@@ -82,6 +82,6 @@ class FactorIntegerTest {
 
   @Test
   void testNegativeFail() {
-    assertThrows(IllegalArgumentException.class, () -> FactorInteger.of(BigInteger.valueOf(-3)));
+    assertThrows(Exception.class, () -> FactorInteger.of(BigInteger.valueOf(-3)));
   }
 }

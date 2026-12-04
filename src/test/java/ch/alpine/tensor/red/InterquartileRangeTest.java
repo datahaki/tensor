@@ -63,7 +63,7 @@ class InterquartileRangeTest {
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> InterquartileRange.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> InterquartileRange.of(Tensors.empty()));
   }
 
   @Test

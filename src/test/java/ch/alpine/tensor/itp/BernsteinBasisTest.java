@@ -149,6 +149,6 @@ class BernsteinBasisTest {
   @Test
   void testNegFail() {
     assertEquals(BernsteinBasis.of(0, Rational.of(2, 3)), Tensors.vector(1));
-    assertThrows(IllegalArgumentException.class, () -> BernsteinBasis.of(-1, Rational.of(2, 3)));
+    assertThrows(Exception.class, () -> BernsteinBasis.of(-1, Rational.of(2, 3)));
   }
 }

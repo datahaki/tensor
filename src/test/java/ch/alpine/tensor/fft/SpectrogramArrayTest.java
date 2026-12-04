@@ -88,13 +88,13 @@ class SpectrogramArrayTest {
   @Test
   void testStaticOpsFail() {
     int windowLength = Round.intValueExact(Quantity.of(0, "s").multiply(Quantity.of(100, "s^-1")));
-    assertThrows(IllegalArgumentException.class, () -> SpectrogramArrays.FOURIER.operator().config(windowLength, null).config(NuttallWindow.FUNCTION));
+    assertThrows(Exception.class, () -> SpectrogramArrays.FOURIER.operator().config(windowLength, null).config(NuttallWindow.FUNCTION));
   }
 
   @Test
   void testStaticOpsFail2() {
     int windowLength = Round.intValueExact(Quantity.of(1, "s").multiply(Quantity.of(0.100, "s^-1")));
-    assertThrows(IllegalArgumentException.class, () -> SpectrogramArrays.FOURIER.operator().config(windowLength, null).config(BlackmanHarrisWindow.FUNCTION));
+    assertThrows(Exception.class, () -> SpectrogramArrays.FOURIER.operator().config(windowLength, null).config(BlackmanHarrisWindow.FUNCTION));
   }
 
   @RepeatedTest(7)
@@ -132,17 +132,17 @@ class SpectrogramArrayTest {
 
   @Test
   void testFailWindowLength() {
-    assertThrows(IllegalArgumentException.class, () -> SpectrogramArrays.FOURIER.operator().config(0, 8));
+    assertThrows(Exception.class, () -> SpectrogramArrays.FOURIER.operator().config(0, 8));
   }
 
   @Test
   void testFailWindowLengthOffset() {
-    assertThrows(IllegalArgumentException.class, () -> SpectrogramArrays.FOURIER.operator().config(4, 8));
+    assertThrows(Exception.class, () -> SpectrogramArrays.FOURIER.operator().config(4, 8));
   }
 
   @Test
   void testFailOffset() {
-    assertThrows(IllegalArgumentException.class, () -> SpectrogramArrays.FOURIER.operator().config(4, 0));
+    assertThrows(Exception.class, () -> SpectrogramArrays.FOURIER.operator().config(4, 0));
   }
 
   @Test

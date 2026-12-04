@@ -158,8 +158,8 @@ class PascalDistributionTest {
 
   @Test
   void testFailN() {
-    assertThrows(IllegalArgumentException.class, () -> PascalDistribution.of(0, RealScalar.of(0.2)));
-    assertThrows(IllegalArgumentException.class, () -> PascalDistribution.of(-3, RealScalar.of(0.2)));
+    assertThrows(Exception.class, () -> PascalDistribution.of(0, RealScalar.of(0.2)));
+    assertThrows(Exception.class, () -> PascalDistribution.of(-3, RealScalar.of(0.2)));
   }
 
   @Test

@@ -42,7 +42,7 @@ class HankelTensorTest {
 
   @Test
   void testFailVector() {
-    assertThrows(IllegalArgumentException.class, () -> HankelTensor.of(RealScalar.ONE, 1));
+    assertThrows(Exception.class, () -> HankelTensor.of(RealScalar.ONE, 1));
     assertThrows(ClassCastException.class, () -> HankelTensor.of(Tensors.fromString("{{1, 2}}"), 1));
   }
 

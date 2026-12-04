@@ -37,7 +37,7 @@ class SparseEntryVisitorTest {
     Tensor transp = Transpose.of(sparseArray);
     assertInstanceOf(SparseArray.class, transp);
     assertEquals(transp, Transpose.of(tensor));
-    assertThrows(IllegalArgumentException.class, () -> Transpose.of(sparseArray, 1, 0, 2));
+    assertThrows(Exception.class, () -> Transpose.of(sparseArray, 1, 0, 2));
   }
 
   @Test

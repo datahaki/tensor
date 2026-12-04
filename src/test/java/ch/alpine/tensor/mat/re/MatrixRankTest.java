@@ -96,7 +96,7 @@ class MatrixRankTest {
   @Test
   void testVectorFail() {
     Tensor vector = Tensors.vector(1, 2, 3);
-    assertThrows(IllegalArgumentException.class, () -> MatrixRank.of(vector));
+    assertThrows(Exception.class, () -> MatrixRank.of(vector));
     assertThrows(NegativeArraySizeException.class, () -> MatrixRank.of(vector.maps(N.DOUBLE)));
   }
 

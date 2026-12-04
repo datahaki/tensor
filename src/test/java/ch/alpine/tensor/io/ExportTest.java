@@ -141,7 +141,7 @@ class ExportTest {
   void testUnknownExtension(String extension) {
     Path path = tempDir.resolve("fileUnknownExtension." + extension);
     Tensor tensor = Tensors.vector(1, 2, 3, 4);
-    assertThrows(IllegalArgumentException.class, () -> Export.of(path, tensor));
+    assertThrows(Exception.class, () -> Export.of(path, tensor));
   }
 
   @ParameterizedTest

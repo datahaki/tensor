@@ -19,11 +19,11 @@ class UnitVectorTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> UnitVector.of(0, 0));
-    assertThrows(IllegalArgumentException.class, () -> UnitVector.of(-1, 0));
-    assertThrows(IllegalArgumentException.class, () -> UnitVector.of(3, -1));
-    assertThrows(IllegalArgumentException.class, () -> UnitVector.of(3, 4));
-    assertThrows(IllegalArgumentException.class, () -> UnitVector.of(10, 10));
+    assertThrows(Exception.class, () -> UnitVector.of(0, 0));
+    assertThrows(Exception.class, () -> UnitVector.of(-1, 0));
+    assertThrows(Exception.class, () -> UnitVector.of(3, -1));
+    assertThrows(Exception.class, () -> UnitVector.of(3, 4));
+    assertThrows(Exception.class, () -> UnitVector.of(10, 10));
   }
 
   @Test

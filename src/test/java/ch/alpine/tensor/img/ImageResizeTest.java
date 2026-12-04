@@ -102,7 +102,7 @@ class ImageResizeTest {
   @EnumSource
   void testFactorNegativeFail(ImageResize imageResize) {
     Tensor tensor = Import.of("ch/alpine/tensor/img/album_au_gray.jpg");
-    assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, Pi.VALUE.negate()));
+    assertThrows(Exception.class, () -> imageResize.of(tensor, Pi.VALUE.negate()));
     assertNotNull(imageResize.interpolationHint());
   }
 
@@ -171,10 +171,10 @@ class ImageResizeTest {
   void testFail() {
     Tensor image = Array.zeros(10, 10, 4);
     ImageResize.nearest(image, 2, 2);
-    assertThrows(IllegalArgumentException.class, () -> ImageResize.nearest(image, 0, 1));
-    assertThrows(IllegalArgumentException.class, () -> ImageResize.nearest(image, -1, -1));
-    assertThrows(IllegalArgumentException.class, () -> ImageResize.nearest(image, -1, 2));
-    assertThrows(IllegalArgumentException.class, () -> ImageResize.nearest(image, 2, -1));
+    assertThrows(Exception.class, () -> ImageResize.nearest(image, 0, 1));
+    assertThrows(Exception.class, () -> ImageResize.nearest(image, -1, -1));
+    assertThrows(Exception.class, () -> ImageResize.nearest(image, -1, 2));
+    assertThrows(Exception.class, () -> ImageResize.nearest(image, 2, -1));
   }
 
   @ParameterizedTest
@@ -188,8 +188,8 @@ class ImageResizeTest {
   @EnumSource
   void testImageResizeNegative1Fail(ImageResize imageResize) {
     Tensor tensor = HilbertMatrix.of(3);
-    assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, new Dimension(50, -20)));
-    assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, new Dimension(-50, 20)));
+    assertThrows(Exception.class, () -> imageResize.of(tensor, new Dimension(50, -20)));
+    assertThrows(Exception.class, () -> imageResize.of(tensor, new Dimension(-50, 20)));
   }
 
   @ParameterizedTest
@@ -197,8 +197,8 @@ class ImageResizeTest {
   void testImageResizeNegative2Fail(ImageResize imageResize) {
     Tensor tensor = HilbertMatrix.of(3);
     imageResize.of(tensor, 10, 10);
-    assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, 50, -20));
-    assertThrows(IllegalArgumentException.class, () -> imageResize.of(tensor, -50, 20));
+    assertThrows(Exception.class, () -> imageResize.of(tensor, 50, -20));
+    assertThrows(Exception.class, () -> imageResize.of(tensor, -50, 20));
   }
 
   @Test

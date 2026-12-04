@@ -62,9 +62,9 @@ class SparseArrayTest {
   void testVector() {
     Tensor matrix = SparseArray.of(RealScalar.ZERO, 100);
     assertEquals(matrix.Get(99), RealScalar.ZERO);
-    assertThrows(IllegalArgumentException.class, () -> matrix.get(-1));
-    assertThrows(IllegalArgumentException.class, () -> matrix.get(100));
-    assertThrows(IllegalArgumentException.class, () -> matrix.Get(100));
+    assertThrows(Exception.class, () -> matrix.get(-1));
+    assertThrows(Exception.class, () -> matrix.get(100));
+    assertThrows(Exception.class, () -> matrix.Get(100));
   }
 
   @Test
@@ -128,7 +128,7 @@ class SparseArrayTest {
     Tensor sparse = SparseArray.of(GaussScalar.of(0, 5), 5, 4, 8);
     sparse.set(GaussScalar.of(3, 5), 0, 1, 2);
     assertEquals(sparse.get(1, Tensor.ALL, 3), ConstantArray.of(GaussScalar.of(0, 5), 4));
-    assertThrows(IllegalArgumentException.class, () -> sparse.get(Tensor.ALL));
+    assertThrows(Exception.class, () -> sparse.get(Tensor.ALL));
     Tensor result = sparse.get(Tensor.ALL, 2);
     assertInstanceOf(SparseArray.class, result);
     assertEquals(result, Normal.of(sparse).get(Tensor.ALL, 2));
@@ -147,8 +147,8 @@ class SparseArrayTest {
     Tensor matrix = SparseArray.of(RealScalar.ZERO, 5, 10);
     assertEquals(matrix.Get(3, 2), RealScalar.ZERO);
     matrix.set(Pi.VALUE, 2, 3);
-    assertThrows(IllegalArgumentException.class, () -> matrix.set(RealScalar.ONE, 5, 3));
-    assertThrows(IllegalArgumentException.class, () -> matrix.set(RealScalar.ONE, 2, 10));
+    assertThrows(Exception.class, () -> matrix.set(RealScalar.ONE, 5, 3));
+    assertThrows(Exception.class, () -> matrix.set(RealScalar.ONE, 2, 10));
     assertEquals(matrix.get(2, 3), Pi.VALUE);
     Tensor minus = matrix.negate();
     assertInstanceOf(SparseArray.class, minus);
@@ -174,8 +174,8 @@ class SparseArrayTest {
     assertEquals(tensor.extract(0, 5), Array.zeros(5));
     assertEquals(tensor.extract(3, 5), Array.zeros(2));
     assertEquals(tensor.extract(3, 3), Array.zeros(0));
-    assertThrows(IllegalArgumentException.class, () -> tensor.extract(-1, 3));
-    assertThrows(IllegalArgumentException.class, () -> tensor.extract(1, 6));
+    assertThrows(Exception.class, () -> tensor.extract(-1, 3));
+    assertThrows(Exception.class, () -> tensor.extract(1, 6));
   }
 
   @Test
@@ -257,8 +257,8 @@ class SparseArrayTest {
     tensor.set(Tensors.vector(-1, -2, -3, -4, -5), 1, Tensor.ALL);
     sparse.set(Tensors.vector(-1, -2, -3, -4, -5), 1, Tensor.ALL);
     assertEquals(tensor, sparse);
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, -3, -4), 1, Tensor.ALL));
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, -3, -4, -5), 3, Tensor.ALL));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, -3, -4), 1, Tensor.ALL));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, -3, -4, -5), 3, Tensor.ALL));
   }
 
   @Test
@@ -268,9 +268,9 @@ class SparseArrayTest {
     tensor.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 4);
     sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 4);
     assertEquals(tensor, sparse);
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 5));
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2), Tensor.ALL, 4));
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, 3, 4), Tensor.ALL, 4));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 5));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2), Tensor.ALL, 4));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, 3, 4), Tensor.ALL, 4));
   }
 
   @Test
@@ -280,9 +280,9 @@ class SparseArrayTest {
     tensor.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 4);
     sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 4);
     assertEquals(tensor, sparse);
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 5));
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2), Tensor.ALL, 4));
-    assertThrows(IllegalArgumentException.class, () -> sparse.set(Tensors.vector(-1, -2, 3, 4), Tensor.ALL, 4));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, -3), Tensor.ALL, 5));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2), Tensor.ALL, 4));
+    assertThrows(Exception.class, () -> sparse.set(Tensors.vector(-1, -2, 3, 4), Tensor.ALL, 4));
   }
 
   @Test

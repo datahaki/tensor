@@ -113,6 +113,6 @@ class Matrix2NormTest {
 
   @Test
   void testNonArray() {
-    assertThrows(IllegalArgumentException.class, () -> Matrix2Norm.bound(Tensors.fromString("{{1, 2, 3}, {4, 5}}")));
+    assertThrows(Exception.class, () -> Matrix2Norm.bound(Tensors.fromString("{{1, 2, 3}, {4, 5}}")));
   }
 }

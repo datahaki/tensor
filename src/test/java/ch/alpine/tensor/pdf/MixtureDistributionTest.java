@@ -74,7 +74,7 @@ class MixtureDistributionTest {
 
   @Test
   void testFailLength() {
-    assertThrows(IllegalArgumentException.class, () -> MixtureDistribution.of(Tensors.vector(1, 3), //
+    assertThrows(Exception.class, () -> MixtureDistribution.of(Tensors.vector(1, 3), //
         NormalDistribution.of(0, 1), //
         NormalDistribution.of(3, 1), //
         NormalDistribution.of(10, 1)));

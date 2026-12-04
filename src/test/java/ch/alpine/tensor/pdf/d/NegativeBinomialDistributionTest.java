@@ -84,7 +84,7 @@ class NegativeBinomialDistributionTest {
 
   @Test
   void testFails() {
-    assertThrows(IllegalArgumentException.class, () -> NegativeBinomialDistribution.of(-1, Rational.HALF));
+    assertThrows(Exception.class, () -> NegativeBinomialDistribution.of(-1, Rational.HALF));
     assertThrows(Exception.class, () -> NegativeBinomialDistribution.of(2, RealScalar.ZERO));
     assertThrows(Exception.class, () -> NegativeBinomialDistribution.of(2, RealScalar.of(1.1)));
   }

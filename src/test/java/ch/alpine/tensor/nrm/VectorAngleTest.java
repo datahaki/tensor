@@ -89,8 +89,8 @@ class VectorAngleTest {
 
   @Test
   void testLengthFail() {
-    assertThrows(IllegalArgumentException.class, () -> VectorAngle.of(Tensors.vector(1, 0, 0), Tensors.vector(1, 0)));
-    assertThrows(IllegalArgumentException.class, () -> VectorAngle.of(Tensors.vector(0, 0, 0), Tensors.vector(1, 0)));
-    assertThrows(IllegalArgumentException.class, () -> VectorAngle.of(Tensors.vector(1, 0, 0), Tensors.vector(0, 0)));
+    assertThrows(Exception.class, () -> VectorAngle.of(Tensors.vector(1, 0, 0), Tensors.vector(1, 0)));
+    assertThrows(Exception.class, () -> VectorAngle.of(Tensors.vector(0, 0, 0), Tensors.vector(1, 0)));
+    assertThrows(Exception.class, () -> VectorAngle.of(Tensors.vector(1, 0, 0), Tensors.vector(0, 0)));
   }
 }

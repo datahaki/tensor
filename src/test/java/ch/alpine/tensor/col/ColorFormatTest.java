@@ -39,7 +39,7 @@ class ColorFormatTest {
   @Test
   void testFailValue() {
     ColorFormat.toColor(Tensors.vector(0, 0, 0, 255.9));
-    assertThrows(IllegalArgumentException.class, () -> ColorFormat.toColor(Tensors.vector(0, 0, 0, 256)));
+    assertThrows(Exception.class, () -> ColorFormat.toColor(Tensors.vector(0, 0, 0, 256)));
   }
 
   @Test

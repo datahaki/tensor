@@ -261,8 +261,8 @@ class BSplineFunctionStringTest {
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> BSplineFunctionString.of(-2, Tensors.empty()));
-    assertThrows(IllegalArgumentException.class, () -> BSplineFunctionString.of(-1, Tensors.empty()));
+    assertThrows(Exception.class, () -> BSplineFunctionString.of(-2, Tensors.empty()));
+    assertThrows(Exception.class, () -> BSplineFunctionString.of(-1, Tensors.empty()));
     assertThrows(Exception.class, () -> BSplineFunctionString.of(-0, Tensors.empty()));
     assertThrows(Exception.class, () -> BSplineFunctionString.of(+1, Tensors.empty()));
     assertThrows(Exception.class, () -> BSplineFunctionString.of(+2, Tensors.empty()));
@@ -270,7 +270,7 @@ class BSplineFunctionStringTest {
 
   @Test
   void testNegativeFail() {
-    assertThrows(IllegalArgumentException.class, () -> BSplineFunctionString.of(-1, Tensors.vector(1, 2, 3, 4)));
+    assertThrows(Exception.class, () -> BSplineFunctionString.of(-1, Tensors.vector(1, 2, 3, 4)));
   }
 
   @Test

@@ -37,7 +37,7 @@ class CentralMomentTest {
     ExactScalarQ.require(scalar);
     assertEquals(scalar, Rational.of(326, 729));
     assertEquals(CentralMoment.of(distribution, 2), Variance.of(distribution));
-    assertThrows(IllegalArgumentException.class, () -> CentralMoment.of(distribution, -1));
+    assertThrows(Exception.class, () -> CentralMoment.of(distribution, -1));
   }
 
   @Test

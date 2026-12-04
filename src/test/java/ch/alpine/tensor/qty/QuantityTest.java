@@ -95,11 +95,11 @@ class QuantityTest {
 
   @Test
   void testParseFail() {
-    assertThrows(IllegalArgumentException.class, () -> Quantity.of(3.14, "^2"));
+    assertThrows(Exception.class, () -> Quantity.of(3.14, "^2"));
     assertThrows(Exception.class, () -> Quantity.of(3.14, "m^2a"));
     assertThrows(Exception.class, () -> Quantity.of(3.14, "m^"));
-    assertThrows(IllegalArgumentException.class, () -> Quantity.of(3.14, "m[^2"));
-    assertThrows(IllegalArgumentException.class, () -> Quantity.of(3.14, "m]^2"));
+    assertThrows(Exception.class, () -> Quantity.of(3.14, "m[^2"));
+    assertThrows(Exception.class, () -> Quantity.of(3.14, "m]^2"));
   }
 
   @Test

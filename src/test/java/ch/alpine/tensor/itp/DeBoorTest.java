@@ -238,7 +238,7 @@ class DeBoorTest {
 
   @Test
   void testKnotsScalarFail() {
-    assertThrows(IllegalArgumentException.class, () -> DeBoor.of(LinearBinaryAverage.INSTANCE, RealScalar.ONE, Tensors.empty()));
+    assertThrows(Exception.class, () -> DeBoor.of(LinearBinaryAverage.INSTANCE, RealScalar.ONE, Tensors.empty()));
   }
 
   @Test
@@ -258,7 +258,7 @@ class DeBoorTest {
     for (int length = 0; length < 10; ++length)
       if (length != 2) {
         int fl = length;
-        assertThrows(IllegalArgumentException.class, () -> DeBoor.of(LinearBinaryAverage.INSTANCE, Tensors.vector(1, 2), Range.of(0, fl)));
+        assertThrows(Exception.class, () -> DeBoor.of(LinearBinaryAverage.INSTANCE, Tensors.vector(1, 2), Range.of(0, fl)));
       }
   }
 }

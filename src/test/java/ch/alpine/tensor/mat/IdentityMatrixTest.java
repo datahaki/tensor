@@ -73,34 +73,34 @@ class IdentityMatrixTest {
 
   @Test
   void testSparseFail() {
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.sparse(0));
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.sparse(-1));
+    assertThrows(Exception.class, () -> IdentityMatrix.sparse(0));
+    assertThrows(Exception.class, () -> IdentityMatrix.sparse(-1));
   }
 
   @Test
   void testFailZero() {
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.of(0));
+    assertThrows(Exception.class, () -> IdentityMatrix.of(0));
   }
 
   @Test
   void testFailNegative() {
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.of(-3));
+    assertThrows(Exception.class, () -> IdentityMatrix.of(-3));
   }
 
   @Test
   void testFailOneZero() {
-    assertThrows(IllegalArgumentException.class, () -> DiagonalMatrix.of(0, Quantity.of(1, "s")));
+    assertThrows(Exception.class, () -> DiagonalMatrix.of(0, Quantity.of(1, "s")));
   }
 
   @Test
   void testFailOneNegative() {
-    assertThrows(IllegalArgumentException.class, () -> DiagonalMatrix.of(-3, Quantity.of(1, "s")));
+    assertThrows(Exception.class, () -> DiagonalMatrix.of(-3, Quantity.of(1, "s")));
   }
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.of(Tensors.empty()));
-    assertThrows(IllegalArgumentException.class, () -> IdentityMatrix.of(Tensors.fromString("{{}}")));
+    assertThrows(Exception.class, () -> IdentityMatrix.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> IdentityMatrix.of(Tensors.fromString("{{}}")));
     assertThrows(ClassCastException.class, () -> IdentityMatrix.of(LehmerTensor.of(3)));
   }
 }

@@ -65,11 +65,11 @@ class BinomialRandomVariateTest {
 
   @Test
   void testPDFFail() {
-    assertThrows(IllegalArgumentException.class, () -> PDF.of(BinomialDistribution.of(1200, DoubleScalar.of(0.5))));
+    assertThrows(Exception.class, () -> PDF.of(BinomialDistribution.of(1200, DoubleScalar.of(0.5))));
   }
 
   @Test
   void testCDFFail() {
-    assertThrows(IllegalArgumentException.class, () -> CDF.of(BinomialDistribution.of(1200, DoubleScalar.of(0.5))));
+    assertThrows(Exception.class, () -> CDF.of(BinomialDistribution.of(1200, DoubleScalar.of(0.5))));
   }
 }

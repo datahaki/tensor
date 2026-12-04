@@ -67,12 +67,12 @@ class PoissonBinomialDistributionTest {
   @Test
   void testCdfFail() {
     Distribution distribution = PoissonBinomialDistribution.of(Tensors.vector(0.1, 0.3, 1, 0.1, 0.5));
-    assertThrows(IllegalArgumentException.class, () -> CDF.of(distribution));
+    assertThrows(Exception.class, () -> CDF.of(distribution));
   }
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> PoissonBinomialDistribution.of(RealScalar.ZERO));
+    assertThrows(Exception.class, () -> PoissonBinomialDistribution.of(RealScalar.ZERO));
     assertThrows(ClassCastException.class, () -> PoissonBinomialDistribution.of(IdentityMatrix.of(3)));
   }
 

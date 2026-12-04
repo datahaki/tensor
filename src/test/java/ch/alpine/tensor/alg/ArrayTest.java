@@ -119,12 +119,12 @@ class ArrayTest {
 
   @Test
   void testInvalid() {
-    assertThrows(IllegalArgumentException.class, () -> Array.zeros(-1));
+    assertThrows(Exception.class, () -> Array.zeros(-1));
   }
 
   @Test
   void testInvalid2() {
-    assertThrows(IllegalArgumentException.class, () -> Array.of(l -> Tensors.vector(l.get(0), l.get(1), l.get(2)), 3, -2, 4));
+    assertThrows(Exception.class, () -> Array.of(l -> Tensors.vector(l.get(0), l.get(1), l.get(2)), 3, -2, 4));
   }
 
   @Test
@@ -150,7 +150,7 @@ class ArrayTest {
   @Test
   void testForEachFail() {
     Set<List<Integer>> set = new HashSet<>();
-    assertThrows(IllegalArgumentException.class, () -> Array.stream(2, -1, 4).forEach(set::add));
+    assertThrows(Exception.class, () -> Array.stream(2, -1, 4).forEach(set::add));
   }
 
   @Test

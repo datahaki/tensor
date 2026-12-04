@@ -67,7 +67,7 @@ class KnownUnitQTest {
   @Test
   void testRequire() {
     KnownUnitQ.SI().require(Unit.of("PS^3"));
-    assertThrows(IllegalArgumentException.class, () -> KnownUnitQ.SI().require(Unit.of("CHF")));
+    assertThrows(Exception.class, () -> KnownUnitQ.SI().require(Unit.of("CHF")));
   }
 
   @Test

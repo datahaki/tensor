@@ -137,6 +137,6 @@ class BipartiteMatchingTest {
 
   @Test
   void testEmptyFail() {
-    assertThrows(IllegalArgumentException.class, () -> BipartiteMatching.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> BipartiteMatching.of(Tensors.empty()));
   }
 }

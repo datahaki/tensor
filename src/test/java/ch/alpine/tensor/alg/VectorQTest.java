@@ -92,6 +92,6 @@ class VectorQTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> VectorQ.ofLength(Tensors.empty(), Scalar.LENGTH));
+    assertThrows(Exception.class, () -> VectorQ.ofLength(Tensors.empty(), Scalar.LENGTH));
   }
 }

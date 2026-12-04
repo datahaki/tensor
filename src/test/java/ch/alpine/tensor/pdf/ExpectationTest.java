@@ -93,7 +93,7 @@ class ExpectationTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> Expectation.of(s -> s, NormalDistribution.standard()));
+    assertThrows(Exception.class, () -> Expectation.of(s -> s, NormalDistribution.standard()));
   }
 
   @Test

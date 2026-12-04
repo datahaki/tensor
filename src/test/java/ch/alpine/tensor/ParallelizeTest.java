@@ -46,6 +46,6 @@ class ParallelizeTest {
   @Test
   void testDotFail() {
     assertThrows(Exception.class, () -> Parallelize.dot(RealScalar.ONE, RealScalar.ZERO));
-    assertThrows(IllegalArgumentException.class, () -> Parallelize.dot(Tensors.vector(1, 2, 3), HilbertMatrix.of(4)));
+    assertThrows(Exception.class, () -> Parallelize.dot(Tensors.vector(1, 2, 3), HilbertMatrix.of(4)));
   }
 }

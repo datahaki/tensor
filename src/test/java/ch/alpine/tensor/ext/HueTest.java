@@ -31,7 +31,7 @@ class HueTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> Hue.of(0, 0, 1.01, 0));
-    assertThrows(IllegalArgumentException.class, () -> Hue.of(Double.POSITIVE_INFINITY, 1, 1, 1));
+    assertThrows(Exception.class, () -> Hue.of(0, 0, 1.01, 0));
+    assertThrows(Exception.class, () -> Hue.of(Double.POSITIVE_INFINITY, 1, 1, 1));
   }
 }

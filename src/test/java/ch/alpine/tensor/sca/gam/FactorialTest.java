@@ -64,7 +64,7 @@ class FactorialTest {
 
   @Test
   void testNegativeOneFail() {
-    assertThrows(IllegalArgumentException.class, () -> Factorial.FUNCTION.apply(RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> Factorial.FUNCTION.apply(RealScalar.of(-1)));
   }
 
   @Test

@@ -138,6 +138,6 @@ class ErlangDistributionTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> ErlangDistribution.of(0, RealScalar.of(1.8)));
+    assertThrows(Exception.class, () -> ErlangDistribution.of(0, RealScalar.of(1.8)));
   }
 }

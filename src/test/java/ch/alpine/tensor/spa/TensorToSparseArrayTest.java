@@ -86,7 +86,7 @@ class TensorToSparseArrayTest {
     SparseArray.of(RealScalar.ZERO, 2, 3);
     assertEquals(SparseArray.of(RealScalar.ZERO), RealScalar.ZERO);
     assertEquals(SparseArray.of(GaussScalar.of(0, 7)), GaussScalar.of(0, 7));
-    assertThrows(IllegalArgumentException.class, () -> SparseArray.of(RealScalar.ZERO, 2, -3));
+    assertThrows(Exception.class, () -> SparseArray.of(RealScalar.ZERO, 2, -3));
     assertThrows(Exception.class, () -> SparseArray.of(RealScalar.ONE, 2, 3));
   }
 

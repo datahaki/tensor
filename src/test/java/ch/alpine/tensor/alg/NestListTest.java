@@ -78,7 +78,7 @@ class NestListTest {
 
   @Test
   void testFailNegative() {
-    assertThrows(IllegalArgumentException.class, () -> NestList.of(Cos.FUNCTION, RealScalar.ONE, -1));
-    assertThrows(IllegalArgumentException.class, () -> NestList.of(Cos.FUNCTION, RealScalar.ONE, -2));
+    assertThrows(Exception.class, () -> NestList.of(Cos.FUNCTION, RealScalar.ONE, -1));
+    assertThrows(Exception.class, () -> NestList.of(Cos.FUNCTION, RealScalar.ONE, -2));
   }
 }

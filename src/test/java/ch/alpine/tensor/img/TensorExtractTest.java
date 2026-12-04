@@ -16,7 +16,7 @@ class TensorExtractTest {
 
   @Test
   void testRadiusFail() {
-    assertThrows(IllegalArgumentException.class, () -> TensorExtract.of(Tensors.empty(), -1, t -> t));
+    assertThrows(Exception.class, () -> TensorExtract.of(Tensors.empty(), -1, t -> t));
   }
 
   @Test

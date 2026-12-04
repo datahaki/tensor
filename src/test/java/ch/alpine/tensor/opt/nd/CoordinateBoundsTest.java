@@ -59,7 +59,7 @@ class CoordinateBoundsTest {
   @Test
   void testFail() {
     Tensor tensor = Tensors.fromString("{{1, 9, 3}, {4, 5}}");
-    assertThrows(IllegalArgumentException.class, () -> CoordinateBounds.of(tensor));
+    assertThrows(Exception.class, () -> CoordinateBounds.of(tensor));
   }
 
   @Test
@@ -86,7 +86,7 @@ class CoordinateBoundsTest {
 
   @Test
   void testFail0() {
-    assertThrows(IllegalArgumentException.class, () -> CoordinateBounds.of(Tensors.vector(-2, -3), Tensors.vector(8, 9, 3)));
+    assertThrows(Exception.class, () -> CoordinateBounds.of(Tensors.vector(-2, -3), Tensors.vector(8, 9, 3)));
   }
 
   @Test

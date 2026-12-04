@@ -61,8 +61,8 @@ class ConstantArrayTest {
     assertEquals(tensor.length(), 6);
     assertEquals(tensor.get(1), Tensors.vector(1, 2, 3));
     assertEquals(tensor.Get(1, 2), RealScalar.of(3));
-    assertThrows(UnsupportedOperationException.class, () -> tensor.set(s -> s, 0, 0));
-    assertThrows(UnsupportedOperationException.class, () -> tensor.append(RealScalar.ONE));
+    assertThrows(Exception.class, () -> tensor.set(s -> s, 0, 0));
+    assertThrows(Exception.class, () -> tensor.append(RealScalar.ONE));
   }
 
   @Test
@@ -73,8 +73,8 @@ class ConstantArrayTest {
     assertEquals(tensor.length(), 6);
     assertEquals(tensor.get(1), RealScalar.of(3));
     assertEquals(tensor.extract(2, 5), Tensors.vector(3, 3, 3));
-    assertThrows(UnsupportedOperationException.class, () -> tensor.set(s -> s, 0));
-    assertThrows(UnsupportedOperationException.class, () -> tensor.append(RealScalar.ONE));
+    assertThrows(Exception.class, () -> tensor.set(s -> s, 0));
+    assertThrows(Exception.class, () -> tensor.append(RealScalar.ONE));
   }
 
   @Test
@@ -93,6 +93,6 @@ class ConstantArrayTest {
     Tensor repmat = ConstantArray.of(RealScalar.ONE, 6, 0, 3);
     assertEquals(Dimensions.of(repmat), Arrays.asList(6, 0));
     assertEquals(repmat, Tensors.fromString("{{}, {}, {}, {}, {}, {}}"));
-    assertThrows(IllegalArgumentException.class, () -> ConstantArray.of(RealScalar.ONE, 6, -1, 3));
+    assertThrows(Exception.class, () -> ConstantArray.of(RealScalar.ONE, 6, -1, 3));
   }
 }

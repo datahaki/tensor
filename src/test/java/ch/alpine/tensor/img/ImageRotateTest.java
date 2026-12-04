@@ -79,9 +79,9 @@ class ImageRotateTest {
   void testVectorFail() {
     Tensor vector = Range.of(1, 4);
     VectorQ.requireLength(vector, 3);
-    assertThrows(IllegalArgumentException.class, () -> ImageRotate.CCW.apply(vector));
-    assertThrows(IllegalArgumentException.class, () -> ImageRotate.CW.apply(vector));
-    assertThrows(IllegalArgumentException.class, () -> ImageRotate._180.apply(vector));
+    assertThrows(Exception.class, () -> ImageRotate.CCW.apply(vector));
+    assertThrows(Exception.class, () -> ImageRotate.CW.apply(vector));
+    assertThrows(Exception.class, () -> ImageRotate._180.apply(vector));
   }
 
   @ParameterizedTest

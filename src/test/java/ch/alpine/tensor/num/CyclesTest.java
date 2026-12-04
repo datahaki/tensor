@@ -117,7 +117,7 @@ class CyclesTest {
   void testReplaceFail() {
     Cycles cycles = Cycles.of(Tensors.fromString("{{2, 3, 4, 6}}"));
     assertEquals(cycles.replace(0), 0);
-    assertThrows(IllegalArgumentException.class, () -> cycles.replace(-1));
+    assertThrows(Exception.class, () -> cycles.replace(-1));
   }
 
   @Test

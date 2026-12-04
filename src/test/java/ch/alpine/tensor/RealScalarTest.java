@@ -162,7 +162,7 @@ class RealScalarTest {
   void testAtomicFail() {
     AtomicLong number = new AtomicLong(12345678901234L);
     RealScalar.of(number);
-    // assertThrows(IllegalArgumentException.class, () -> RealScalar.of(number));
+    // assertThrows(Exception.class, () -> RealScalar.of(number));
   }
 
   @Test
@@ -171,7 +171,7 @@ class RealScalarTest {
     Scalar scalar = RealScalar.of(number.intValue());
     assertEquals(scalar, RealScalar.of(123));
     RealScalar.of(number);
-    // assertThrows(IllegalArgumentException.class, () -> RealScalar.of(number));
+    // assertThrows(Exception.class, () -> RealScalar.of(number));
   }
 
   @Test

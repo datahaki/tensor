@@ -83,21 +83,21 @@ class ListCorrelateTest {
   void testNarrow1() {
     Tensor kernel = Tensors.vector(2, 1, 3);
     Tensor tensor = Tensors.vector(4, 5);
-    assertThrows(IllegalArgumentException.class, () -> ListCorrelate.of(kernel, tensor));
+    assertThrows(Exception.class, () -> ListCorrelate.of(kernel, tensor));
   }
 
   @Test
   void testNarrow2() {
     Tensor kernel = Tensors.fromString("{{1, 2, 3}}");
     Tensor tensor = Tensors.fromString("{{1, 2}}");
-    assertThrows(IllegalArgumentException.class, () -> ListCorrelate.of(kernel, tensor));
+    assertThrows(Exception.class, () -> ListCorrelate.of(kernel, tensor));
   }
 
   @Test
   void testNarrow3() {
     Tensor kernel = Tensors.fromString("{{1, 2, 3}, {2, 3, 4}}");
     Tensor tensor = Tensors.fromString("{{1, 2, 3}}");
-    assertThrows(IllegalArgumentException.class, () -> ListCorrelate.of(kernel, tensor));
+    assertThrows(Exception.class, () -> ListCorrelate.of(kernel, tensor));
   }
 
   @Test

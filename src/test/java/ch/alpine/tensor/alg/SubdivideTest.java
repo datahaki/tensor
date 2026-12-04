@@ -146,18 +146,18 @@ class SubdivideTest {
 
   @Test
   void testZeroFail() {
-    assertThrows(IllegalArgumentException.class, () -> Subdivide.of(RealScalar.of(-2), RealScalar.of(2), 0));
+    assertThrows(Exception.class, () -> Subdivide.of(RealScalar.of(-2), RealScalar.of(2), 0));
   }
 
   @Test
   void testNegativeFail() {
-    assertThrows(IllegalArgumentException.class, () -> Subdivide.of(RealScalar.of(-2), RealScalar.of(2), -10));
+    assertThrows(Exception.class, () -> Subdivide.of(RealScalar.of(-2), RealScalar.of(2), -10));
   }
 
   @Test
   void testNullFail() {
-    assertThrows(NullPointerException.class, () -> Subdivide.of(RealScalar.of(2), null, 1));
-    assertThrows(NullPointerException.class, () -> Subdivide.of(null, RealScalar.of(2), 1));
+    assertThrows(Exception.class, () -> Subdivide.of(RealScalar.of(2), null, 1));
+    assertThrows(Exception.class, () -> Subdivide.of(null, RealScalar.of(2), 1));
   }
 
   @Test

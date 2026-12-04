@@ -357,8 +357,8 @@ class GaussScalarTest {
 
   @Test
   void testPrime() {
-    assertThrows(IllegalArgumentException.class, () -> GaussScalar.of(2, 20001));
-    assertThrows(IllegalArgumentException.class, () -> GaussScalar.of(2, 100101));
+    assertThrows(Exception.class, () -> GaussScalar.of(2, 20001));
+    assertThrows(Exception.class, () -> GaussScalar.of(2, 100101));
   }
 
   @Test

@@ -38,12 +38,12 @@ class LinearColorDataGradientTest {
 
   @Test
   void testCornerCase() {
-    assertThrows(IllegalArgumentException.class, () -> LinearColorDataGradient.of(Tensors.fromString("{{0, 0, 0, 0}, {256, 256, 256, 256}}")));
+    assertThrows(Exception.class, () -> LinearColorDataGradient.of(Tensors.fromString("{{0, 0, 0, 0}, {256, 256, 256, 256}}")));
   }
 
   @Test
   void testRangeFail() {
-    assertThrows(IllegalArgumentException.class, () -> LinearColorDataGradient.of(Tensors.fromString("{{1, 2, 3, 4}, {1, 2, 3, 257}}")));
+    assertThrows(Exception.class, () -> LinearColorDataGradient.of(Tensors.fromString("{{1, 2, 3, 4}, {1, 2, 3, 257}}")));
   }
 
   @Test

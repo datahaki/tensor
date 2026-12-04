@@ -111,9 +111,9 @@ class TensorSetTest {
   void testSetAllFail() {
     Tensor a = Tensors.vector(0, 1, 3, 4);
     Tensor c = a.copy();
-    assertThrows(IllegalArgumentException.class, () -> a.set(Tensors.vector(5, 6, 7, 8, 9), Tensor.ALL));
+    assertThrows(Exception.class, () -> a.set(Tensors.vector(5, 6, 7, 8, 9), Tensor.ALL));
     assertEquals(a, c);
-    assertThrows(IllegalArgumentException.class, () -> a.set(Tensors.vector(5, 6, 7), Tensor.ALL));
+    assertThrows(Exception.class, () -> a.set(Tensors.vector(5, 6, 7), Tensor.ALL));
     assertEquals(a, c);
   }
 

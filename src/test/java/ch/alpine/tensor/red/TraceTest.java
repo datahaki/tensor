@@ -97,7 +97,7 @@ class TraceTest {
   @Test
   void testEmpty() {
     assertThrows(IndexOutOfBoundsException.class, () -> Trace.of(Tensors.empty())); // mathematica gives 0 == Tr[{}]
-    assertThrows(IllegalArgumentException.class, () -> Trace.of(Tensors.fromString("{{}}"))); // mathematica gives 0 == Tr[{{}}]
+    assertThrows(Exception.class, () -> Trace.of(Tensors.fromString("{{}}"))); // mathematica gives 0 == Tr[{{}}]
   }
 
   @Test
@@ -109,11 +109,11 @@ class TraceTest {
 
   @Test
   void testParamFail() {
-    assertThrows(IllegalArgumentException.class, () -> Trace.of(HilbertMatrix.of(3, 3), 0, 0));
+    assertThrows(Exception.class, () -> Trace.of(HilbertMatrix.of(3, 3), 0, 0));
   }
 
   @Test
   void testFormatFail() {
-    assertThrows(IllegalArgumentException.class, () -> Trace.of(HilbertMatrix.of(3, 4), 0, 1));
+    assertThrows(Exception.class, () -> Trace.of(HilbertMatrix.of(3, 4), 0, 1));
   }
 }

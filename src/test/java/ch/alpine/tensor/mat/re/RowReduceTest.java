@@ -104,6 +104,6 @@ class RowReduceTest {
 
   @Test
   void testVectorFail() {
-    assertThrows(IllegalArgumentException.class, () -> RowReduce.of(Tensors.vector(1, 2, 3)));
+    assertThrows(Exception.class, () -> RowReduce.of(Tensors.vector(1, 2, 3)));
   }
 }

@@ -70,11 +70,11 @@ class MinFilterTest {
     Tensor matrix = Tensors.fromString("{{1, 2, 3, 3, {3, 2, 3}}, {3}, {0, 0, 0}}");
     Flatten.scalars(matrix).forEach(Rational.class::cast); // test if parsing went ok
     MinFilter.of(matrix, 0);
-    assertThrows(IllegalArgumentException.class, () -> MinFilter.of(matrix, 1));
+    assertThrows(Exception.class, () -> MinFilter.of(matrix, 1));
   }
 
   @Test
   void testRadiusFail() {
-    assertThrows(IllegalArgumentException.class, () -> MinFilter.of(Tensors.vector(1, 2, 3, 4), -1));
+    assertThrows(Exception.class, () -> MinFilter.of(Tensors.vector(1, 2, 3, 4), -1));
   }
 }

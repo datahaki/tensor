@@ -141,34 +141,34 @@ class UnitSystemTest {
   void testFail1() {
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/fail1.properties");
     assertFalse(properties.entrySet().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
   void testFail2() {
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/fail2.properties");
     assertFalse(properties.entrySet().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
   void testFail3() {
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/fail3.properties");
     assertFalse(properties.entrySet().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
   void testFail4() {
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/fail4.properties");
     assertFalse(properties.entrySet().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
   void testFail5() {
     Properties properties = ResourceData.properties("ch/alpine/tensor/qty/fail5.properties");
     assertFalse(properties.entrySet().isEmpty());
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 }

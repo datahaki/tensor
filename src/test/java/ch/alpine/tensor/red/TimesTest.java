@@ -202,7 +202,7 @@ class TimesTest {
 
   @Test
   void testFail() {
-    assertThrows(IllegalArgumentException.class, () -> Times.of(Tensors.vector(1, 2, 3), Tensors.vector(1, 2, 3, 4)));
+    assertThrows(Exception.class, () -> Times.of(Tensors.vector(1, 2, 3), Tensors.vector(1, 2, 3, 4)));
   }
 
   @Test

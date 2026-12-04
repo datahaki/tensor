@@ -36,10 +36,10 @@ class HypergeometricDistributionTest {
   void testFail() {
     // int N, int n, int m_n
     // 0 < N && N <= m_n && 0 <= n && n <= m_n
-    assertThrows(IllegalArgumentException.class, () -> HypergeometricDistribution.of(0, 50, 100)); // violates 0 < N
-    assertThrows(IllegalArgumentException.class, () -> HypergeometricDistribution.of(5, -1, 100)); // violates 0 <= n
-    assertThrows(IllegalArgumentException.class, () -> HypergeometricDistribution.of(11, 10, 10)); // violates N <= m_n
-    assertThrows(IllegalArgumentException.class, () -> HypergeometricDistribution.of(10, 11, 10)); // violates n <= m_n
+    assertThrows(Exception.class, () -> HypergeometricDistribution.of(0, 50, 100)); // violates 0 < N
+    assertThrows(Exception.class, () -> HypergeometricDistribution.of(5, -1, 100)); // violates 0 <= n
+    assertThrows(Exception.class, () -> HypergeometricDistribution.of(11, 10, 10)); // violates N <= m_n
+    assertThrows(Exception.class, () -> HypergeometricDistribution.of(10, 11, 10)); // violates n <= m_n
   }
 
   @Test

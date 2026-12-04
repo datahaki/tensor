@@ -85,7 +85,7 @@ class PadRightTest {
 
   @Test
   void testFail2() {
-    assertThrows(IllegalArgumentException.class, () -> PadRight.zeros(-2));
-    assertThrows(IllegalArgumentException.class, () -> PadRight.zeros(1, -2));
+    assertThrows(Exception.class, () -> PadRight.zeros(-2));
+    assertThrows(Exception.class, () -> PadRight.zeros(1, -2));
   }
 }

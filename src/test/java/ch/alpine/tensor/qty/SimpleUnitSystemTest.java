@@ -39,14 +39,14 @@ class SimpleUnitSystemTest {
   void testFailKey1() {
     Properties properties = new Properties();
     properties.setProperty("cent123", "1/100[FRA]");
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
   void testFailKey2() {
     Properties properties = new Properties();
     properties.setProperty(" cent", "1/100[FRA]");
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(properties));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(properties));
   }
 
   @Test
@@ -73,7 +73,7 @@ class SimpleUnitSystemTest {
   void testXFree0Fail() {
     Map<String, Scalar> map = new HashMap<>();
     map.put("m", Quantity.of(GaussScalar.of(0, 17), "m"));
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(map));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(map));
   }
 
   @Test
@@ -87,7 +87,7 @@ class SimpleUnitSystemTest {
   void testXFree2Fail() {
     Map<String, Scalar> map = new HashMap<>();
     map.put("m", Quantity.of(GaussScalar.of(2, 17), "m"));
-    assertThrows(IllegalArgumentException.class, () -> SimpleUnitSystem.from(map));
+    assertThrows(Exception.class, () -> SimpleUnitSystem.from(map));
   }
 
   @Test

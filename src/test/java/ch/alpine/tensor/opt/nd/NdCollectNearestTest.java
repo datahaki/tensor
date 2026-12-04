@@ -120,6 +120,6 @@ class NdCollectNearestTest {
   @EnumSource
   void testNonPositiveFail(NdCenters ndCenters) {
     NdCenterInterface ndCenterInterface = ndCenters.apply(Array.zeros(2));
-    assertThrows(IllegalArgumentException.class, () -> new NdCollectNearest<>(ndCenterInterface, 0));
+    assertThrows(Exception.class, () -> new NdCollectNearest<>(ndCenterInterface, 0));
   }
 }

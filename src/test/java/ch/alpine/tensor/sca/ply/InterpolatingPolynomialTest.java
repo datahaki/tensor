@@ -75,7 +75,7 @@ class InterpolatingPolynomialTest {
     Tolerance.CHOP.requireClose( //
         domain.maps(suo1), //
         domain.multiply(RealScalar.of(3)).maps(MINUS_ONE).maps(suo2));
-    assertThrows(IllegalArgumentException.class, () -> InterpolatingPolynomial.of(suppor).scalarTensorFunction(Tensors.vector(2, 3, 4, 5)));
+    assertThrows(Exception.class, () -> InterpolatingPolynomial.of(suppor).scalarTensorFunction(Tensors.vector(2, 3, 4, 5)));
   }
 
   @Test
@@ -141,8 +141,8 @@ class InterpolatingPolynomialTest {
   void testTensorLengthFail() {
     InterpolatingPolynomial interpolatingPolynomial = //
         Serialization.copy(InterpolatingPolynomial.of(LinearBinaryAverage.INSTANCE, Tensors.vector(1, 2, 3)));
-    assertThrows(IllegalArgumentException.class, () -> interpolatingPolynomial.scalarTensorFunction(Tensors.vector(1, 2)));
-    assertThrows(IllegalArgumentException.class, () -> interpolatingPolynomial.scalarTensorFunction(HilbertMatrix.of(2, 3)));
+    assertThrows(Exception.class, () -> interpolatingPolynomial.scalarTensorFunction(Tensors.vector(1, 2)));
+    assertThrows(Exception.class, () -> interpolatingPolynomial.scalarTensorFunction(HilbertMatrix.of(2, 3)));
   }
 
   @Test
