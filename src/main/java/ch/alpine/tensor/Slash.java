@@ -6,7 +6,6 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.function.BiFunction;
-import java.util.function.BinaryOperator;
 import java.util.function.Function;
 import java.util.function.IntFunction;
 
@@ -41,17 +40,18 @@ public enum Slash {
     return Tensor.of(Arrays.stream(array).map(itf), array.length);
   }
 
-  /** @param tbo
+  /** @param bif
    * @param a
    * @param b
    * @return */
-  public static Tensor of(BinaryOperator<Tensor> tbo, Tensor a, Tensor b) {
-    int length = Integers.requireEquals(a.length(), b.length());
+  public static <T> Tensor of(BiFunction<Tensor, T, Tensor> bif, Tensor a, Iterable<T> b) {
+    int length = a.length();
     Iterator<Tensor> ia = a.iterator();
-    Iterator<Tensor> ib = b.iterator();
+    Iterator<T> ib = b.iterator();
     List<Tensor> list = new ArrayList<>(length);
     while (ia.hasNext())
-      list.add(tbo.apply(ia.next(), ib.next()));
+      list.add(bif.apply(ia.next(), ib.next()));
+    Throw.unless(!ib.hasNext());
     return Unprotect.using(list);
   }
 

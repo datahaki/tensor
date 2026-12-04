@@ -15,9 +15,15 @@ import ch.alpine.tensor.num.Pi;
 class PartitionTest {
   @Test
   void testPartition() {
-    Tensor s = Partition.of(Tensors.vector(1, 2, 3), 3);
-    Tensor r = Tensors.fromString("{{1, 2, 3}}");
-    assertEquals(s, r);
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3), 3), Tensors.fromString("{{1, 2, 3}}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2), 3), Tensors.fromString("{}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3, 4), 3), Tensors.fromString("{{1, 2, 3}}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3), 3, 2), Tensors.fromString("{{1, 2, 3}}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2), 3, 2), Tensors.fromString("{}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3, 4), 3, 2), Tensors.fromString("{{1, 2, 3}}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3), 3, 1), Tensors.fromString("{{1, 2, 3}}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2), 3, 1), Tensors.fromString("{}"));
+    assertEquals(Partition.of(Tensors.vector(1, 2, 3, 4), 3, 1), Tensors.fromString("{{1, 2, 3},{2, 3, 4}}"));
   }
 
   @Test
