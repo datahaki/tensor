@@ -2,9 +2,10 @@
 package ch.alpine.tensor.ext;
 
 /** alternative to AtomicInteger in a single thread environment
+ * MutableInt
  * 
  * @apiNote not Serializable */
-public class Int { // MutableInt
+public class Int {
   private int value;
 
   public Int(int value) {

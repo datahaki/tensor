@@ -45,13 +45,13 @@ public enum Slash {
    * @param b
    * @return */
   public static <T> Tensor of(BiFunction<Tensor, T, Tensor> bif, Tensor a, Iterable<T> b) {
-    int length = a.length();
     Iterator<Tensor> ia = a.iterator();
     Iterator<T> ib = b.iterator();
-    List<Tensor> list = new ArrayList<>(length);
+    List<Tensor> list = new ArrayList<>(a.length());
     while (ia.hasNext())
       list.add(bif.apply(ia.next(), ib.next()));
-    Throw.unless(!ib.hasNext());
+    if (ib.hasNext())
+      throw new Throw();
     return Unprotect.using(list);
   }
 
