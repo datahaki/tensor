@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.ext.Serialization;
 
 class CyclesTest {
@@ -48,6 +49,16 @@ class CyclesTest {
     assertEquals(cycles.toTensor(), Tensors.of(Tensors.vector(5, 9)));
     assertEquals(cycles.min(), 5);
     assertEquals(cycles.max(), 9);
+  }
+
+  @Test
+  void testReplaceS() {
+    Tensor _input = Tensors.fromString("{{5, 9}, {7, 14, 13}, {18, 4, 10, 19, 6}, {20, 1}, {}}");
+    Cycles cycles = Cycles.of(_input);
+    Tensor result = Range.of(3, 30).maps(cycles::replace);
+    Tensor expect = Tensors.vector( //
+        3, 10, 9, 18, 14, 8, 5, 19, 11, 12, 7, 13, 15, 16, 17, 4, 6, 1, 21, 22, 23, 24, 25, 26, 27, 28, 29);
+    assertEquals(result, expect);
   }
 
   @Test

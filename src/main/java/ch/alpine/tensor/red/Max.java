@@ -14,6 +14,8 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
  * tensor.map(Max.function(RealScalar.ZERO));
  * </pre>
  * 
+ * Comparator.naturalOrder()
+ * 
  * <p>inspired by
  * <a href="https://reference.wolfram.com/language/ref/Max.html">Max</a> */
 public enum Max {
@@ -33,6 +35,13 @@ public enum Max {
     @SuppressWarnings("unchecked")
     Comparable<T> comparable = (Comparable<T>) a;
     return comparable.compareTo(b) < 0 ? b : a;
+  }
+
+  /** @param a
+   * @param b
+   * @return the greater one among a and b */
+  public static <T extends Comparable<? super T>> T of(T a, T b) {
+    return a.compareTo(b) < 0 ? b : a;
   }
 
   /** @param a

@@ -21,6 +21,7 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
@@ -205,6 +206,15 @@ public class Cycles implements Comparable<Cycles>, Serializable {
     return unsafe_replace(Integers.requirePositiveOrZero(index));
   }
 
+  /** Mathematica::PermutationReplace[scalar, this]
+   * 
+   * @param scalar
+   * @return */
+  public Scalar replace(Scalar scalar) {
+    return RealScalar.of(replace(Scalars.intValueExact(scalar)));
+  }
+
+  @PackageTestAccess
   int unsafe_replace(int index) {
     return navigableMap.getOrDefault(index, index);
   }

@@ -36,6 +36,13 @@ public enum Min {
   }
 
   /** @param a
+   * @param b
+   * @return the smaller one among a and b */
+  public static <T extends Comparable<? super T>> T of(T a, T b) {
+    return a.compareTo(b) > 0 ? b : a;
+  }
+
+  /** @param a
    * @return function that maps input to the smaller one of input and a */
   public static ScalarUnaryOperator function(Scalar a) {
     return b -> of(a, b);
