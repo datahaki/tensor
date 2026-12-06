@@ -11,7 +11,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.ScalarBinaryOperator;
 import ch.alpine.tensor.api.TensorBinaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -104,7 +103,7 @@ public class Entrywise implements TensorBinaryOperator {
     List<Tensor> list = new ArrayList<>(Integers.requireEquals(a.length(), b.length()));
     while (ia.hasNext())
       list.add(apply(ia.next(), ib.next()));
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   public TensorUnaryOperator operator(Tensor a) {

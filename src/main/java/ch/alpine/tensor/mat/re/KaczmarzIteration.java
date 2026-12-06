@@ -4,8 +4,8 @@ package ch.alpine.tensor.mat.re;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.mat.pi.LeastSquares;
@@ -56,7 +56,7 @@ public class KaczmarzIteration {
   public KaczmarzIteration(Tensor matrix, Tensor b) {
     rows = matrix.stream().toArray(Tensor[]::new);
     this.b = b;
-    normsq = Slash.of(matrix, Vector2NormSquared::of);
+    normsq = TensorMap.of(Vector2NormSquared::of, matrix);
     distribution = CategoricalDistribution.fromUnscaledPDF(normsq);
     // TODO TEST for mixed units
     int m = Unprotect.dimension1(matrix);

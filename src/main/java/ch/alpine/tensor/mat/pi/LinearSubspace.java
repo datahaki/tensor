@@ -4,8 +4,8 @@ package ch.alpine.tensor.mat.pi;
 import java.util.List;
 
 import ch.alpine.tensor.RealScalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ArrayReshape;
 import ch.alpine.tensor.alg.Flatten;
@@ -36,7 +36,7 @@ public interface LinearSubspace extends TensorUnaryOperator {
     Tensor nullSpace = LeftNullSpace.of(eqs);
     return Tensors.isEmpty(nullSpace) //
         ? new LinearSubspaceNull(size)
-        : new LinearSubspaceImpl(nullSpace, Slash.of(nullSpace, reshape));
+        : new LinearSubspaceImpl(nullSpace, TensorMap.of(reshape, nullSpace));
   }
 
   /** @param constraint

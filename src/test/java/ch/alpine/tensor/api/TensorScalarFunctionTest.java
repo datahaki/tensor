@@ -8,8 +8,8 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.ext.Serialization;
@@ -52,6 +52,6 @@ class TensorScalarFunctionTest {
   void testSlash() {
     Tensor tensor = IdentityMatrix.of(5);
     TensorScalarFunction s = Total::ofVector;
-    assertEquals(Slash.of(tensor, s), Array.same(RealScalar.ONE, 5));
+    assertEquals(TensorMap.of(s, tensor), Array.same(RealScalar.ONE, 5));
   }
 }

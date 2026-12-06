@@ -73,7 +73,7 @@ enum TensorParser {
           opening_disallow = true;
           comma_stripBlank = !deque.isEmpty();
           if (comma_stripBlank)
-            deque.peek().add(Unprotect.using(last));
+            deque.peek().add(Tensor.wrap(last));
           closing_allowInsertNonBlank = false;
           head = tail + 1;
         }
@@ -87,7 +87,7 @@ enum TensorParser {
         if (Objects.isNull(last)) // "123"
           return function.apply(string);
         if (string.substring(head, tail).isBlank()) // "{1, 2} "
-          return Unprotect.using(last);
+          return Tensor.wrap(last);
       }
     } catch (Exception exception) {
       // ---

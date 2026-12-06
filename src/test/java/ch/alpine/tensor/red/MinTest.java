@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorZip;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.MapThread;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.io.StringScalar;
@@ -29,7 +29,7 @@ class MinTest {
   void testColumnwise() {
     Tensor matrix = Tensors.matrixInt(new int[][] { { 1, 3, 3 }, { 2, 2, 7 } });
     Tensor res = matrix.stream().reduce(Entrywise.min()).get();
-    Tensor map = MapThread.of(MinTest::min, matrix.stream().collect(Collectors.toList()), 1);
+    Tensor map = TensorZip.of(MinTest::min, matrix.stream().collect(Collectors.toList()), 1);
     assertEquals(map, Tensors.vector(1, 2, 3));
     assertEquals(map, res);
   }

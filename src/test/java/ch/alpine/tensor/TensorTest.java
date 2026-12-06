@@ -7,7 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.Collections;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.junit.jupiter.api.Test;
 
@@ -18,6 +21,42 @@ import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.Tolerance;
 
 class TensorTest {
+  @Test
+  void testWrapNullFail() {
+    assertThrows(NullPointerException.class, () -> Tensor.wrap(null));
+  }
+
+  @Test
+  void testWrapEmpty() {
+    assertEquals(Tensor.wrap(new LinkedList<>()), Tensors.empty());
+    assertEquals(Tensor.wrap(new LinkedList<>()), Tensors.unmodifiableEmpty());
+    assertEquals(Tensor.wrap(List.of()), Tensors.empty());
+    assertEquals(Tensor.wrap(List.of()), Tensors.unmodifiableEmpty());
+  }
+
+  @Test
+  void testWrapListScalar() {
+    List<Tensor> list = List.of(RealScalar.of(4), RealScalar.of(5));
+    Tensor tensor = Tensor.wrap(list);
+    assertEquals(tensor, Tensors.vector(4, 5));
+  }
+
+  @Test
+  void testWrapCopyOnWrite() {
+    List<Tensor> list = new CopyOnWriteArrayList<>();
+    Tensor tensor = Tensor.wrap(list);
+    tensor.append(RealScalar.of(2));
+    tensor.append(RealScalar.of(6));
+    assertEquals(tensor, Tensors.vector(2, 6));
+  }
+
+  @Test
+  void testWrapNCopies() {
+    Tensor tensor = Tensor.wrap(Collections.nCopies(5, RealScalar.of(2)));
+    assertEquals(tensor, Tensors.vector(2, 2, 2, 2, 2));
+    assertThrows(UnsupportedOperationException.class, () -> tensor.append(RealScalar.ONE));
+  }
+
   @Test
   void testConstantAll() {
     assertTrue(Tensor.ALL < -1000000);

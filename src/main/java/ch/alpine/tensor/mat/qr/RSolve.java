@@ -40,7 +40,7 @@ enum RSolve {
         x[k] = LenientAdd.of(x[k], x[sigma[j]].multiply(r.Get(i, sigma[j]).negate()));
       x[k] = x[k].divide(r.Get(i, k));
     }
-    return Unprotect.byRef(x);
+    return Tensors.byRef(x);
   }
 
   private static void failFast(Tensor r, int[] sigma) {

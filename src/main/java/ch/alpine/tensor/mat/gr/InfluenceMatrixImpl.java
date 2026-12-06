@@ -5,8 +5,8 @@ import java.io.Serializable;
 import java.util.Objects;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.ext.PackageTestAccess;
@@ -57,7 +57,7 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
       return Diagonal.of(matrix);
     // compute diagonal of dot product: design . d_pinv
     Int i = new Int();
-    return Slash.of(design, row -> row.dot(d_pinv.get(Tensor.ALL, i.getAndIncrement())));
+    return TensorMap.of(row -> row.dot(d_pinv.get(Tensor.ALL, i.getAndIncrement())), design);
   }
 
   @Override // from InfluenceMatrix

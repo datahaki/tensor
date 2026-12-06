@@ -6,8 +6,8 @@ import java.util.Objects;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.ConjugateTranspose;
@@ -77,12 +77,12 @@ public final class Mahalanobis implements InfluenceMatrix, Serializable {
 
   @Override // from InfluenceMatrix
   public Tensor leverages() {
-    return Slash.of(design, this::norm_squared);
+    return TensorMap.of(this::norm_squared, design);
   }
 
   @Override // from InfluenceMatrix
   public Tensor leverages_sqrt() {
-    return Slash.of(design, this::norm);
+    return TensorMap.of(this::norm, design);
   }
 
   @Override // from InfluenceMatrix

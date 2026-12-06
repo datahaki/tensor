@@ -4,6 +4,7 @@ package ch.alpine.tensor.alg;
 import java.util.List;
 
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorZip;
 
 /** Join has the functionality of joining tensors along a given dimension.
  * 
@@ -50,7 +51,7 @@ public enum Join {
    * @return joins tensors in the list along dimension level
    * @throws Exception if any tensor in the list is a scalar */
   public static Tensor of(int level, List<Tensor> list) {
-    return MapThread.of(Join::flatten, list, level);
+    return TensorZip.of(Join::flatten, list, level);
   }
 
   // helper function called in base case of more general function of(...)

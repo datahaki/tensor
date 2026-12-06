@@ -4,8 +4,8 @@ package ch.alpine.tensor.mat.re;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.qty.LenientAdd;
 
@@ -83,6 +83,6 @@ public class GaussianElimination extends AbstractReduce {
         sum = LenientAdd.of(sum, sol[c1].multiply(lhs[ic0].Get(c1).negate()));
       sol[c0] = sum.divide(lhs[ic0].Get(c0));
     }
-    return Unprotect.byRef(sol);
+    return Tensors.byRef(sol);
   }
 }

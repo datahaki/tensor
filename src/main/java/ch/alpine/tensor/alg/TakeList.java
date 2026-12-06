@@ -2,7 +2,7 @@
 package ch.alpine.tensor.alg;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Integers;
 
 /** <p>inspired by
@@ -25,6 +25,6 @@ public enum TakeList {
       beg = end;
     }
     Integers.requireEquals(beg, tensor.length());
-    return Unprotect.byRef(tensors);
+    return Tensors.byRef(tensors);
   }
 }

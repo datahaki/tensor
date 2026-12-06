@@ -6,8 +6,8 @@ import java.util.LinkedList;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Flatten;
@@ -47,7 +47,7 @@ import ch.alpine.tensor.api.TensorUnaryOperator;
  * a matrix. The rows may differ in length. */
 public final class TableBuilder implements Serializable {
   /** The type LinkedList was found to be the faster than ArrayDeque */
-  private final Tensor tensor = Unprotect.using(new LinkedList<>());
+  private final Tensor tensor = Tensor.wrap(new LinkedList<>());
 
   /** entries of given tensors are flattened into a vector,
    * which is appended as a row to the table.
@@ -90,8 +90,8 @@ public final class TableBuilder implements Serializable {
   /** @param list
    * @return */
   public synchronized Tensor getColumns(int... list) {
-    TensorUnaryOperator extract = row -> Slash.of(list, row::Get);
-    return Slash.of(tensor, extract);
+    TensorUnaryOperator extract = row -> TensorMap.of(row::Get, list);
+    return TensorMap.of(extract, tensor);
   }
 
   /** function prepares columns for plotting for instance with

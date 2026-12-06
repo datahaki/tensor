@@ -7,7 +7,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.AdjacentReduce;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.img.MatrixGradient;
@@ -42,15 +41,15 @@ public abstract class TripleReduceExtrapolation implements TensorUnaryOperator {
     int zero = 0;
     int last = length - 1;
     if (5 <= length) {
-      Tensor prefix = Unprotect.byRef(tensors[zero + 1], tensors[zero + 2], tensors[zero + 3]);
+      Tensor prefix = Tensors.byRef(tensors[zero + 1], tensors[zero + 2], tensors[zero + 3]);
       tensors[zero] = INTERPOLATING_POLYNOMIAL.scalarTensorFunction(prefix).apply(RealScalar.ZERO);
-      Tensor suffix = Unprotect.byRef(tensors[last - 3], tensors[last - 2], tensors[last - 1]);
+      Tensor suffix = Tensors.byRef(tensors[last - 3], tensors[last - 2], tensors[last - 1]);
       tensors[last] = INTERPOLATING_POLYNOMIAL.scalarTensorFunction(suffix).apply(LAST);
     } else {
       tensors[zero] = tensors[zero + 1].copy();
       tensors[last] = tensors[last - 1].copy();
     }
-    return Unprotect.byRef(tensors);
+    return Tensors.byRef(tensors);
   }
 
   /** @param p

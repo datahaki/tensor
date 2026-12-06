@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.VectorQ;
@@ -92,7 +92,7 @@ class BoxRandomSampleTest {
     CoordinateBoundingBox cbb = CoordinateBoundingBox.of(Clips.unit(), Clips.unit());
     Tensor points = RandomVariate.of(NormalDistribution.standard(), 100, 2);
     assertFalse(points.stream().allMatch(cbb::test));
-    Tensor tensor = Slash.of(points, cbb.mapInside());
+    Tensor tensor = TensorMap.of(cbb.mapInside(), points);
     assertTrue(tensor.stream().allMatch(cbb::test));
   }
 

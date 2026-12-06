@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.tensor.mat.sv;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Ordering;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.qty.Quantity;
@@ -49,10 +49,10 @@ public interface SingularValueDecomposition {
   default SingularValueDecomposition decreasing() {
     Tensor values = values();
     int[] ordering = Ordering.DECREASING.of(values);
-    TensorUnaryOperator reorder = vector -> Slash.of(ordering, vector::Get);
+    TensorUnaryOperator reorder = vector -> TensorMap.of(vector::Get, ordering);
     return new SVDRecord( //
-        Slash.of(getU(), reorder), //
+        TensorMap.of(reorder, getU()), //
         reorder.apply(values), //
-        Slash.of(getV(), reorder));
+        TensorMap.of(reorder, getV()));
   }
 }

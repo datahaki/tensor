@@ -87,7 +87,7 @@ class TensorImplTest {
     list.add(Pi.VALUE);
     list.add(HilbertMatrix.of(2, 3));
     int hashCode1 = list.hashCode();
-    int hashCode2 = Unprotect.using(list).hashCode();
+    int hashCode2 = Tensor.wrap(list).hashCode();
     int hashCode3 = Tensor.of(list.stream()).hashCode();
     assertEquals(hashCode1, hashCode2);
     assertEquals(hashCode2, hashCode3);

@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.tensor.mat;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.NestList;
 import ch.alpine.tensor.ext.Integers;
 
@@ -32,8 +32,8 @@ public enum VandermondeMatrix {
    * @return */
   public static Tensor of(Tensor vector, int degree) {
     Integers.requirePositiveOrZero(degree);
-    return Slash.vector(vector, //
-        scalar -> NestList.of(scalar::multiply, scalar.one(), degree)); //
+    return TensorMap.vector(scalar -> NestList.of(scalar::multiply, scalar.one(), degree), //
+        vector); //
   }
 
   /** @param vector non-empty

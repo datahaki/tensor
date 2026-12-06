@@ -2,8 +2,8 @@
 package ch.alpine.tensor.mat.ev;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Reverse;
@@ -42,6 +42,6 @@ enum Eigensystems {
     }
     return new Eigensystem( //
         values, //
-        Slash.vector(values, root -> NullSpace.of(matrix.subtract(id.multiply(root))).get(0)));
+        TensorMap.vector(root -> NullSpace.of(matrix.subtract(id.multiply(root))).get(0), values));
   }
 }

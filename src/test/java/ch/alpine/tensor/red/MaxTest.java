@@ -14,8 +14,8 @@ import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorZip;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.MapThread;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.io.StringScalar;
@@ -30,7 +30,7 @@ class MaxTest {
   void testColumnwise1() {
     Tensor matrix = Tensors.matrixInt(new int[][] { { 1, 3, 3 }, { 2, 2, 7 } });
     Tensor res = matrix.stream().reduce(Entrywise.max()).get();
-    Tensor map = MapThread.of(MaxTest::max, matrix.stream().collect(Collectors.toList()), 1);
+    Tensor map = TensorZip.of(MaxTest::max, matrix.stream().collect(Collectors.toList()), 1);
     assertEquals(res, Tensors.vector(2, 3, 7));
     assertEquals(res, map);
   }

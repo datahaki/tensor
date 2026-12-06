@@ -42,6 +42,18 @@ public enum Tensors {
     return Tensor.of(Arrays.stream(tensors).map(Tensor::copy), tensors.length);
   }
 
+  /** Remark:
+   * In order to obtain the references to the entries of a given tensor
+   * use the following pattern:
+   * Tensor[] entries = tensor.stream().toArray(Tensor[]::new);
+   * 
+   * @param tensors
+   * @return It That Must Not Be Described
+   * @see of */
+  public static Tensor byRef(Tensor... tensors) {
+    return Tensor.of(Arrays.stream(tensors), tensors.length);
+  }
+
   /** Hint: function does not check scalar arguments for null
    * 
    * @param scalars array
@@ -194,7 +206,7 @@ public enum Tensors {
    * 
    * Careful:
    * Some instances of tensor not modifiable for which this method
-   * returns false. For instance, {@link Unprotect#using(List)}
+   * returns false. For instance, {@link Tensor#wrap(List)}
    * with unmodifiable lists.
    * 
    * @param tensor

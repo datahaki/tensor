@@ -2,8 +2,8 @@
 package ch.alpine.tensor.jet;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.ArrayFlatten;
 import ch.alpine.tensor.alg.ArrayReshape;
@@ -42,7 +42,7 @@ public class LinearFractionalTransform implements TensorUnaryOperator {
   public static LinearFractionalTransform fit(Tensor p, Tensor q) {
     final int d = Unprotect.dimension1(p);
     final int m = d + 1;
-    Tensor p1 = Slash.of(p, AffineAppend.M1);
+    Tensor p1 = TensorMap.of(AffineAppend.M1, p);
     Tensor zero = p1.maps(Scalar::zero);
     Tensor qt = Transpose.of(q);
     Tensor[][] array = new Tensor[d][m];

@@ -15,7 +15,6 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.BasisTransform;
 import ch.alpine.tensor.alg.Dot;
 import ch.alpine.tensor.alg.Transpose;
@@ -66,7 +65,7 @@ class JacobiRealTest {
    * @param A
    * @param Vs */
   private static void _check(Tensor matrix, Scalar[][] A, Tensor[] Vs) {
-    Tensor V = Unprotect.byRef(Vs);
+    Tensor V = Tensors.byRef(Vs);
     Tensor a = Tensors.matrix(A);
     SymmetricMatrixQ.INSTANCE.require(a);
     Tensor Vt = Transpose.of(V);
@@ -125,7 +124,7 @@ class JacobiRealTest {
     givensReal.transform(p, q);
     givensReal.dot(p, q);
     Tensor r = rotation(A.length, p, q, t);
-    Tolerance.CHOP.requireClose(Unprotect.byRef(V), Transpose.of(r));
+    Tolerance.CHOP.requireClose(Tensors.byRef(V), Transpose.of(r));
     Tolerance.CHOP.requireClose( //
         Tensors.matrix(A), //
         BasisTransform.of(matrix, 1, r));

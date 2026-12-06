@@ -7,9 +7,9 @@ import java.util.stream.Stream;
 
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.TensorRank;
@@ -41,7 +41,7 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
   /** @param matrix
    * @return dx differences */
   public static MatrixGradient of(Tensor matrix) {
-    return new MatrixGradient(INSTANCE.apply(matrix), Slash.of(matrix, INSTANCE));
+    return new MatrixGradient(INSTANCE.apply(matrix), TensorMap.of(INSTANCE, matrix));
   }
 
   private int[] sigma() {
@@ -50,19 +50,19 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
   }
 
   public Tensor array() {
-    return Transpose.of(Unprotect.byRef(dx, dy), sigma());
+    return Transpose.of(Tensors.byRef(dx, dy), sigma());
   }
 
   public Tensor cross() {
-    return Transpose.of(Unprotect.byRef(dy.negate(), dx), sigma());
+    return Transpose.of(Tensors.byRef(dy.negate(), dx), sigma());
   }
 
   public Tensor Get(int i, int j) {
-    return Unprotect.byRef(dx.Get(i, j), dy.Get(i, j));
+    return Tensors.byRef(dx.Get(i, j), dy.Get(i, j));
   }
 
   public Tensor Cross(int i, int j) {
-    return Unprotect.byRef(dy.Get(i, j).negate(), dx.Get(i, j));
+    return Tensors.byRef(dy.Get(i, j).negate(), dx.Get(i, j));
   }
 
   public MatrixGradient rescale(Scalar h0, Scalar h1) {

@@ -6,8 +6,8 @@ import java.util.stream.IntStream;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.ext.Integers;
@@ -33,8 +33,8 @@ class QRDecompositionImpl extends QRDecompositionBase implements Serializable {
     Tensor qInv = qInv0;
     for (int k = 0; k < m; ++k) { // m reflections
       Int i = new Int(-k);
-      Tensor x = Slash.vector(r.get(Tensor.ALL, k), // k-th column of R
-          scalar -> i.getAndIncrement() < 0 ? scalar.zero() : scalar);
+      Tensor x = TensorMap.vector(scalar -> i.getAndIncrement() < 0 ? scalar.zero() : scalar, // k-th column of R
+          r.get(Tensor.ALL, k));
       Scalar xn = Vector2Norm.of(x);
       if (Scalars.nonZero(xn)) { // else reflection reduces to identity, hopefully => det == 0
         Tensor signed = qrSignOperator.sign(x.Get(k)).multiply(xn);

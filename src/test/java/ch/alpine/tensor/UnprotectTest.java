@@ -10,10 +10,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Collections;
 import java.util.LinkedList;
-import java.util.List;
-import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -31,50 +28,14 @@ import ch.alpine.tensor.qty.Quantity;
 
 class UnprotectTest {
   @Test
-  void testUsingNullFail() {
-    assertThrows(NullPointerException.class, () -> Unprotect.using(null));
-  }
-
-  @Test
-  void testUsingEmpty() {
-    assertEquals(Unprotect.using(new LinkedList<>()), Tensors.empty());
-    assertEquals(Unprotect.using(new LinkedList<>()), Tensors.unmodifiableEmpty());
-    assertEquals(Unprotect.using(List.of()), Tensors.empty());
-    assertEquals(Unprotect.using(List.of()), Tensors.unmodifiableEmpty());
-  }
-
-  @Test
-  void testUsingListScalar() {
-    List<Tensor> list = List.of(RealScalar.of(4), RealScalar.of(5));
-    Tensor tensor = Unprotect.using(list);
-    assertEquals(tensor, Tensors.vector(4, 5));
-  }
-
-  @Test
-  void testUsingCopyOnWrite() {
-    List<Tensor> list = new CopyOnWriteArrayList<>();
-    Tensor tensor = Unprotect.using(list);
-    tensor.append(RealScalar.of(2));
-    tensor.append(RealScalar.of(6));
-    assertEquals(tensor, Tensors.vector(2, 6));
-  }
-
-  @Test
-  void testUsingNCopies() {
-    Tensor tensor = Unprotect.using(Collections.nCopies(5, RealScalar.of(2)));
-    assertEquals(tensor, Tensors.vector(2, 2, 2, 2, 2));
-    assertThrows(UnsupportedOperationException.class, () -> tensor.append(RealScalar.ONE));
-  }
-
-  @Test
   void testEmptyLinkedListUnmodifiable() {
-    assertThrows(UnsupportedOperationException.class, () -> Unprotect.using(new LinkedList<>()).unmodifiable().append(RealScalar.ZERO));
+    assertThrows(UnsupportedOperationException.class, () -> Tensor.wrap(new LinkedList<>()).unmodifiable().append(RealScalar.ZERO));
   }
 
   @Test
   void testByref() {
     Tensor beg = Tensors.vector(1, 2, 3);
-    Tensor byref = Unprotect.byRef(beg, beg, beg);
+    Tensor byref = Tensors.byRef(beg, beg, beg);
     byref.set(RealScalar.ZERO, 0, 0);
     assertEquals(beg, Tensors.vector(0, 2, 3));
     assertEquals(byref, Tensors.fromString("{{0, 2, 3}, {0, 2, 3}, {0, 2, 3}}"));
@@ -84,7 +45,7 @@ class UnprotectTest {
   @Test
   void testByrefFail() {
     Tensor beg = Tensors.vector(1, 2, 3);
-    Tensor byref = Unprotect.byRef(beg, null, beg);
+    Tensor byref = Tensors.byRef(beg, null, beg);
     byref.get(0);
     byref.get(2);
     assertThrows(NullPointerException.class, () -> byref.get(1)); // invokes copy() on the entry

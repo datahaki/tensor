@@ -3,8 +3,8 @@ package ch.alpine.tensor.col;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.alg.TensorMap;
 import ch.alpine.tensor.mat.MatrixQ;
 
 /** inspired by

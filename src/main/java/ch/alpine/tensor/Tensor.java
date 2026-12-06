@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -12,6 +13,7 @@ import java.util.stream.Stream;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.fft.ListCorrelate;
+import ch.alpine.tensor.io.TableBuilder;
 
 /** A {@link Tensor} is a scalar, or a list of tensors.
  * 
@@ -74,6 +76,14 @@ public interface Tensor extends Iterable<Tensor> {
     Tensor tensor = new TensorImpl(stream.collect(Collectors.toCollection(() -> new ArrayList<>(length))));
     Integers.requireEquals(length, tensor.length());
     return tensor;
+  }
+
+  /** @param list non-null
+   * @return tensor backed by given list
+   * @throws Exception if given list is null
+   * @see TableBuilder */
+  static Tensor wrap(List<Tensor> list) {
+    return new TensorImpl(Objects.requireNonNull(list));
   }
 
   /** function returns a tensor with content equal to this tensor but with the

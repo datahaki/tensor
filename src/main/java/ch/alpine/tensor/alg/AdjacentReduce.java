@@ -7,7 +7,6 @@ import java.util.List;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.TensorBinaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.ScalarQ;
@@ -35,6 +34,6 @@ public record AdjacentReduce(TensorBinaryOperator reduce) implements TensorUnary
     List<Tensor> list = new ArrayList<>(result);
     while (iterator.hasNext())
       list.add(reduce.apply(prev, prev = iterator.next()));
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

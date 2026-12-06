@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.HilbertMatrix;
@@ -69,8 +68,8 @@ class OuterTest {
     Tensor dy = Subdivide.intermediate_decreasing(cbb.clip(1), 5);
     Tensor matrix = Tensor.of(dy.stream() //
         .map(Scalar.class::cast) //
-        .map(y -> Tensor.of(dx.stream().map(Scalar.class::cast).map(x -> Unprotect.using(List.of(x, y))))));
-    Tensor compar = Outer.of((x, y) -> Unprotect.using(List.of(y, x)), dy, dx);
+        .map(y -> Tensor.of(dx.stream().map(Scalar.class::cast).map(x -> Tensor.wrap(List.of(x, y))))));
+    Tensor compar = Outer.of((x, y) -> Tensor.wrap(List.of(y, x)), dy, dx);
     assertEquals(Dimensions.of(matrix), Dimensions.of(compar));
     assertEquals(matrix, compar);
   }

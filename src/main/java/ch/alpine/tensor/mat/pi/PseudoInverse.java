@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.tensor.mat.pi;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.chq.ExactTensorQ;
@@ -143,6 +143,6 @@ public enum PseudoInverse {
    * @return pseudoinverse of matrix determined by given svd */
   public static Tensor of(SingularValueDecomposition svd, Chop chop) {
     Tensor wi = SingularValueList.inverted(svd, chop);
-    return MatrixDotTranspose.of(Slash.of(svd.getV(), Times.operator(wi)), svd.getU());
+    return MatrixDotTranspose.of(TensorMap.of(Times.operator(wi), svd.getV()), svd.getU());
   }
 }

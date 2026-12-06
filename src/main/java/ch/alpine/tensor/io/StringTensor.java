@@ -1,8 +1,8 @@
 // code by jph
 package ch.alpine.tensor.io;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 
 /** auxiliary functions related to {@link StringScalar} */
 public enum StringTensor {
@@ -16,6 +16,6 @@ public enum StringTensor {
    * @param strings
    * @return */
   public static Tensor vector(String... strings) {
-    return Slash.of(strings, StringScalar::of);
+    return TensorMap.of(StringScalar::of, strings);
   }
 }

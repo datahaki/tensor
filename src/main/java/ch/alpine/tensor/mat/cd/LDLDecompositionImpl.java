@@ -8,7 +8,7 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
@@ -92,7 +92,7 @@ class LDLDecompositionImpl implements LDLDecomposition, Serializable {
     for (int i = n - 1; 0 <= i; --i)
       for (int k = i + 1; k < n; ++k)
         x[i] = LenientAdd.of(x[i], x[k].multiply(conjugate.apply(l.Get(k, i))).negate());
-    return Unprotect.byRef(x);
+    return Tensors.byRef(x);
   }
 
   @Override // from Object

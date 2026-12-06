@@ -6,8 +6,8 @@ import java.awt.Color;
 import ch.alpine.tensor.MultiplexScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.FiniteScalarQ;
@@ -44,7 +44,7 @@ abstract class BaseColorDataIndexed implements ColorDataIndexed {
   /** @param alpha in the range [0, 1, ..., 255]
    * @return */
   protected final Tensor tableWithAlpha(int alpha) {
-    return Slash.of(tensor, withAlpha(alpha));
+    return TensorMap.of(withAlpha(alpha), tensor);
   }
 
   /** @param alpha in the range [0, 1, ..., 255]

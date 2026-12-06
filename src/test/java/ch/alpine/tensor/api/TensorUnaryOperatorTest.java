@@ -9,8 +9,8 @@ import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.fft.ListCorrelate;
@@ -58,7 +58,7 @@ class TensorUnaryOperatorTest {
   @Test
   void testSlash() {
     TensorUnaryOperator tuo = t -> t;
-    assertEquals(IdentityMatrix.of(3), Slash.of(IdentityMatrix.of(3), tuo));
+    assertEquals(IdentityMatrix.of(3), TensorMap.of(tuo, IdentityMatrix.of(3)));
   }
 
   @Test

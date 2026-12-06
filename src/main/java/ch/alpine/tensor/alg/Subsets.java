@@ -9,7 +9,6 @@ import java.util.stream.Stream.Builder;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.num.Binomial;
 
@@ -27,7 +26,7 @@ public class Subsets {
     ScalarQ.thenThrow(tensor);
     List<Tensor> list = new LinkedList<>();
     new Subsets(list::add).init(tensor, k);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   /** @param tensor of length n, not a scalar

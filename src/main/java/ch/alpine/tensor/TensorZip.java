@@ -1,19 +1,33 @@
 // code by jph
-package ch.alpine.tensor.alg;
+package ch.alpine.tensor;
 
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
-import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.ext.Integers;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/MapThread.html">MapThread</a> */
-// TODO MapThread is not used much
-public enum MapThread {
+public enum TensorZip {
   ;
+  /** @param combiner
+   * @param a
+   * @param b
+   * @return */
+  public static <T> Tensor of(BiFunction<Tensor, T, Tensor> combiner, Tensor a, Iterable<T> b) {
+    Iterator<Tensor> ia = a.iterator();
+    Iterator<T> ib = b.iterator();
+    List<Tensor> list = new ArrayList<>(a.length());
+    while (ia.hasNext())
+      list.add(combiner.apply(ia.next(), ib.next()));
+    if (ib.hasNext())
+      throw new Throw();
+    return Tensor.wrap(list);
+  }
+
   /** MapThread[f, List[{a1, a2, a3}, {b1, b2, b3}, ...], 1]
    * gives {f[a1, b1, ...], f[a2, b2, ...], ...}
    * 

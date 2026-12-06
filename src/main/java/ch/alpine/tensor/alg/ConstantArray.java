@@ -5,7 +5,6 @@ import java.util.Collections;
 import java.util.List;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Integers;
 
 /** MATLAB::repmat
@@ -25,7 +24,7 @@ public enum ConstantArray {
   public static Tensor of(Tensor entry, List<Integer> dimensions) {
     Tensor tensor = entry.copy();
     for (int index : dimensions.reversed())
-      tensor = Unprotect.using(Collections.nCopies(index, tensor));
+      tensor = Tensor.wrap(Collections.nCopies(index, tensor));
     return tensor.unmodifiable();
   }
 

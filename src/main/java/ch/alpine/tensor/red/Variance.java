@@ -4,7 +4,7 @@ package ch.alpine.tensor.red;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.alg.TensorMap;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.nrm.Vector2NormSquared;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.Expectation;

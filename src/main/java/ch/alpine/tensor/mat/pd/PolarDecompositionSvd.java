@@ -3,8 +3,8 @@ package ch.alpine.tensor.mat.pd;
 
 import java.io.Serializable;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.MatrixDotTranspose;
@@ -49,7 +49,7 @@ class PolarDecompositionSvd extends PolarDecompositionBase implements Serializab
   @Override // from PolarDecomposition
   public Tensor getPositiveSemidefinite() {
     // TODO can this be simplified?
-    return MatrixDotTranspose.of(Slash.of(basis, Times.operator(svd.values())), basis);
+    return MatrixDotTranspose.of(TensorMap.of(Times.operator(svd.values()), basis), basis);
   }
 
   /** @return */

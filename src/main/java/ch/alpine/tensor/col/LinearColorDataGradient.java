@@ -3,8 +3,8 @@ package ch.alpine.tensor.col;
 
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.api.TensorUnaryOperator;
@@ -59,7 +59,7 @@ public class LinearColorDataGradient implements ColorDataGradient {
 
   @Override // from ColorDataGradient
   public LinearColorDataGradient deriveWithOpacity(Scalar opacity) {
-    return new LinearColorDataGradient(Slash.of(tensor, withOpacity(opacity)));
+    return new LinearColorDataGradient(TensorMap.of(withOpacity(opacity), tensor));
   }
 
   /** @param opacity in the interval [0, 1]

@@ -3,8 +3,8 @@ package ch.alpine.tensor.mat.sv;
 
 import java.io.Serializable;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.red.Times;
@@ -20,13 +20,13 @@ public record PrincipalComponents(SingularValueDecomposition svd, Tensor mean) i
     Tensor mean = Mean.of(matrix);
     Tensor nmean = mean.negate();
     return new PrincipalComponents( //
-        SingularValueDecomposition.of(Slash.of(matrix, nmean::add)).decreasing(), //
+        SingularValueDecomposition.of(TensorMap.of(nmean::add, matrix)).decreasing(), //
         mean);
   }
 
   /** @return unscaled principal components */
   public Tensor unscaled() {
-    return Slash.of(svd.getU(), Times.operator(svd.values()));
+    return TensorMap.of(Times.operator(svd.values()), svd.getU());
   }
 
   /** @return principal component directions scaled by singular values */

@@ -6,7 +6,6 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.chq.ScalarQ;
 import ch.alpine.tensor.ext.Integers;
 
@@ -51,7 +50,7 @@ public enum Partition {
   public static Tensor gather(Tensor tensor, int size) {
     return Tensor.of(tensor.stream() //
         .gather(Gatherers.windowFixed(size)) //
-        .map(Unprotect::using));
+        .map(Tensor::wrap));
   }
 
   /** Partition[{a, b, c, d, e, f, g}, 3, 2] == {{a, b, c}, {c, d, e}, {e, f, g}}

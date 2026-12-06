@@ -9,7 +9,6 @@ import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.pdf.d.BinomialDistribution;
 import ch.alpine.tensor.sca.pow.Power;
@@ -43,6 +42,6 @@ public enum BernsteinBasis {
     Scalar pratio = p.divide(_1_p);
     for (int k = 1; k <= n; ++k)
       list.add(last = last.multiply(Rational.of(n - k + 1, k).multiply(pratio)));
-    return Unprotect.using(reverse ? list.reversed() : list);
+    return Tensor.wrap(reverse ? list.reversed() : list);
   }
 }

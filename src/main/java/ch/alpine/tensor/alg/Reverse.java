@@ -2,8 +2,8 @@
 package ch.alpine.tensor.alg;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.chq.ScalarQ;
 
@@ -35,6 +35,6 @@ public enum Reverse {
   public static Tensor all(Tensor tensor) {
     return tensor instanceof Scalar //
         ? tensor
-        : of(Slash.of(tensor, Reverse::all));
+        : of(TensorMap.of(Reverse::all, tensor));
   }
 }

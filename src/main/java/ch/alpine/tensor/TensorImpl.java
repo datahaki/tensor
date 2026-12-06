@@ -25,7 +25,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
 
   @Override // from Tensor
   public Tensor copy() {
-    return Slash.of(this, Tensor::copy);
+    return TensorMap.of(Tensor::copy, this);
   }
 
   @Override // from Tensor
@@ -45,7 +45,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
     int head = index.getFirst();
     List<Integer> _index = Lists.rest(index);
     return head == ALL //
-        ? Slash.of(this, tensor -> tensor.get(_index))
+        ? TensorMap.of(tensor -> tensor.get(_index), this)
         : ref(head).get(_index);
   }
 
@@ -110,32 +110,32 @@ class TensorImpl extends AbstractTensor implements Serializable {
 
   @Override // from Tensor
   public Tensor negate() {
-    return Slash.of(this, Tensor::negate);
+    return TensorMap.of(Tensor::negate, this);
   }
 
   @Override // from Tensor
   public Tensor add(Tensor tensor) {
-    return Slash.of(Tensor::add, this, tensor);
+    return TensorZip.of(Tensor::add, this, tensor);
   }
 
   @Override // from Tensor
   public Tensor subtract(Tensor tensor) {
-    return Slash.of(Tensor::subtract, this, tensor);
+    return TensorZip.of(Tensor::subtract, this, tensor);
   }
 
   @Override // from Tensor
   public Tensor multiply(Scalar scalar) {
-    return Slash.of(this, tensor -> tensor.multiply(scalar));
+    return TensorMap.of(tensor -> tensor.multiply(scalar), this);
   }
 
   @Override // from Tensor
   public Tensor divide(Scalar scalar) {
-    return Slash.of(this, tensor -> tensor.divide(scalar));
+    return TensorMap.of(tensor -> tensor.divide(scalar), this);
   }
 
   @Override // from Tensor
   public Tensor maps(Function<Scalar, ? extends Tensor> function) {
-    return Slash.of(this, tensor -> tensor.maps(function));
+    return TensorMap.of(tensor -> tensor.maps(function), this);
   }
 
   @Override // from Tensor
@@ -145,9 +145,9 @@ class TensorImpl extends AbstractTensor implements Serializable {
       Integers.requireEquals(length, tensor.length());
       return length == 0 //
           ? Hold.zero()
-          : Slash.sum(Tensor::multiply, tensor, this);
+          : TensorSum.of(Tensor::multiply, tensor, this);
     }
-    return Slash.of(this, entry -> entry.dot(tensor));
+    return TensorMap.of(entry -> entry.dot(tensor), this);
   }
 
   @Override // from Tensor

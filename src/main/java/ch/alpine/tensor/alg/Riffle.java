@@ -6,7 +6,6 @@ import java.util.List;
 
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 
 /** <p>inspired by
  * <a href="https://reference.wolfram.com/language/ref/Riffle.html">Riffle</a> */
@@ -24,6 +23,6 @@ public enum Riffle {
       list.add(element.copy());
       list.add(tensor.get(index));
     }
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 }

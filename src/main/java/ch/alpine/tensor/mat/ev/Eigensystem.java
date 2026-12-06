@@ -3,8 +3,8 @@ package ch.alpine.tensor.mat.ev;
 
 import java.io.Serializable;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Ordering;
 import ch.alpine.tensor.alg.Transpose;
@@ -118,8 +118,8 @@ public record Eigensystem(Tensor values, Tensor vectors) implements Serializable
   public Eigensystem decreasing() {
     int[] ordering = Ordering.DECREASING.of(values);
     return new Eigensystem( //
-        Slash.of(ordering, values::get), //
-        Slash.of(ordering, vectors::get));
+        TensorMap.of(values::get, ordering), //
+        TensorMap.of(vectors::get, ordering));
   }
 
   /** Mathematica::MatrixFunction

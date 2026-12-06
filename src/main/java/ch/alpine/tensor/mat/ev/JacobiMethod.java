@@ -8,7 +8,6 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.io.ScalarArray;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.sca.Abs;
@@ -40,7 +39,7 @@ abstract class JacobiMethod {
       if (Scalars.isZero(sum))
         return new Eigensystem( //
             Tensors.vector(this::diag, n), // values
-            Unprotect.byRef(V).maps(Conjugate.FUNCTION)); // vectors
+            Tensors.byRef(V).maps(Conjugate.FUNCTION)); // vectors
       Scalar tresh = iteration < PHASE1 //
           ? sum.multiply(factor)
           : sum.zero();

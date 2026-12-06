@@ -6,13 +6,9 @@ import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
 import java.util.Objects;
 
 import ch.alpine.tensor.alg.Flatten;
-import ch.alpine.tensor.io.TableBuilder;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.QuantityUnit;
 
@@ -24,35 +20,6 @@ import ch.alpine.tensor.qty.QuantityUnit;
  * <a href="https://reference.wolfram.com/language/ref/Unprotect.html">Unprotect</a> */
 public enum Unprotect {
   ;
-  /** THE USE OF THIS FUNCTION IN THE APPLICATION LAYER IS NOT RECOMMENDED !
-   * 
-   * @param list non-null
-   * @return tensor backed by given list
-   * @throws Exception if given list is null
-   * @see TableBuilder */
-  public static Tensor using(List<Tensor> list) {
-    return new TensorImpl(Objects.requireNonNull(list));
-  }
-
-  /** @param collection
-   * @return tensor with references to elements from collection.stream() */
-  public static Tensor collect(Collection<? extends Tensor> collection) {
-    return Tensor.of(collection.stream(), collection.size());
-  }
-
-  /** THE USE OF THIS FUNCTION IN THE APPLICATION LAYER IS NOT RECOMMENDED !
-   * 
-   * In order to obtain the references to the entries of a given tensor
-   * use the following pattern:
-   * Tensor[] entries = tensor.stream().toArray(Tensor[]::new);
-   * 
-   * @param tensors
-   * @return It That Must Not Be Described
-   * @see Tensors#of(Tensor...) */
-  public static Tensor byRef(Tensor... tensors) {
-    return Tensor.of(Arrays.stream(tensors), tensors.length);
-  }
-
   // ---
   /** THE USE OF THIS FUNCTION IN THE APPLICATION LAYER IS NOT RECOMMENDED !
    * 

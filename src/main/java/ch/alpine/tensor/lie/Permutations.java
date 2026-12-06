@@ -15,7 +15,6 @@ import java.util.stream.Stream.Builder;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Append;
 import ch.alpine.tensor.alg.Tuples;
 import ch.alpine.tensor.chq.ScalarQ;
@@ -42,7 +41,7 @@ public class Permutations {
     ScalarQ.thenThrow(tensor);
     List<Tensor> list = new LinkedList<>();
     new Permutations(list::add).init(tensor);
-    return Unprotect.using(list);
+    return Tensor.wrap(list);
   }
 
   /** @param tensor that is not a {@link Scalar}

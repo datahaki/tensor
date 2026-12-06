@@ -4,8 +4,8 @@ package ch.alpine.tensor.pdf;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Primitives;
@@ -58,6 +58,6 @@ public class Permute implements TensorUnaryOperator {
   @Override
   public Tensor apply(Tensor tensor) {
     Integers.requireEquals(sigma.length, tensor.length());
-    return Slash.of(sigma, tensor::get);
+    return TensorMap.of(tensor::get, sigma);
   }
 }

@@ -4,8 +4,8 @@ package ch.alpine.tensor.col;
 import java.awt.Color;
 
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.Slash;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.sca.Mod;
 
 /** reference implementation of a {@link ColorDataIndexed} with cyclic indexing */
@@ -21,7 +21,7 @@ public class CyclicColorDataIndexed extends BaseColorDataIndexed {
   /** @param colors
    * @return palette of given colors where index maps to colors[index] */
   public static ColorDataIndexed of(Color... colors) {
-    return new CyclicColorDataIndexed(Slash.of(colors, ColorFormat::toVector));
+    return new CyclicColorDataIndexed(TensorMap.of(ColorFormat::toVector, colors));
   }
 
   // ---
