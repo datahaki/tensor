@@ -16,14 +16,10 @@ import java.util.function.IntFunction;
  * <a href="https://reference.wolfram.com/language/ref/Map.html">Map</a> */
 public enum TensorMap {
   ;
-  /** slash corresponds to Mathematica's
-   * <pre>
-   * /@
-   * </pre>
+  /** this function is shorthand for TensorMap[mapper, tensor, 1]
    * 
    * @param tensor
-   *
-   * @return {tuo(tensor.get(0)), tuo(tensor.get(1)), ..., tuo(tensor.get(length-1)))} */
+   * @return {mapper(tensor.get(0)), mapper(tensor.get(1)), ..., mapper(tensor.get(length-1)))} */
   public static Tensor of(Function<Tensor, ? extends Tensor> mapper, Tensor tensor) {
     return collect(mapper, tensor, tensor.length());
   }
@@ -75,8 +71,8 @@ public enum TensorMap {
   // helper function
   private static Tensor _of(Function<Tensor, ? extends Tensor> function, Tensor tensor, int level) {
     return 1 == level //
-        ? TensorMap.of(function, tensor)
-        : TensorMap.of(entry -> _of(function, entry, level - 1), tensor);
+        ? of(function, tensor)
+        : of(entry -> _of(function, entry, level - 1), tensor);
   }
 
   /** @param collection

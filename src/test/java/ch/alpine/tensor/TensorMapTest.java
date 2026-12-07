@@ -41,6 +41,8 @@ class TensorMapTest {
     Tensor tensor = Tensors.fromString("{{1, 2, 3}, {4, 5}}");
     Tensor result = TensorMap.of(Total::of, tensor, 1);
     assertEquals(result, Tensors.vector(6, 9));
+    Tensor altern = TensorMap.of(Total::of, tensor);
+    assertEquals(result, altern);
   }
 
   @Test

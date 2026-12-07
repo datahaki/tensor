@@ -14,10 +14,11 @@ public enum Hue {
    * 
    * @param hue is periodically mapped to [0, 1)
    * @param sat in [0, 1] as "saturation"
-   * @param val in [0, 1] as "value"
+   * @param bri in [0, 1] as "brightness"
    * @param alpha in [0, 1]
-   * @return */
-  public static Color of(double hue, double sat, double val, double alpha) {
+   * @return same as Color.HSBtoRGB but with alpha
+   * @see Color#HSBtoRGB(float, float, float) */
+  public static Color of(double hue, double sat, double bri, double alpha) {
     if (!Double.isFinite(hue))
       throw new IllegalArgumentException("hue=" + hue);
     final double r;
@@ -29,38 +30,38 @@ public enum Hue {
     hue *= 6;
     int i = (int) hue; // if isNaN(h) then i == 0
     double f = hue - i;
-    double aa = val * (1 - sat); // if s==0 then aa=v
-    double bb = val * (1 - sat * f); // if s==0 then bb=v
-    double cc = val * (1 - sat * (1 - f)); // if s==0 then cc=v
+    double aa = bri * (1 - sat); // if s==0 then aa=v
+    double bb = bri * (1 - sat * f); // if s==0 then bb=v
+    double cc = bri * (1 - sat * (1 - f)); // if s==0 then cc=v
     switch (i) {
     case 0:
-      r = val;
+      r = bri;
       g = cc;
       b = aa;
       break;
     case 1:
       r = bb;
-      g = val;
+      g = bri;
       b = aa;
       break;
     case 2:
       r = aa;
-      g = val;
+      g = bri;
       b = cc;
       break;
     case 3:
       r = aa;
       g = bb;
-      b = val;
+      b = bri;
       break;
     case 4:
       r = cc;
       g = aa;
-      b = val;
+      b = bri;
       break;
     case 5:
     default:
-      r = val;
+      r = bri;
       g = aa;
       b = bb;
       break;
