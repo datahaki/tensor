@@ -3,11 +3,20 @@ package ch.alpine.tensor.ext;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 
 public class SwapRemoveList<T> implements Serializable {
-  private final List<T> list = new ArrayList<>();
+  private final List<T> list;
+
+  public SwapRemoveList() {
+    list = new ArrayList<>();
+  }
+
+  public SwapRemoveList(Collection<T> collection) {
+    list = new ArrayList<>(collection);
+  }
 
   public void add(T value) {
     list.add(value);

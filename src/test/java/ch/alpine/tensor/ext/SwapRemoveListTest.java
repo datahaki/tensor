@@ -4,6 +4,8 @@ package ch.alpine.tensor.ext;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 class SwapRemoveListTest {
@@ -19,5 +21,12 @@ class SwapRemoveListTest {
     assertEquals(swapRemoveList.size(), 2);
     swapRemoveList.clear();
     assertEquals(swapRemoveList.size(), 0);
+  }
+
+  @Test
+  void testColl() {
+    SwapRemoveList<Integer> swapRemoveList = new SwapRemoveList<>(List.of(99, 97, 90, 17));
+    swapRemoveList.removeByIndex(1);
+    assertEquals(swapRemoveList.get(1), 17);
   }
 }
