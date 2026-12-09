@@ -27,6 +27,17 @@ public enum TensorZip {
       throw new Throw();
     return Tensor.wrap(list);
   }
+  
+  public static <T> Tensor of(BiFunction<Tensor, T, Tensor> combiner, List<Tensor>  a, Iterable<T> b) {
+    Iterator<Tensor> ia = a.iterator();
+    Iterator<T> ib = b.iterator();
+    List<Tensor> list = new ArrayList<>(a.size());
+    while (ia.hasNext())
+      list.add(combiner.apply(ia.next(), ib.next()));
+    if (ib.hasNext())
+      throw new Throw();
+    return Tensor.wrap(list);
+  }
 
   /** MapThread[f, List[{a1, a2, a3}, {b1, b2, b3}, ...], 1]
    * gives {f[a1, b1, ...], f[a2, b2, ...], ...}

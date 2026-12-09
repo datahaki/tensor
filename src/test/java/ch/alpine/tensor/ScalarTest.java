@@ -12,12 +12,21 @@ import java.util.Collections;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.alg.Dimensions;
+import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.num.GaussScalar;
+import ch.alpine.tensor.num.Pi;
 
 class ScalarTest {
   @Test
   void testIsScalar() {
     assertInstanceOf(Scalar.class, DoubleScalar.POSITIVE_INFINITY);
+  }
+
+  @Test
+  void testFunc() {
+    ScalarUnaryOperator suo1 = s -> RealScalar.ONE.subtract(s);
+    ScalarUnaryOperator suo2 = RealScalar.ONE::subtract;
+    assertEquals(suo1.apply(Pi.VALUE), suo2.apply(Pi.VALUE));
   }
 
   @Test

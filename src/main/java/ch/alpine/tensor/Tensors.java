@@ -7,7 +7,6 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.IntFunction;
-import java.util.stream.IntStream;
 
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Outer;
@@ -83,7 +82,10 @@ public enum Tensors {
    * @param length
    * @return vector of length with i-th entry == function.apply(i) */
   public static Tensor vector(IntFunction<? extends Tensor> function, int length) {
-    return Tensor.of(IntStream.range(0, length).mapToObj(function), length);
+    List<Tensor> list = new ArrayList<>(length);
+    for (int i = 0; i < length; i++)
+      list.add(function.apply(i));
+    return Tensor.wrap(list);
   }
 
   /** @param values

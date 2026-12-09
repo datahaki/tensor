@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.tensor.alg;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Gatherers;
 import java.util.stream.Stream;
 
@@ -40,8 +42,10 @@ public enum FoldList {
    * @return */
   public static Tensor of(TensorBinaryOperator binaryOperator, Tensor x, Tensor tensor) {
     ScalarQ.thenThrow(tensor);
-    return Tensor.of(Stream.concat( //
-        Stream.of(x.copy()), //
-        tensor.stream().gather(Gatherers.scan(() -> x, binaryOperator))));
+    List<Tensor> list = new ArrayList<>(tensor.length());
+    list.add(x.copy());
+    for (Tensor y : tensor)
+      list.add(x = binaryOperator.apply(x, y));
+    return Tensor.wrap(list);
   }
 }
