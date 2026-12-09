@@ -27,8 +27,8 @@ public enum TensorZip {
       throw new Throw();
     return Tensor.wrap(list);
   }
-  
-  public static <T> Tensor of(BiFunction<Tensor, T, Tensor> combiner, List<Tensor>  a, Iterable<T> b) {
+
+  public static <T> Tensor of(BiFunction<Tensor, T, Tensor> combiner, List<Tensor> a, Iterable<T> b) {
     Iterator<Tensor> ia = a.iterator();
     Iterator<T> ib = b.iterator();
     List<Tensor> list = new ArrayList<>(a.size());

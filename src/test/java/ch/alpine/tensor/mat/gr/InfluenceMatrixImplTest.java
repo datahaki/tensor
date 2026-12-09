@@ -79,7 +79,6 @@ class InfluenceMatrixImplTest {
     Tensor x = Tensors.fromString("{100[K], 110.0[K], 130[K], 133[K]}");
     Tensor design = VandermondeMatrix.of(x, 2);
     Tensor influe = design.dot(PseudoInverse.of(design));
-    // IO.println(Dimensions.of(influe));
     {
       assertTrue(IdempotentMatrixQ.INSTANCE.test(influe));
       InfluenceMatrixQ.INSTANCE.require(influe);

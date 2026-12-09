@@ -97,7 +97,6 @@ class EigensystemsTest {
     new EigensystemQ(matrix).require(eigensystem);
     Tensor log = eigensystem.map(Log.FUNCTION);
     assertEquals(log.toString(), "{{NaN, NaN}, {NaN, NaN}}");
-    // IO.println(log);
   }
 
   @Test

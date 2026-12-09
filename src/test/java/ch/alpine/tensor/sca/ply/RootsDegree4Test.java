@@ -66,10 +66,8 @@ class RootsDegree4Test {
         Chop._13);
   }
 
+  // Convolve coefficients of p1 and p2: (sum p1[i] x^i) * (sum p2[j] x^j)
   private static Tensor mulPoly(Tensor p1, Tensor p2) {
-    // IO.println(p1);
-    // IO.println(p2);
-    // Convolve coefficients of p1 and p2: (sum p1[i] x^i) * (sum p2[j] x^j)
     Tensor res = Tensors.reserve(p1.length() + p2.length() - 1);
     for (int k = 0; k < p1.length() + p2.length() - 1; k++) {
       res.append(p1.Get(0).zero());
@@ -81,11 +79,7 @@ class RootsDegree4Test {
         res.set(s -> s.add(p1.Get(fi).multiply(p2.Get(fj))), fi + fj);
       }
     }
-    // IO.println("-->"+res);
     Polynomial times = Polynomial.of(p1).times(Polynomial.of(p2));
-    // Polynomial.fromRoots(p1);
-    // Polynomial.fromRoots(p2);
-    // IO.println(times);
     assertEquals(times.coeffs(), res);
     return res;
   }

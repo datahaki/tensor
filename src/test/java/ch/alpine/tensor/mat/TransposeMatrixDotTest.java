@@ -16,9 +16,7 @@ class TransposeMatrixDotTest {
     Tensor A = RandomVariate.of(NormalDistribution.standard(), 10, 3);
     Tensor B = RandomVariate.of(NormalDistribution.standard(), 10, 20, 5);
     Tensor expect = Transpose.of(A).dot(B);
-    // IO.println(Dimensions.of(expect));
     Tensor result = TransposeMatrixDot.of(A, B);
-    // IO.println(Dimensions.of(result));
     Tolerance.CHOP.requireClose(expect, result);
   }
 

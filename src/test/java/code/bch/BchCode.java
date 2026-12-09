@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.lie;
+package code.bch;
 
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -14,7 +14,7 @@ import ch.alpine.tensor.num.Numerator;
 import ch.alpine.tensor.sca.Sign;
 
 /** <a href="https://en.wikipedia.org/wiki/Jacobi_identity">Jacobi identity</a> */
-public enum BchCode {
+enum BchCode {
   ;
   static void main() {
     int n = 6;

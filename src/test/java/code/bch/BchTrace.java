@@ -1,6 +1,6 @@
 // code by jph
 // adapted from code by jph 2006
-package ch.alpine.tensor.lie;
+package code.bch;
 
 import java.io.Serializable;
 import java.util.Map;
@@ -14,7 +14,7 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Append;
 import ch.alpine.tensor.sca.gam.Factorial;
 
-public class BchTrace implements Serializable {
+class BchTrace implements Serializable {
   private static final Scalar _0 = RealScalar.ZERO;
   private static final Scalar _1 = RealScalar.ONE;
   private static final int[] SIGN = { 1, -1 };

@@ -104,7 +104,6 @@ class ContinuedFractionTest {
     Polynomial p3 = p1.times(p2);
     Tensor roots = p3.roots();
     Tensor tensor = ContinuedFraction.ROUND.of(roots.Get(2), 20, Tolerance.CHOP);
-    // IO.println(tensor);
     Scalar guess = FromContinuedFraction.of(tensor.extract(0, 3));
     assertEquals(guess.toString(), "7/99");
     assertEquals(p3.apply(guess), RealScalar.ZERO);

@@ -186,8 +186,6 @@ class RationalizeTest {
     Tensor S = Tensors.fromString("{{0,-1},{1,0}}");
     S.copy();
     mat.copy();
-    // IO.println(Pretty.of(mat));
-    // IO.println(Pretty.of(t(Quantity.of(3, "m"))));
   }
 
   @Test
@@ -206,8 +204,6 @@ class RationalizeTest {
     for (double d : tests) {
       Scalar scalar = Rationalize.full(d);
       scalar.zero();
-      // IO.println(d);
-      // IO.println(scalar);
     }
   }
 

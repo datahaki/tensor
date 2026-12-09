@@ -33,7 +33,6 @@ class RationalRootFinderTest {
       }
     }
     Polynomial polynomial = Polynomial.fromRoots(vector);
-    // IO.println(polynomial.degree());
     Map<Scalar, Integer> map2 = RationalRootFinder.of(polynomial);
     assertEquals(map1, map2);
   }

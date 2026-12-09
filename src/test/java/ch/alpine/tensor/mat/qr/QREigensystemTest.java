@@ -15,12 +15,8 @@ class QREigensystemTest {
   void testSymmetric() {
     Tensor matrix = Tensors.fromString("{{52, 30, 49, 28}, {30, 50, 8, 44}, {49, 8, 46, 16}, {28, 44, 16, 22}}");
     Eigensystem qrEigensystem = QREigensystem.of(matrix, Chop._12);
-    // System.out.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
-    // IO.println(qrEigensystem.values());
     Tensor qn = qrEigensystem.vectors();
     OrthogonalMatrixQ.INSTANCE.require(qn);
-    // Chop._08.requireClose(Dot.of(Inverse.of(qn), matrix, qn), qrEigensystem.qrDecomposition.getR());
-    // System.out.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
     new EigensystemQ(matrix).require(qrEigensystem, Chop._08);
   }
   // public void testNonSymmetric() {

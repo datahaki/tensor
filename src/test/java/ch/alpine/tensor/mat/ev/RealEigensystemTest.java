@@ -3,7 +3,6 @@ package ch.alpine.tensor.mat.ev;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.Random;
 
@@ -11,7 +10,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Transpose;
@@ -103,11 +101,8 @@ class RealEigensystemTest {
     Tensor diag = realEigensystem.diagonalMatrix();
     OrthogonalMatrixQ.INSTANCE.require(vectors);
     Tensor recons = Transpose.of(vectors).dot(diag).dot(vectors);
-    Scalar err = MatrixInfinityNorm.of(matrix.subtract(recons));
-    if (!Chop._20.isClose(matrix, recons)) {
-      IO.println(err);
-      fail();
-    }
+    MatrixInfinityNorm.of(matrix.subtract(recons));
+    Chop._20.requireClose(matrix, recons);
   }
 
   @ParameterizedTest

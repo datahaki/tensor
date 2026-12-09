@@ -4,7 +4,6 @@ package ch.alpine.tensor.mat.ev;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
 
@@ -14,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Array;
@@ -23,8 +21,6 @@ import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.alg.Sort;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.HomeDirectory;
-import ch.alpine.tensor.io.Export;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.mat.OrthogonalMatrixQ;
@@ -75,16 +71,8 @@ class EigensystemTest {
     Tensor values = eigensystem.values();
     OrthogonalMatrixQ.INSTANCE.require(vectors);
     Tensor recons = Transpose.of(vectors).dot(Times.of(values, vectors));
-    Scalar err = MatrixInfinityNorm.of(matrix.subtract(recons));
-    if (!Tolerance.CHOP.isClose(matrix, recons)) {
-      System.err.println(err);
-      // System.err.println("error");
-      IO.println("n=" + n);
-      IO.println(matrix);
-      // TODO store somewhere consistent
-      Export.of(HomeDirectory.Ephemeral.resolve("eigensystem_fail_" + System.currentTimeMillis() + ".csv"), matrix);
-      fail();
-    }
+    MatrixInfinityNorm.of(matrix.subtract(recons));
+    Tolerance.CHOP.requireClose(matrix, recons);
   }
 
   @Test

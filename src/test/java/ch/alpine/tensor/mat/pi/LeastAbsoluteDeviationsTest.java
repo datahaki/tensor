@@ -26,12 +26,6 @@ class LeastAbsoluteDeviationsTest {
     Tensor b = RandomVariate.of(distribution, 8);
     Tensor x0 = LeastSquares.of(matrix, b);
     error(matrix, x0, b);
-    // System.out.println(error(matrix, x0, b));
-    // System.out.println(error(matrix, LeastAbsoluteDeviations.of(matrix, b, RealScalar.of(0.001)), b));
-    // System.out.println(error(matrix, LeastAbsoluteDeviations.of(matrix, b, RealScalar.of(0.01)), b));
-    // System.out.println(error(matrix, LeastAbsoluteDeviations.of(matrix, b, RealScalar.of(0.1)), b));
-    // System.out.println(error(matrix, LeastAbsoluteDeviations.of(matrix, b, RealScalar.of(1)), b));
-    // System.out.println(error(matrix, LeastAbsoluteDeviations.of(matrix, b, RealScalar.of(10)), b));
   }
 
   @Test
@@ -54,9 +48,5 @@ class LeastAbsoluteDeviationsTest {
     Tensor e2 = A.dot(x2).subtract(b);
     VectorQ.require(e1);
     VectorQ.require(e2);
-    // IO.println(Vector1Norm.of(e1));
-    // IO.println(Vector1Norm.of(e2));
-    // IO.println(Vector2Norm.of(e1));
-    // IO.println(Vector2Norm.of(e2));
   }
 }

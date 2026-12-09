@@ -14,7 +14,6 @@ public record SchurDecompositionQ(Tensor matrix) {
     Tensor t = schurDecomposition.getT();
     Tensor p = schurDecomposition.getUnitary();
     Tensor lower = LowerTriangularize.of(t, -2);
-    // IO.println(Pretty.of(lower.map(Round._3)));
     Tolerance.CHOP.requireAllZero(lower);
     UnitaryMatrixQ.INSTANCE.require(p);
     Tensor result = Dot.of(p, t, ConjugateTranspose.of(p));

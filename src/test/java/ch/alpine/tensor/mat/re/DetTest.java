@@ -262,7 +262,6 @@ class DetTest {
   @Test
   void testAffinePlane() {
     Tensor mat = Tensors.fromString("{{1, 6[m]}, {6[m^-1], 16}}");
-    // IO.println(Pretty.of(mat));
     Scalar det = Det.of(mat);
     ExactScalarQ.require(det);
     assertEquals(det, RealScalar.of(-20));
