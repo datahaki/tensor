@@ -1,7 +1,6 @@
 // code by jph
 package ch.alpine.tensor.pdf;
 
-import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
 import ch.alpine.tensor.Tensor;
@@ -44,7 +43,7 @@ public class Permute implements TensorUnaryOperator {
   /** @param n
    * @return */
   public static TensorUnaryOperator range(int n) {
-    return range(n, ThreadLocalRandom.current());
+    return of(RandomPermutation.of(n));
   }
 
   // ---

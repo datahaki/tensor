@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.tensor.alg;
 
+import java.util.Objects;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
@@ -51,7 +52,7 @@ public enum Drop {
    * @param i index of element to leave out
    * @return copy of tensor without the i-th element */
   public static Tensor index(Tensor tensor, int i) {
-    Integers.requireLessThan(i, tensor.length());
+    Objects.checkIndex(i, tensor.length());
     return Tensor.of(Stream.concat( //
         tensor.stream().limit(i), //
         tensor.stream().skip(i + 1)) //
