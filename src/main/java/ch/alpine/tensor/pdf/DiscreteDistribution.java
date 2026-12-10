@@ -4,6 +4,7 @@ package ch.alpine.tensor.pdf;
 import java.math.BigInteger;
 
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.pdf.c.EmpiricalDistribution;
 import ch.alpine.tensor.pdf.d.BernoulliDistribution;
 import ch.alpine.tensor.pdf.d.BinomialDistribution;
 import ch.alpine.tensor.pdf.d.DiscreteUniformDistribution;

@@ -5,8 +5,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.io.IOException;
-
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
 import org.junit.jupiter.api.Test;
@@ -62,7 +60,7 @@ class EigensystemTest {
   }
 
   @RepeatedTest(12)
-  void testPhase1Tuning(RepetitionInfo repetitionInfo) throws IOException {
+  void testPhase1Tuning(RepetitionInfo repetitionInfo) {
     Distribution distribution = UniformDistribution.of(-2, 2);
     int n = repetitionInfo.getCurrentRepetition();
     Tensor matrix = Symmetrize.of(RandomVariate.of(distribution, n, n));

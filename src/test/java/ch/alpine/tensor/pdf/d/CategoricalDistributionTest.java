@@ -181,6 +181,8 @@ class CategoricalDistributionTest {
   void testToString() {
     Distribution distribution = CategoricalDistribution.fromUnscaledPDF(Tensors.vector(0, 9, 1));
     assertTrue(distribution.toString().startsWith("CategoricalDistribution["));
+    Scalar scalar = Mean.of(distribution);
+    assertEquals(scalar.toString(), "11/10");
   }
 
   @Test

@@ -8,7 +8,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Accumulate;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Int;
+import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.Expectation;
@@ -74,12 +74,7 @@ public class CategoricalDistribution extends EvaluatedDiscreteDistribution {
 
   @Override // from MeanInterface
   public Scalar mean() {
-    Int i = new Int();
-    return pdf.stream() //
-        .map(tensor -> tensor.multiply(RealScalar.of(i.getAndIncrement()))) //
-        .reduce(Tensor::add) //
-        .map(Scalar.class::cast) //
-        .orElseThrow();
+    return (Scalar) Range.of(0, pdf.length()).dot(pdf);
   }
 
   @Override // from VarianceInterface
@@ -92,6 +87,10 @@ public class CategoricalDistribution extends EvaluatedDiscreteDistribution {
     return x.compareTo(pdf_length) < 0 //
         ? pdf.Get(x.intValueExact())
         : RealScalar.ZERO;
+  }
+
+  public Tensor pdf() {
+    return pdf.unmodifiable();
   }
 
   @Override // from Object
