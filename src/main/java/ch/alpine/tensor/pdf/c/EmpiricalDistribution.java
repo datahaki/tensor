@@ -87,7 +87,6 @@ public class EmpiricalDistribution implements UnivariateDistribution, Serializab
 
   @Override // from InverseCDF
   public Scalar quantile(Scalar p) {
-    Clips.unit().requireInside(p);
     return values.Get(Scalars.intValueExact(categoricalDistribution.quantile(p)));
   }
 
@@ -104,8 +103,7 @@ public class EmpiricalDistribution implements UnivariateDistribution, Serializab
   @Override // from VarianceInterface
   public Scalar variance() {
     Scalar mean = mean();
-    Tensor diffs = values.maps(mean.negate()::add);
-    return (Scalar) diffs.maps(AbsSquared.FUNCTION).dot(categoricalDistribution.pdf());
+    return (Scalar) values.maps(s -> AbsSquared.between(s, mean)).dot(categoricalDistribution.pdf());
   }
 
   @Override // from Object

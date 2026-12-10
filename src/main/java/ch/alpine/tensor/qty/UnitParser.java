@@ -5,8 +5,6 @@ import java.util.Map;
 import java.util.NavigableMap;
 import java.util.StringTokenizer;
 import java.util.TreeMap;
-import java.util.function.Predicate;
-import java.util.regex.Pattern;
 
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -15,12 +13,6 @@ import ch.alpine.tensor.Scalars;
 /** associates strings with instances of unit */
 enum UnitParser {
   ;
-  /** atomic unit may consist of roman letters in lower case a-z,
-   * upper case A-Z, as well as the underscore character '_', and
-   * the percent character `%` */
-  private static final Predicate<String> PREDICATE = //
-      Pattern.compile("[%A-Z_a-z‰]+").asMatchPredicate();
-
   /** examples of convertible strings are:
    * "m^3"
    * "kg*m*s^-2"
@@ -68,7 +60,7 @@ enum UnitParser {
    * @return given key
    * @throws Exception if given key is not an atomic unit expression */
   public static String requireAtomic(String key) {
-    if (PREDICATE.test(key))
+    if (UnitQ.ATOMIC.test(key))
       return key;
     throw new IllegalArgumentException(key);
   }
