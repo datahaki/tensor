@@ -43,6 +43,8 @@ public class EmpiricalDistribution implements UnivariateDistribution, Serializab
     clip = Clips.interval(values.Get(0), Last.of(values));
   }
 
+  /** @param x query scalar with unit compatible to sorted {@link #values}
+   * @return index if present in {@link #values}, otherwise {@code -(insertionPoint + 1)} */
   private int indexOf(Scalar x) {
     int lo = 0;
     int hi = values.length() - 1;
