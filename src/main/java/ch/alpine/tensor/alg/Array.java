@@ -158,6 +158,17 @@ public enum Array {
     return same(RealScalar.ZERO, dimensions);
   }
 
+  public static Tensor numericZeros(int... dimensions) {
+    return zeros(Integers.asList(dimensions));
+  }
+
+  /** @param dimensions
+   * @return tensor of {@link RealScalar#ZERO} with given dimensions
+   * @throws Exception if any of the integer parameters is negative */
+  public static Tensor numericZeros(List<Integer> dimensions) {
+    return same(RealScalar.of(0.0), dimensions);
+  }
+
   /** @param dimensions
    * @return empty sparse array with given dimensions and {@link RealScalar#ZERO} as fallback */
   public static Tensor sparse(int... dimensions) {

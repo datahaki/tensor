@@ -106,6 +106,7 @@ class ArrayTest {
   void testZeros2() {
     Tensor zeros = Array.zeros(2, 3);
     assertEquals(zeros, Tensors.fromString("{ {  0,0, 0} ,  {0,0,0}  }"));
+    assertEquals(zeros, Array.numericZeros(2, 3));
   }
 
   @Test

@@ -78,6 +78,12 @@ class FoldListTest {
   }
 
   @Test
+  void testDigest() {
+    Tensor result = FoldList.digest(Tensor::add, RealScalar.of(2), Tensors.fromString("{3,4}"));
+    assertEquals(result, Tensors.vector(5, 9));
+  }
+
+  @Test
   void testFailSecond() {
     assertThrows(Exception.class, () -> FoldList.of(Tensor::add, RealScalar.of(31), RealScalar.of(31)));
   }
