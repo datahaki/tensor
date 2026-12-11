@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import java.util.Random;
+
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.RepetitionInfo;
 import org.junit.jupiter.api.Test;
@@ -125,12 +127,13 @@ class LinearFractionalTransformTest {
 
   @RepeatedTest(5)
   void testGauss(RepetitionInfo repetitionInfo) {
+    Random random = new Random(32 * repetitionInfo.getCurrentRepetition());
     int d = repetitionInfo.getCurrentRepetition();
     int n = d + 2;
     int p = Prime.of(3000).number().intValue();
     Distribution distribution = DiscreteUniformDistribution.of(-1000, 1000);
-    Tensor xy = RandomVariate.of(distribution, n, d).maps(s -> GaussScalar.of(s.number().intValue(), p));
-    Tensor uv = RandomVariate.of(distribution, n, d).maps(s -> GaussScalar.of(s.number().intValue(), p));
+    Tensor xy = RandomVariate.of(distribution, random, n, d).maps(s -> GaussScalar.of(s.number().intValue(), p));
+    Tensor uv = RandomVariate.of(distribution, random, n, d).maps(s -> GaussScalar.of(s.number().intValue(), p));
     assumeTrue(MatrixRank.of(xy) == d);
     assumeTrue(MatrixRank.of(uv) == d);
     _checkExact(xy, uv);
