@@ -28,7 +28,8 @@ public enum Append {
    * @throws Exception if given tensor is a scalar, or either input parameter is null */
   public static Tensor of(Tensor tensor, Tensor last) {
     Tensor result = Tensors.reserve(tensor.length() + 1);
-    tensor.forEach(result::append);
-    return result.append(last);
+    for (Tensor entry : tensor)
+      result.append(entry.copy());
+    return result.append(last.copy());
   }
 }

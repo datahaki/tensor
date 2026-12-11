@@ -80,6 +80,11 @@ class TensorImplTest {
   }
 
   @Test
+  void testAppendNullThrows() {
+    assertThrows(Exception.class, () -> Tensors.empty().append(null));
+  }
+
+  @Test
   void testHashCode() {
     List<Tensor> list = new ArrayList<>();
     list.add(RealScalar.ONE);

@@ -27,7 +27,8 @@ public enum NestList {
    * @throws Exception if n is negative */
   public static <T extends Tensor> Tensor of(UnaryOperator<T> unaryOperator, T x, int n) {
     Integers.requirePositiveOrZero(n);
-    Tensor tensor = Tensors.reserve(n + 1).append(x);
+    Tensor tensor = Tensors.reserve(n + 1);
+    tensor.append(x.copy());
     for (int index = 0; index < n; ++index)
       tensor.append(x = unaryOperator.apply(x));
     return tensor;

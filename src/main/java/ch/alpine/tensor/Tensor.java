@@ -233,9 +233,12 @@ public interface Tensor extends Iterable<Tensor> {
    * @see #set(Function, int...) */
   <T extends Tensor> void set(Function<T, ? extends Tensor> function, List<Integer> index);
 
-  /** appends a copy of input tensor to this instance
+  /** appends the reference to the input tensor to this instance
+   * as it was found that is the dominant use case.
    * 
-   * <p>The length() is incremented by 1.
+   * Careful: any modification to the input tensor are mirrored in this instance
+   * 
+   * <p>The length() of this instance is incremented by 1.
    * 
    * <p>{@link #append(Tensor)} can be used to append to a sub-tensor of this instance
    * via {@link #set(Function, int...)}.

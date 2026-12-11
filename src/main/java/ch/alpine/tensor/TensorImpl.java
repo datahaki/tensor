@@ -4,6 +4,7 @@ package ch.alpine.tensor;
 import java.io.Serializable;
 import java.util.List;
 import java.util.ListIterator;
+import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
@@ -93,7 +94,7 @@ class TensorImpl extends AbstractTensor implements Serializable {
 
   @Override // from Tensor
   public Tensor append(Tensor tensor) {
-    list.add(tensor.copy());
+    list.add(Objects.requireNonNull(tensor));
     return this;
   }
 

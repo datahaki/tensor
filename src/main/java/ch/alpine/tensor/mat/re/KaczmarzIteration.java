@@ -38,7 +38,7 @@ public class KaczmarzIteration {
     Tensor mat = Tensors.empty();
     Tensor rhs = b.copy();
     for (int i = 0; i < b.length(); ++i) {
-      Tensor row = matrix.get(i);
+      Tensor row = matrix.ref(i);
       Scalar norm = Vector2Norm.of(row);
       mat.append(row.divide(norm));
       rhs.set(norm::under, i);

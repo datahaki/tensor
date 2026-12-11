@@ -108,7 +108,7 @@ public final class TableBuilder implements Serializable {
         .toArray(Tensor[]::new);
     tensor.stream() //
         .forEach(row -> IntStream.range(1, dim1) //
-            .forEach(i -> tensors[i - 1].append(Tensors.of(row.Get(0), row.Get(i)))));
+            .forEach(i -> tensors[i - 1].append(Tensors.byRef(row.Get(0), row.Get(i)))));
     return tensors;
   }
 }

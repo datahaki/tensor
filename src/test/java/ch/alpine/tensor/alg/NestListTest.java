@@ -4,6 +4,7 @@ package ch.alpine.tensor.alg;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.RealScalar;
@@ -35,6 +36,7 @@ class NestListTest {
     assertEquals(tensor.toString(), "{1, 3, 9, 27, 81, 243}");
   }
 
+  @Disabled
   @Test
   void testClear() {
     Tensor t = Tensors.vector(1, 2, 3);

@@ -74,8 +74,8 @@ public enum HaarWaveletTransform implements DiscreteFourierTransform {
         Tensor xb = Tensors.reserve(m);
         int index = -1;
         for (int j = 0; j < m; ++j) {
-          xt.append(vector.get(++index).multiply(Rational.HALF));
-          xb.append(vector.get(++index).multiply(Rational.HALF));
+          xt.append(vector.ref(++index).multiply(Rational.HALF));
+          xb.append(vector.ref(++index).multiply(Rational.HALF));
         }
         return Join.of(transform(xt.add(xb)), xt.subtract(xb));
       }

@@ -9,7 +9,7 @@ import ch.alpine.tensor.Tensor;
 public enum Last {
   ;
   /** @param tensor of rank at least 1, non-empty
-   * @return last entry of tensor
+   * @return copy of last entry of tensor
    * @throws Exception if tensor is empty
    * @throws Exception if tensor is a {@link Scalar} */
   @SuppressWarnings("unchecked")
