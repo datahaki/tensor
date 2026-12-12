@@ -14,6 +14,7 @@ import ch.alpine.tensor.mat.ConjugateTranspose;
 import ch.alpine.tensor.mat.PositiveDefiniteMatrixQ;
 import ch.alpine.tensor.mat.PositiveSemidefiniteMatrixQ;
 import ch.alpine.tensor.mat.pi.PseudoInverse;
+import ch.alpine.tensor.sca.Conjugate;
 import ch.alpine.tensor.sca.pow.Sqrt;
 
 /** Mahalanobis is an alternative to {@link InfluenceMatrix} for the computation of
@@ -66,13 +67,18 @@ public final class Mahalanobis implements InfluenceMatrix, Serializable {
   }
 
   // ---
-  private Tensor matrix;
+  private volatile Tensor matrix;
 
   @Override // from InfluenceMatrix
-  public synchronized Tensor matrix() {
-    return Objects.isNull(matrix) //
-        ? matrix = design.dot(sigma_inverse).dot(design_t)
-        : matrix;
+  public Tensor matrix() {
+    Tensor result = matrix;
+    if (Objects.isNull(result))
+      synchronized (this) {
+        result = matrix;
+        if (Objects.isNull(result))
+          result = matrix = design.dot(sigma_inverse).dot(design_t);
+      }
+    return result;
   }
 
   @Override // from InfluenceMatrix
@@ -99,12 +105,11 @@ public final class Mahalanobis implements InfluenceMatrix, Serializable {
 
   // ---
   /** @param vector
-   * @return sigma_inverse . vector . vector */
+   * @return sigma_inverse . vector . Conjugate[vector] */
   public Scalar norm_squared(Tensor vector) {
     // theory guarantees that leverage is in interval [0, 1]
     // so far the numerics did not result in values below 0 here
-    // TODO should there be a conjugate for one of the vectors?
-    return (Scalar) sigma_inverse.dot(vector).dot(vector);
+    return (Scalar) sigma_inverse.dot(vector).dot(vector.maps(Conjugate.FUNCTION));
   }
 
   /** @param vector

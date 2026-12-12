@@ -28,7 +28,7 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
   private final Tensor design;
   private final Tensor d_pinv;
   private final boolean dotMatrix;
-  private transient Tensor matrix = null;
+  private volatile Tensor matrix = null;
 
   public InfluenceMatrixImpl(Tensor design, Tensor d_pinv) {
     this.design = design;
@@ -37,11 +37,16 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
   }
 
   @Override // from InfluenceMatrix
-  public synchronized Tensor matrix() {
-    return Objects.isNull(matrix) //
-        ? matrix = UpperEvaluation.of( //
-            design, Transpose.of(d_pinv), (p, q) -> (Scalar) p.dot(q), Conjugate.FUNCTION)
-        : matrix;
+  public Tensor matrix() {
+    Tensor result = matrix;
+    if (Objects.isNull(result))
+      synchronized (this) {
+        result = matrix;
+        if (Objects.isNull(result))
+          result = matrix = UpperEvaluation.of( //
+              design, Transpose.of(d_pinv), (p, q) -> (Scalar) p.dot(q), Conjugate.FUNCTION);
+      }
+    return result;
   }
 
   @Override // from InfluenceMatrix
@@ -53,8 +58,9 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
 
   @Override // from InfluenceMatrix
   public Tensor leverages() {
-    if (Objects.nonNull(matrix))
-      return Diagonal.of(matrix);
+    Tensor cached = matrix;
+    if (Objects.nonNull(cached))
+      return Diagonal.of(cached);
     // compute diagonal of dot product: design . d_pinv
     Int i = new Int();
     return TensorMap.of(row -> row.dot(d_pinv.get(Tensor.ALL, i.getAndIncrement())), design);
@@ -72,7 +78,7 @@ class InfluenceMatrixImpl implements InfluenceMatrix, Serializable {
 
   @Override // from Object
   public String toString() {
-    return MathematicaFormat.concise("InfluenceMatrix", matrix());
+    return MathematicaFormat.concise("InfluenceMatrix", design);
   }
 
   /** @return whether image(vector) is computed as the product vector . design . d_pinv,

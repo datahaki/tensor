@@ -285,7 +285,7 @@ public class SparseArray extends AbstractTensor implements Serializable {
   }
   // @Override
   // public Tensor block(int ofs, int len) {
-  // throw new RuntimeException(); // FIXME
+  // throw new RuntimeException();
   // }
 
   @Override // from Tensor

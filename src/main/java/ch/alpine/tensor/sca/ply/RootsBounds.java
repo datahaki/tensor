@@ -12,11 +12,11 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.ext.Int;
+import ch.alpine.tensor.jet.Hold;
 import ch.alpine.tensor.nrm.Vector1Norm;
 import ch.alpine.tensor.nrm.VectorInfinityNorm;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.red.Max;
-import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.pow.Power;
 import ch.alpine.tensor.sca.pow.Sqrt;
@@ -49,13 +49,14 @@ public enum RootsBounds {
     Scalar ofMonic(Tensor monic) {
       int last = monic.length();
       Int i = new Int(last);
-      // TODO why not reduce sum()
-      return Total.ofVector(Tensor.of(monic.stream() //
+      return monic.stream() //
           .map(Scalar.class::cast) //
           .map(Abs.FUNCTION) //
           .map(ratio -> Power.of(ratio, Rational.of(1, i.getAndDecrement()))) //
           .sorted() //
-          .skip(last - 2)));
+          .skip(last - 2) //
+          .reduce(Scalar::add) //
+          .orElse(Hold.zero());
     }
   },
   /** implementation by gemini

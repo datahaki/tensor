@@ -17,5 +17,7 @@ class FindMaximumTest {
     SerializableQ.require(findMaximum);
     Scalar sol = findMaximum.inside(Clips.interval(0, 5));
     Chop._06.requireClose(sol, Pi.HALF);
+    // IO.println(sol);
+    // IO.println(Pi.HALF);
   }
 }

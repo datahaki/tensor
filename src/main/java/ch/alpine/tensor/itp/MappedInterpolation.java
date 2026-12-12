@@ -16,10 +16,9 @@ import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
  * @see ImageResize */
 public class MappedInterpolation extends AbstractInterpolation implements Serializable {
   /** @param tensor non-null
-   * @param function non-null
+   * @param function non-null required to map to integers
    * @return
    * @throws Exception if given tensor is null */
-  // FIXME the function is require to output Integer values! this is not reflected in the type SUO
   public static Interpolation of(Tensor tensor, ScalarUnaryOperator function) {
     return new MappedInterpolation(tensor, Objects.requireNonNull(function));
   }
@@ -49,7 +48,6 @@ public class MappedInterpolation extends AbstractInterpolation implements Serial
 
   @Override
   public CoordinateBoundingBox domain() {
-    // TODO Auto-generated method stub
-    return null;
+    return null; // information is not provided
   }
 }

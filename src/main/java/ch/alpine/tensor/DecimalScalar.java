@@ -14,6 +14,7 @@ import ch.alpine.tensor.api.NInterface;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.N;
+import ch.alpine.tensor.sca.pow.SqrtInterface;
 
 /** a decimal scalar encodes a number as {@link BigDecimal}.
  * Unless the precision is explicitly specified, MathContext.DECIMAL128 is used.
@@ -37,7 +38,7 @@ import ch.alpine.tensor.sca.N;
  * @see N
  * @see Pi */
 public class DecimalScalar extends AbstractRealScalar implements //
-    ChopInterface, InexactScalarMarker, NInterface, Serializable {
+    ChopInterface, InexactScalarMarker, NInterface, SqrtInterface, Serializable {
   private static final int DEFAULT_CONTEXT = 34;
   /** BigDecimal precision of a double */
   private static final int DOUBLE_PRECISION = 17;
@@ -214,6 +215,13 @@ public class DecimalScalar extends AbstractRealScalar implements //
   @Override // from AbstractRealScalar
   protected int signum() {
     return value.signum();
+  }
+
+  @Override
+  public Scalar sqrt() {
+    if (signum() < 0)
+      return Complex.of(zero(), new DecimalScalar(value.negate().sqrt(mathContext()), precision));
+    return new DecimalScalar(value.sqrt(mathContext()), precision);
   }
 
   @Override // from InexactScalarMarker

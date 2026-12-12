@@ -3,7 +3,7 @@
 # ch.alpine.tensor
 
 Math Library with exact precision, and physical units
-for tensor computations in Java 25.
+for tensor computations in Java 27.
 
 ![](https://github.com/datahaki/tensor/actions/workflows/mvn_test.yml/badge.svg)
 
