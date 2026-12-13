@@ -9,7 +9,6 @@ import ch.alpine.tensor.api.TensorBinaryOperator;
 import ch.alpine.tensor.mat.cd.LDLDecomposition;
 import ch.alpine.tensor.mat.re.GaussianElimination;
 import ch.alpine.tensor.mat.re.RowReduce;
-import ch.alpine.tensor.opt.lp.LinearProgram;
 import ch.alpine.tensor.red.Inner;
 
 /** Lenient Add implements the rules
@@ -22,7 +21,6 @@ import ch.alpine.tensor.red.Inner;
  * {@link LDLDecomposition}
  * {@link GaussianElimination}
  * {@link RowReduce}
- * {@link LinearProgram}
  * 
  * Remark: The computations throw an exception by {@link Quantity#add(Tensor)}. */
 public enum LenientAdd {
