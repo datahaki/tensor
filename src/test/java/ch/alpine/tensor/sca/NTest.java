@@ -12,6 +12,7 @@ import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
+import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.ExactScalarQ;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.qty.Unit;
@@ -49,7 +50,7 @@ class NTest {
     Scalar d = N.DECIMAL128.apply(RealScalar.of(3).reciprocal());
     assertEquals(d.toString(), "0.3333333333333333333333333333333333`34");
     Scalar d32 = N.DECIMAL32.apply(d);
-    assertEquals(d32.toString(), "0.3333333");
+    assertEquals(d32.toString(), "0.3333333`7");
   }
 
   @Test
@@ -59,6 +60,8 @@ class NTest {
     Scalar d = N.DECIMAL128.apply(scalar);
     // mathematica gives ...... 0.05172413793103448275862068965517241...-0.12068965517241379310344827586206897 I
     assertEquals(d.toString(), "0.05172413793103448275862068965517241`34-0.120689655172413793103448275862069`34*I");
+    Scalar e = Scalars.fromString(d.toString());
+    assertEquals(d, e);
   }
 
   @Test

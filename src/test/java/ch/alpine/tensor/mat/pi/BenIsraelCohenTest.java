@@ -191,7 +191,7 @@ class BenIsraelCohenTest {
     // 2. A+ * A * A+ = A+
     assertTrue(Tolerance.CHOP.isClose(pinvA.dot(pinv), pinv));
     // 3. (A * A+)* = A * A+
-    IO.println(aPinv);
+    // IO.println(aPinv);
     assertTrue(Tolerance.CHOP.isClose(ConjugateTranspose.of(aPinv), aPinv));
     // 4. (A+ * A)* = A+ * A
     assertTrue(Tolerance.CHOP.isClose(ConjugateTranspose.of(pinvA), pinvA));

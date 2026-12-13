@@ -74,9 +74,14 @@ class StringScalarTest {
   }
 
   @Test
-  void testOneFail() {
+  void testZeroFail() {
     Scalar scalar = StringScalar.of("abc");
     assertThrows(Exception.class, scalar::zero);
+  }
+
+  @Test
+  void testOneFail() {
+    Scalar scalar = StringScalar.of("abc");
     assertThrows(Exception.class, scalar::one);
   }
 

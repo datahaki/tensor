@@ -73,7 +73,7 @@ class LinearInterpolationTest {
     assertEquals(interpolation.get(Tensors.vector(3)), RealScalar.of(40));
     assertThrows(Exception.class, () -> interpolation.get(Tensors.vector(3.1)));
     CoordinateBoundingBox cbb = interpolation.domain();
-    IO.println(cbb);
+    assertEquals(cbb, CoordinateBoundingBox.of(Clips.positive(3)));
   }
 
   @Test

@@ -19,7 +19,6 @@ enum ScalarParser {
   private static final char SUBTRACT = '-';
   private static final char MULTIPLY = '*';
   private static final char DIVIDE = '/';
-  private static final char DECIMAL_PRIME = '`';
   // ---
   private static final Predicate<String> PREDICATE_INTEGER = //
       Pattern.compile("\\d+").asMatchPredicate(); // optional sign is obsolete
@@ -99,7 +98,7 @@ enum ScalarParser {
       return Rational.integer(new BigInteger(string));
     if (PREDICATE_DOUBLE.test(string))
       return DoubleScalar.of(Double.parseDouble(string));
-    int prime = string.indexOf(DECIMAL_PRIME); // check decimal
+    int prime = string.indexOf(DecimalScalar.DECIMAL_PRIME); // check decimal
     if (0 < prime) {
       String ante = string.substring(0, prime);
       String post = string.substring(prime + 1);

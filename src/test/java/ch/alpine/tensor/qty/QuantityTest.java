@@ -94,7 +94,13 @@ class QuantityTest {
   }
 
   @Test
+  void testUnitFail() {
+    assertThrows(Exception.class, () -> Unit.of("m^2a"));
+  }
+
+  @Test
   void testParseFail() {
+    assertThrows(Exception.class, () -> Unit.of("m^2a"));
     assertThrows(Exception.class, () -> Quantity.of(3.14, "^2"));
     assertThrows(Exception.class, () -> Quantity.of(3.14, "m^2a"));
     assertThrows(Exception.class, () -> Quantity.of(3.14, "m^"));

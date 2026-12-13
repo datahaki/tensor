@@ -5,6 +5,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.math.BigDecimal;
+
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.Complex;
@@ -14,7 +16,6 @@ import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.qty.Quantity;
-import ch.alpine.tensor.sca.Round;
 
 class CsvHelperTest {
   @Test
@@ -44,7 +45,7 @@ class CsvHelperTest {
 
   @Test
   void testDecimal() {
-    Scalar scalar = (Scalar) DoubleScalar.of(0.25).maps(Round._6);
+    Scalar scalar = DecimalScalar.of(new BigDecimal("0.25"));
     assertInstanceOf(DecimalScalar.class, scalar);
     scalar = CsvHelper.FUNCTION.apply(scalar);
     assertInstanceOf(DoubleScalar.class, scalar);

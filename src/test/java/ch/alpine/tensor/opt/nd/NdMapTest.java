@@ -74,7 +74,7 @@ class NdMapTest {
     {
       Collection<NdMatch<Integer>> collection = NdCollectRadius.of(ndMap, ndCenterInterface, Quantity.of(RealScalar.of(0), "m"));
       assertEquals(collection.size(), 5);
-      IO.println(collection);
+      // IO.println(collection);
       List<Integer> list = collection.stream().map(ndm -> ndm.value()).sorted().toList();
       assertEquals(list, List.of(0, 1, 2, 3, 4));
     }

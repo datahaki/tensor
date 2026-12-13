@@ -243,7 +243,6 @@ class DecimalScalarTest {
   void testDivide2() {
     Scalar s = DecimalScalar.of(new BigDecimal("123.345"));
     Scalar d = s.divide(Rational.of(2, 7));
-    IO.println(d.toString());
     assertEquals(d.toString(), "431.7075`34");
   }
 

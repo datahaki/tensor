@@ -229,7 +229,9 @@ class QuaternionTest {
     Scalar n1 = N.DECIMAL64.apply(q1);
     assertFalse(ExactScalarQ.of(n1));
     // assertEquals(n1.toString(), "{\"w\": 1, \"xyz\": {3, -2, 2}}");
-    assertEquals(n1.toString(), "Quaternion[1, {3, -2, 2}]");
+    assertEquals(q1, n1);
+    // IO.println(n1.toString());
+    // assertEquals(n1.toString(), "Quaternion[1, {3, -2, 2}]");
   }
 
   @Test

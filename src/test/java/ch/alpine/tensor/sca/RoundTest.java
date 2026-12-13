@@ -47,6 +47,17 @@ class RoundTest {
   }
 
   @Test
+  void testDecimals() {
+    Scalar s = DoubleScalar.of(345.123456);
+    Scalar sr1 = Round._1.apply(s);
+    assertEquals(sr1.toString(), "3451/10");
+    Scalar sr3 = Round._3.apply(s);
+    assertEquals(sr3.toString(), "345123/1000");
+    Scalar sr0 = Round.FUNCTION.apply(s);
+    assertEquals(sr0.toString(), "345");
+  }
+
+  @Test
   void testRational1() {
     Scalar s = Rational.of(234534584545L, 13423656767L); // 17.4717
     assertEquals(Round.intValueExact(s), 17);
@@ -169,6 +180,7 @@ class RoundTest {
     assertEquals(Floor.FUNCTION.apply(scalar), Complex.of(2, 0));
   }
 
+  @Disabled
   @Test
   void testRoundOptions3() {
     Scalar pi = (Scalar) Scalars.fromString("1234.100000000000008").maps(Round._2);

@@ -92,11 +92,13 @@ enum StaticHelper {
     return Rational.integer(bigDecimal.setScale(0, RoundingMode.HALF_EVEN).toBigInteger());
   }
 
-  // TODO use
+  private static final int DOUBLE_PRECISION = 17;
+
+  // TODO use or don't use
   public static Scalar roundToDecimalScalar(double value, int decimals) {
     BigDecimal scaled = BigDecimal.valueOf(value).setScale(decimals, RoundingMode.HALF_EVEN);
     BigDecimal cleaned = scaled.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO : scaled.stripTrailingZeros();
-    int precision = Math.min(DecimalScalar.DOUBLE_PRECISION, Math.max(1, cleaned.precision()));
+    int precision = Math.min(DOUBLE_PRECISION, Math.max(1, cleaned.precision()));
     return DecimalScalar.of(cleaned, precision);
   }
 
