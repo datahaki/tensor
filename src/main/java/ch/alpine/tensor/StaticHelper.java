@@ -76,35 +76,28 @@ enum StaticHelper {
    * @return
    * @throws Exception if value is Infinity */
   public static Scalar floor(BigDecimal bigDecimal) {
-    BigInteger bigInteger = bigDecimal.toBigInteger();
-    if (0 < new BigDecimal(bigInteger).compareTo(bigDecimal)) {
-      bigDecimal = bigDecimal.subtract(BigDecimal.ONE);
-      bigInteger = bigDecimal.toBigInteger();
-    }
-    return Rational.integer(bigInteger);
+    return Rational.integer(bigDecimal.setScale(0, RoundingMode.FLOOR).toBigInteger());
   }
-  // TODO test gemini s suggestion:
-  // public static Scalar floor(BigDecimal bigDecimal) {
-  // return Rational.integer(bigDecimal.setScale(0, RoundingMode.FLOOR).toBigInteger());
-  // }
 
   /** @param bigDecimal
    * @return
    * @throws Exception if value is Infinity */
   public static Scalar ceiling(BigDecimal bigDecimal) {
-    BigInteger bigInteger = bigDecimal.toBigInteger();
-    if (new BigDecimal(bigInteger).compareTo(bigDecimal) < 0) {
-      bigDecimal = bigDecimal.add(BigDecimal.ONE);
-      bigInteger = bigDecimal.toBigInteger();
-    }
-    return Rational.integer(bigInteger);
+    return Rational.integer(bigDecimal.setScale(0, RoundingMode.CEILING).toBigInteger());
   }
 
   /** @param bigDecimal
    * @return */
   public static Scalar round(BigDecimal bigDecimal) {
-    BigInteger bigInteger = bigDecimal.setScale(0, RoundingMode.HALF_UP).toBigIntegerExact();
-    return Rational.integer(bigInteger);
+    return Rational.integer(bigDecimal.setScale(0, RoundingMode.HALF_EVEN).toBigInteger());
+  }
+
+  // TODO use
+  public static Scalar roundToDecimalScalar(double value, int decimals) {
+    BigDecimal scaled = BigDecimal.valueOf(value).setScale(decimals, RoundingMode.HALF_EVEN);
+    BigDecimal cleaned = scaled.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO : scaled.stripTrailingZeros();
+    int precision = Math.min(DecimalScalar.DOUBLE_PRECISION, Math.max(1, cleaned.precision()));
+    return DecimalScalar.of(cleaned, precision);
   }
 
   /** code by gemini

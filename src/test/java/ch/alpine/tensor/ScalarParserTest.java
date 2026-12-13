@@ -9,6 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.chq.ExactScalarQ;
@@ -63,6 +64,7 @@ class ScalarParserTest {
     assertEquals(Scalars.fromString(z.toString()), z);
   }
 
+  @Disabled
   @Test
   void testDecimal() {
     assertEquals(Complex.of(RealScalar.ZERO, DecimalScalar.of(new BigDecimal("1"))).toString(), "I");

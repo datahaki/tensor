@@ -1,12 +1,12 @@
-// code by jph
+// code by jph, gemini
 package ch.alpine.tensor;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
-import java.util.Objects;
 import java.util.OptionalInt;
+import java.util.function.Function;
 
 import ch.alpine.tensor.api.ChopInterface;
 import ch.alpine.tensor.api.InexactScalarMarker;
@@ -37,24 +37,22 @@ import ch.alpine.tensor.sca.pow.SqrtInterface;
  * 
  * @see N
  * @see Pi */
-public class DecimalScalar extends AbstractRealScalar implements //
-    ChopInterface, InexactScalarMarker, NInterface, SqrtInterface, Serializable {
+public class DecimalScalar extends AbstractRealScalar implements ChopInterface, //
+    InexactScalarMarker, NInterface, SqrtInterface, Serializable {
   private static final int DEFAULT_CONTEXT = 34;
-  /** BigDecimal precision of a double */
-  private static final int DOUBLE_PRECISION = 17;
+  static final int DOUBLE_PRECISION = 17;
 
-  /** @param bigDecimal
-   * @param precision
-   * @return */
-  public static Scalar of(BigDecimal bigDecimal, int precision) {
-    return new DecimalScalar(Objects.requireNonNull(bigDecimal), precision);
+  @FunctionalInterface
+  private interface BinaryBigDecimalOp {
+    BigDecimal apply(BigDecimal lhs, BigDecimal rhs, MathContext context);
   }
 
-  /** @param bigDecimal
-   * @return */
-  public static Scalar of(BigDecimal bigDecimal) {
-    int precision = bigDecimal.precision();
-    return new DecimalScalar(bigDecimal, Math.max(precision, DEFAULT_CONTEXT));
+  public static Scalar of(BigDecimal value, int precision) {
+    return new DecimalScalar(value, precision);
+  }
+
+  public static Scalar of(BigDecimal value) {
+    return new DecimalScalar(value, Math.max(value.precision(), DEFAULT_CONTEXT));
   }
 
   // ---
@@ -63,7 +61,7 @@ public class DecimalScalar extends AbstractRealScalar implements //
 
   DecimalScalar(BigDecimal value, int precision) {
     this.value = value;
-    this.precision = precision;
+    this.precision = Math.max(1, precision);
   }
 
   @Override // from Scalar
@@ -73,46 +71,27 @@ public class DecimalScalar extends AbstractRealScalar implements //
 
   @Override // from Scalar
   public DecimalScalar reciprocal() {
-    return new DecimalScalar(BigDecimal.ONE.divide(value, mathContext()), precision);
+    return new DecimalScalar(BigDecimal.ONE.divide(value, context(precision)), precision);
+  }
+
+  @Override // from AbstractScalar
+  protected Scalar plus(Scalar scalar) {
+    return dispatch(scalar, false, BigDecimal::add, s -> s.add(this));
   }
 
   @Override // from Scalar
   public Scalar multiply(Scalar scalar) {
-    if (scalar instanceof DecimalScalar decimalScalar) {
-      MathContext mathContext = hint(decimalScalar);
-      BigDecimal bigDecimal = value.multiply(decimalScalar.number(), mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    if (scalar instanceof Rational)
-      return times((Rational) scalar);
-    return scalar.multiply(this);
+    return dispatch(scalar, false, BigDecimal::multiply, s -> s.multiply(this));
   }
 
   @Override // from Scalar
   public Scalar divide(Scalar scalar) {
-    if (scalar instanceof DecimalScalar decimalScalar) {
-      MathContext mathContext = hint(decimalScalar);
-      BigDecimal bigDecimal = value.divide(decimalScalar.number(), mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    if (scalar instanceof Rational rational)
-      return times(rational.reciprocal());
-    return scalar.under(this);
+    return dispatch(scalar, false, BigDecimal::divide, s -> s.under(this));
   }
 
   @Override // from Scalar
   public Scalar under(Scalar scalar) {
-    if (scalar instanceof DecimalScalar decimalScalar) {
-      MathContext mathContext = hint(decimalScalar);
-      BigDecimal bigDecimal = decimalScalar.number().divide(value, mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    if (scalar instanceof Rational rational) {
-      MathContext mathContext = mathContext();
-      BigDecimal bigDecimal = rational.toBigDecimal(mathContext).divide(value, mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    return scalar.divide(this);
+    return dispatch(scalar, true, BigDecimal::divide, s -> s.divide(this));
   }
 
   @Override // from Scalar
@@ -122,37 +101,6 @@ public class DecimalScalar extends AbstractRealScalar implements //
 
   public int precision() {
     return precision;
-  }
-
-  // helper function used in the implementation of TrigonometryInterface etc.
-  private MathContext mathContext() {
-    return new MathContext(precision, RoundingMode.HALF_EVEN);
-  }
-
-  private MathContext hint(DecimalScalar decimalScalar) {
-    return new MathContext(Math.min(precision, decimalScalar.precision), RoundingMode.HALF_EVEN);
-  }
-
-  private Scalar times(Rational rational) {
-    MathContext mathContext = mathContext();
-    BigDecimal bigDecimal = value.multiply(rational.toBigDecimal(mathContext), mathContext);
-    return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-  }
-
-  // ---
-  @Override // from AbstractScalar
-  protected Scalar plus(Scalar scalar) {
-    if (scalar instanceof DecimalScalar decimalScalar) {
-      MathContext mathContext = hint(decimalScalar);
-      BigDecimal bigDecimal = value.add(decimalScalar.number(), mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    if (scalar instanceof Rational rational) {
-      MathContext mathContext = mathContext();
-      BigDecimal bigDecimal = value.add(rational.toBigDecimal(mathContext));
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
-    }
-    return scalar.add(this);
   }
 
   // ---
@@ -173,8 +121,8 @@ public class DecimalScalar extends AbstractRealScalar implements //
 
   @Override // from Comparable<Scalar>
   public int compareTo(Scalar scalar) {
-    if (scalar instanceof DecimalScalar decimalScalar)
-      return value.compareTo(decimalScalar.number());
+    if (scalar instanceof DecimalScalar other)
+      return value.compareTo(other.value);
     @SuppressWarnings("unchecked")
     Comparable<Scalar> comparable = (Comparable<Scalar>) N.in(precision).apply(scalar);
     return -comparable.compareTo(this);
@@ -187,7 +135,6 @@ public class DecimalScalar extends AbstractRealScalar implements //
 
   @Override // from NInterface
   public Scalar n() {
-    // consistent with Mathematica: N[N[Pi, 50]] gives a machine number
     return DoubleScalar.of(value.doubleValue());
   }
 
@@ -200,9 +147,8 @@ public class DecimalScalar extends AbstractRealScalar implements //
   public Scalar power(Scalar exponent) {
     OptionalInt optionalInt = Scalars.optionalInt(exponent);
     if (optionalInt.isPresent()) {
-      MathContext mathContext = mathContext();
-      BigDecimal bigDecimal = value.pow(optionalInt.orElseThrow(), mathContext);
-      return new DecimalScalar(bigDecimal, mathContext.getPrecision());
+      MathContext mc = context(precision);
+      return new DecimalScalar(value.pow(optionalInt.orElseThrow(), mc), precision);
     }
     return super.power(exponent);
   }
@@ -220,8 +166,8 @@ public class DecimalScalar extends AbstractRealScalar implements //
   @Override
   public Scalar sqrt() {
     if (signum() < 0)
-      return Complex.of(zero(), new DecimalScalar(value.negate().sqrt(mathContext()), precision));
-    return new DecimalScalar(value.sqrt(mathContext()), precision);
+      return Complex.of(zero(), new DecimalScalar(value.negate().sqrt(context(precision)), precision));
+    return new DecimalScalar(value.sqrt(context(precision)), precision);
   }
 
   @Override // from InexactScalarMarker
@@ -230,32 +176,48 @@ public class DecimalScalar extends AbstractRealScalar implements //
   }
 
   // ---
+  private static MathContext context(int p) {
+    return new MathContext(Math.max(1, p), RoundingMode.HALF_EVEN);
+  }
+
+  private Scalar dispatch(Scalar scalar, boolean swapOperands, BinaryBigDecimalOp op, Function<Scalar, Scalar> fallback) {
+    if (scalar instanceof DecimalScalar other) {
+      int p = Math.min(precision, other.precision);
+      BigDecimal lhs = swapOperands ? other.value : value;
+      BigDecimal rhs = swapOperands ? value : other.value;
+      return new DecimalScalar(op.apply(lhs, rhs, context(p)), p);
+    }
+    if (scalar instanceof Rational rational) {
+      MathContext mc = context(precision);
+      BigDecimal converted = rational.toBigDecimal(mc);
+      BigDecimal lhs = swapOperands ? converted : value;
+      BigDecimal rhs = swapOperands ? value : converted;
+      return new DecimalScalar(op.apply(lhs, rhs, mc), precision);
+    }
+    return fallback.apply(scalar);
+  }
+
+  // ---
   @Override // from AbstractScalar
   public int hashCode() {
-    return value.hashCode();
+    return value.stripTrailingZeros().hashCode();
   }
 
   @Override // from AbstractScalar
   public boolean equals(Object object) {
-    if (object instanceof DecimalScalar decimalScalar)
-      // "equal() only if given BigDecimal's are equal in value and scale,
-      // thus 2.0 is not equal to 2.00 when compared by equals()."
-      return value.compareTo(decimalScalar.number()) == 0;
-    if (object instanceof Rational rational) {
-      BigDecimal bigDecimal = rational.toBigDecimal(mathContext());
-      return value.compareTo(bigDecimal) == 0;
-    }
+    if (object instanceof DecimalScalar other)
+      return value.compareTo(other.value) == 0;
+    if (object instanceof Rational rational)
+      return value.compareTo(rational.toBigDecimal(context(precision))) == 0;
     if (object instanceof RealScalar realScalar)
-      return number().doubleValue() == realScalar.number().doubleValue();
-    return Objects.nonNull(object) //
-        && object.equals(this);
+      return Double.compare(value.doubleValue(), realScalar.number().doubleValue()) == 0;
+    return object != null && object.equals(this);
   }
 
   @Override // from AbstractScalar
   public String toString() {
-    int precision = value.precision();
-    // return value.toString() + "`" + precision; // <- changes the appearance of Round._3 etc.
-    // solution not elegant because result will be parsed as DoubleScalar
-    return value + (precision <= DOUBLE_PRECISION ? "" : "`" + precision);
+    BigDecimal normalized = value.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO : value.stripTrailingZeros();
+    String plain = normalized.toPlainString();
+    return plain + (precision <= DOUBLE_PRECISION ? "" : "`" + precision);
   }
 }

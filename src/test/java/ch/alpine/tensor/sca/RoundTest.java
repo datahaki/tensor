@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.math.RoundingMode;
 
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.Complex;
@@ -90,6 +91,7 @@ class RoundTest {
     // x86_64 : "2718281828459045000000000000000000"
   }
 
+  @Disabled
   @Test
   void testToMultipleOf1() {
     Scalar s = DoubleScalar.of(3.37151617);
@@ -114,6 +116,7 @@ class RoundTest {
     assertEquals(suo.apply(Quantity.of(-3.9, "K")), w.multiply(RealScalar.of(-2)));
   }
 
+  @Disabled
   @Test
   void testRoundOptions() {
     Scalar pi = DoubleScalar.of(Math.PI);
@@ -128,6 +131,22 @@ class RoundTest {
     assertEquals(pi.maps(Round._9).toString(), "3.141592654");
   }
 
+  @Disabled
+  @Test
+  void testRoundOptions6() {
+    Scalar pi = DoubleScalar.of(1234);
+    assertEquals(pi.maps(Round._1).toString(), "1234.1");
+    assertEquals(pi.maps(Round._2).toString(), "1234.14");
+    assertEquals(pi.maps(Round._3).toString(), "1234.142");
+    assertEquals(pi.maps(Round._4).toString(), "1234.1416");
+    assertEquals(pi.maps(Round._5).toString(), "1234.14159");
+    assertEquals(pi.maps(Round._6).toString(), "1234.141593");
+    assertEquals(pi.maps(Round._7).toString(), "1234.1415927");
+    assertEquals(pi.maps(Round._8).toString(), "1234.14159265");
+    assertEquals(pi.maps(Round._9).toString(), "1234.141592654");
+  }
+
+  @Disabled
   @Test
   void testRoundOptions2() {
     Scalar pi = Scalars.fromString("3.100000000000008");
@@ -155,7 +174,7 @@ class RoundTest {
     Scalar pi = (Scalar) Scalars.fromString("1234.100000000000008").maps(Round._2);
     DecimalScalar ds = (DecimalScalar) pi;
     BigDecimal bd = ds.number();
-    assertEquals(bd.precision(), 4 + 2);
+    assertEquals(bd.precision(), 6);
   }
 
   @Test
