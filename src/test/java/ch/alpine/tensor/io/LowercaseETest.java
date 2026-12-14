@@ -19,6 +19,7 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.ext.ReadLine;
+import ch.alpine.tensor.ext.ResourceData;
 import ch.alpine.tensor.mat.MatrixQ;
 import ch.alpine.tensor.mat.SquareMatrixQ;
 
@@ -35,7 +36,7 @@ import ch.alpine.tensor.mat.SquareMatrixQ;
  * After importing the csv file using {@link Import}
  * the check StringScalarQ.any(tensor) should return false. */
 class LowercaseETest {
-  private final String RESOURCE = "ch/alpine/tensor/io/lowercase_e.csv";
+  private static final String RESOURCE = "ch/alpine/tensor/io/lowercase_e.csv";
 
   @Test
   void testConventional() {
@@ -49,8 +50,7 @@ class LowercaseETest {
   }
 
   public static Tensor importMatlabCsv(String string) throws IOException {
-    ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-    try (InputStream inputStream = classLoader.getResourceAsStream(string)) { // auto closeable
+    try (InputStream inputStream = ResourceData.inputStream(string)) { // auto closeable
       return XsvFormat.CSV.parse(ReadLine.of(inputStream).map(String::toUpperCase));
     }
   }
