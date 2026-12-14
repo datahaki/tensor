@@ -25,8 +25,12 @@ public enum ArrayFlatten {
    * @param tensors
    * @return */
   public static Tensor of(Tensor[][] tensors) {
+    int length = Arrays.stream(tensors) //
+        .mapToInt(array -> array[0].length()) //
+        .reduce(Math::addExact) //
+        .orElse(0);
     return Tensor.of(Arrays.stream(tensors) //
-        .map(tensor -> Join.of(1, tensor)) //
-        .flatMap(Tensor::stream));
+        .map(array -> Join.of(1, array)) //
+        .flatMap(Tensor::stream), length);
   }
 }

@@ -46,6 +46,13 @@ class ArrayFlattenTest {
   }
 
   @Test
+  void testEmpty() {
+    Tensor[][] blocks = new Tensor[0][0];
+    Tensor tensor = ArrayFlatten.of(blocks);
+    assertEquals(tensor, Tensors.empty());
+  }
+
+  @Test
   void testNullFail() {
     assertThrows(NullPointerException.class, () -> ArrayFlatten.of(null));
   }
