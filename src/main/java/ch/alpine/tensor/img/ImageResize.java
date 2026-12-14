@@ -59,6 +59,12 @@ public enum ImageResize {
         new BufferedImage(width, height, bufferedImage.getType()));
   }
 
+  public BufferedImage of(BufferedImage bufferedImage, Scalar factor) {
+    int w = Round.intValueExact(factor.multiply(RealScalar.of(bufferedImage.getWidth())));
+    int h = Round.intValueExact(factor.multiply(RealScalar.of(bufferedImage.getHeight())));
+    return of(bufferedImage, w, h);
+  }
+
   @PackageTestAccess
   int affineTransformType() {
     return ordinal() + 1;
