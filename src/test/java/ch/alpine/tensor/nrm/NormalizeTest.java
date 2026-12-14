@@ -133,7 +133,7 @@ class NormalizeTest {
     Tensor vector = Range.of(3, 6).maps(N.DECIMAL128);
     Tensor tensor = Vector2Norm.NORMALIZE.apply(vector);
     Scalar scalar = Vector2Norm.of(tensor);
-    assertEquals(scalar.toString(), "1`34");
+    assertEquals(scalar.toString(), "1");
   }
 
   @Test

@@ -133,7 +133,7 @@ class RationalTest {
   @Test
   void testPowerFractional() {
     Scalar lhs = Power.of(Rational.of(-2, 3), 1.3);
-    Scalar rhs = Scalars.fromString(" -  0.3469764892956748` - 0.47757216669512637` *I ");
+    Scalar rhs = Scalars.fromString(" -  0.3469764892956748 - 0.47757216669512637 *I ");
     Chop._13.requireClose(lhs, rhs);
   }
 

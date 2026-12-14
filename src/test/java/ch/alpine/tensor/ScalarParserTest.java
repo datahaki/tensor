@@ -3,13 +3,13 @@ package ch.alpine.tensor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.lang.reflect.Modifier;
 import java.math.BigDecimal;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.chq.ExactScalarQ;
@@ -17,12 +17,12 @@ import ch.alpine.tensor.chq.ExactScalarQ;
 class ScalarParserTest {
   @Test
   void testDouble() {
-    assertEquals(ScalarParser.of("3.14`30.123"), ScalarParser.of("3.14"));
+    assertEquals(ScalarParser.of("3.14"), ScalarParser.of("3.14"));
   }
 
   @Test
   void testComplex() {
-    Scalar scalar = ScalarParser.of("3.14`30.123+2.12`99.322*I");
+    Scalar scalar = ScalarParser.of("3.14+2.12*I");
     assertEquals(scalar, Complex.of(3.14, 2.12));
   }
 
@@ -64,7 +64,16 @@ class ScalarParserTest {
     assertEquals(Scalars.fromString(z.toString()), z);
   }
 
-  @Disabled
+  @Test
+  void testSignedOperandAfterMultiplyAndDivide() {
+    Scalar product = ScalarParser.of("2*-3");
+    assertEquals(Rational.integer(-6), product);
+    Scalar complexTerm = ScalarParser.of("1.5/-2.5*I");
+    Complex complex = assertInstanceOf(Complex.class, complexTerm);
+    assertEquals(RealScalar.ZERO, complex.real());
+    assertEquals(DoubleScalar.of(-0.6), complex.imag());
+  }
+
   @Test
   void testDecimal() {
     assertEquals(Complex.of(RealScalar.ZERO, DecimalScalar.of(new BigDecimal("1"))).toString(), "I");

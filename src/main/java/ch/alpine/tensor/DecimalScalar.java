@@ -40,7 +40,6 @@ import ch.alpine.tensor.sca.pow.SqrtInterface;
 public class DecimalScalar extends AbstractRealScalar implements ChopInterface, //
     InexactScalarMarker, NInterface, SqrtInterface, Serializable {
   private static final int DEFAULT_CONTEXT = 34;
-  static final char DECIMAL_PRIME = '`';
 
   @FunctionalInterface
   private interface BinaryBigDecimalOp {
@@ -200,7 +199,7 @@ public class DecimalScalar extends AbstractRealScalar implements ChopInterface, 
   // ---
   @Override // from AbstractScalar
   public int hashCode() {
-    return value.stripTrailingZeros().hashCode();
+    return value.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO.hashCode() : value.stripTrailingZeros().hashCode();
   }
 
   @Override // from AbstractScalar
@@ -216,9 +215,9 @@ public class DecimalScalar extends AbstractRealScalar implements ChopInterface, 
 
   @Override // from AbstractScalar
   public String toString() {
-    BigDecimal bigDecimal = value.compareTo(BigDecimal.ZERO) == 0 //
+    BigDecimal normalized = value.compareTo(BigDecimal.ZERO) == 0 //
         ? BigDecimal.ZERO
         : value.stripTrailingZeros();
-    return bigDecimal.toPlainString() + DECIMAL_PRIME + precision;
+    return normalized.toPlainString();
   }
 }

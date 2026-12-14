@@ -12,9 +12,11 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import ch.alpine.tensor.DecimalScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
+import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Transpose;
 import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.chq.FiniteTensorQ;
@@ -41,7 +43,10 @@ class SingularValueDecompositionImplTest {
 
   @Test
   void testResource() throws Exception {
-    _check(MathematicaFormat.Get.of(Unprotect.resourcePath("ch/alpine/tensor/mat/sv/svd0.mathematica")));
+    Tensor tensor = MathematicaFormat.Get.of(Unprotect.resourcePath("ch/alpine/tensor/mat/sv/svd0.mathematica"));
+    boolean anyMatch = Flatten.scalars(tensor).anyMatch(s -> s instanceof DecimalScalar);
+    assertTrue(anyMatch);
+    _check(tensor.maps(N.DOUBLE));
   }
 
   @Test

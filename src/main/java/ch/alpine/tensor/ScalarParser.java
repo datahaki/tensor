@@ -3,8 +3,6 @@ package ch.alpine.tensor;
 
 import java.math.BigDecimal;
 import java.math.BigInteger;
-import java.math.MathContext;
-import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -19,97 +17,110 @@ enum ScalarParser {
   private static final char SUBTRACT = '-';
   private static final char MULTIPLY = '*';
   private static final char DIVIDE = '/';
-  // ---
-  private static final Predicate<String> PREDICATE_INTEGER = //
-      Pattern.compile("\\d+").asMatchPredicate(); // optional sign is obsolete
-  private static final Predicate<String> PREDICATE_DOUBLE = //
-      Pattern.compile(StaticHelper.fpRegex).asMatchPredicate();
-  /** suffix that is appended to imaginary part of {@link Complex} in function toString() */
+  private static final int MAX_DOUBLE_DIGITS = 15;
   private static final String I_SYMBOL = "I";
+  private static final Predicate<String> PREDICATE_INTEGER = Pattern.compile("\\d+").asMatchPredicate();
+  private static final Predicate<String> PREDICATE_DOUBLE = Pattern.compile(StaticHelper.fpRegex).asMatchPredicate();
 
-  /** relevant for expressions like 1.0e-3, 3.1E-4
-   * 
-   * @param c
-   * @return */
   private static boolean isNotE(char c) {
     return c != 'e' && c != 'E';
   }
 
+  private static boolean isPlusOrMinus(char c) {
+    return c == ADD || c == SUBTRACT;
+  }
+
+  private static boolean isBinaryMulDiv(char c) {
+    return c == MULTIPLY || c == DIVIDE;
+  }
+
+  private static boolean isOperatorOrOpen(char c) {
+    return isPlusOrMinus(c) || isBinaryMulDiv(c) || c == OPENING_BRACKET;
+  }
+
+  private static String requireNonEmptySlice(String original, String slice) {
+    if (slice.isEmpty())
+      throw new IllegalArgumentException(original);
+    return slice;
+  }
+
   /** @param _string
-   * @return
-   * @throws Exception if given string cannot be parsed to a scalar of instance
-   * {@link RealScalar} or {@link Complex} */
+   * @return scalar of instance {@link RealScalar} or {@link Complex}
+   * @throws IllegalArgumentException if given string cannot be parsed */
   public static Scalar of(final String _string) {
     final String string = _string.strip();
+    if (string.isEmpty())
+      throw new IllegalArgumentException(_string);
     final char[] chars = string.toCharArray();
     final List<Integer> plusMinus = new ArrayList<>();
-    Integer times = null;
-    Integer divide = null;
-    {
-      int index = 0;
-      int level = 0;
-      for (char c : chars) {
-        if (c == OPENING_BRACKET)
-          ++level;
-        if (level == 0) {
-          if (c == ADD || c == SUBTRACT) {
-            if (index == 0 || isNotE(chars[index - 1]))
-              plusMinus.add(index);
-          } else //
-          if (c == MULTIPLY)
-            times = index;
-          else //
-          if (c == DIVIDE)
-            divide = index;
+    Integer lastMulDiv = null;
+    int level = 0;
+    for (int index = 0; index < chars.length; ++index) {
+      char c = chars[index];
+      if (c == OPENING_BRACKET)
+        ++level;
+      if (level == 0) {
+        if (isPlusOrMinus(c)) {
+          if (index > 0 && isPlusOrMinus(chars[index - 1]))
+            throw new IllegalArgumentException(_string);
+          if (index == 0 || (isNotE(chars[index - 1]) && !isOperatorOrOpen(chars[index - 1])))
+            plusMinus.add(index);
+        } else if (isBinaryMulDiv(c)) {
+          if (index == 0 || index == chars.length - 1 || isOperatorOrOpen(chars[index - 1]))
+            throw new IllegalArgumentException(_string);
+          lastMulDiv = index;
         }
-        if (c == CLOSING_BRACKET)
-          --level;
-        ++index;
+      }
+      if (c == CLOSING_BRACKET) {
+        --level;
+        if (level < 0)
+          throw new IllegalArgumentException(_string);
       }
     }
+    if (level != 0)
+      throw new IllegalArgumentException(_string);
     if (!plusMinus.isEmpty()) {
       int first = plusMinus.getFirst();
-      Scalar sum = first == 0 //
-          ? RealScalar.ZERO
-          : of(string.substring(0, first));
+      Scalar sum = first == 0 ? RealScalar.ZERO : of(requireNonEmptySlice(_string, string.substring(0, first)));
       for (int index = 0; index < plusMinus.size(); ++index) {
         int curr = plusMinus.get(index);
         char c = chars[curr];
-        int next = index + 1 < plusMinus.size() //
-            ? plusMinus.get(index + 1)
-            : string.length();
-        Scalar rhs = of(string.substring(curr + 1, next));
-        sum = c == ADD //
-            ? sum.add(rhs)
-            : sum.subtract(rhs);
+        int next = index + 1 < plusMinus.size() ? plusMinus.get(index + 1) : string.length();
+        Scalar rhs = of(requireNonEmptySlice(_string, string.substring(curr + 1, next)));
+        sum = c == ADD ? sum.add(rhs) : sum.subtract(rhs);
       }
       return sum;
     }
-    if (Objects.nonNull(times))
-      return of(string.substring(0, times)).multiply(of(string.substring(times + 1)));
-    if (Objects.nonNull(divide))
-      return of(string.substring(0, divide)).divide(of(string.substring(divide + 1)));
+    if (Objects.nonNull(lastMulDiv)) {
+      String lhsStr = requireNonEmptySlice(_string, string.substring(0, lastMulDiv));
+      String rhsStr = requireNonEmptySlice(_string, string.substring(lastMulDiv + 1));
+      Scalar lhs = of(lhsStr);
+      Scalar rhs = of(rhsStr);
+      return chars[lastMulDiv] == MULTIPLY ? lhs.multiply(rhs) : lhs.divide(rhs);
+    }
     int last = string.length() - 1;
-    if (chars[0] == '(' && chars[last] == ')')
-      return of(string.substring(1, last));
+    if (chars[0] == OPENING_BRACKET && chars[last] == CLOSING_BRACKET)
+      return of(requireNonEmptySlice(_string, string.substring(1, last)));
     if (string.equals(I_SYMBOL))
       return Complex.I;
     if (PREDICATE_INTEGER.test(string))
       return Rational.integer(new BigInteger(string));
     if (PREDICATE_DOUBLE.test(string))
-      return DoubleScalar.of(Double.parseDouble(string));
-    int prime = string.indexOf(DecimalScalar.DECIMAL_PRIME); // check decimal
-    if (0 < prime) {
-      String ante = string.substring(0, prime);
-      String post = string.substring(prime + 1);
-      if (post.isEmpty())
-        return of(ante);
-      int precision = Math.toIntExact(Math.round(Double.parseDouble(post)));
-      MathContext mathContext = new MathContext(precision, RoundingMode.HALF_EVEN);
-      BigDecimal bigDecimal = new BigDecimal(ante, mathContext);
-      return DecimalScalar.of(bigDecimal, precision);
-    }
+      return parseDecimal(string);
     throw new IllegalArgumentException(_string);
+  }
+
+  static Scalar parseDecimal(String string) {
+    if (string.equals("NaN") || string.equals("Infinity") || string.equals("+Infinity") || string.equals("-Infinity"))
+      return DoubleScalar.of(Double.parseDouble(string));
+    BigDecimal bd = new BigDecimal(string);
+    int precision = Math.max(1, bd.precision());
+    if (precision <= MAX_DOUBLE_DIGITS) {
+      double d = Double.parseDouble(string);
+      if (Double.isFinite(d) && bd.compareTo(BigDecimal.valueOf(d)) == 0)
+        return DoubleScalar.of(d);
+    }
+    return new DecimalScalar(bd, precision);
   }
 
   /** helper function that formats imaginary part to a String

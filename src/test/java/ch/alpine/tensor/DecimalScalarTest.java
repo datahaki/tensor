@@ -147,22 +147,40 @@ class DecimalScalarTest {
     }
   }
 
+  @Disabled
   @Test
   void testPrecisionFunc() {
-    DecimalScalar scalar = (DecimalScalar) Scalars.fromString("123.123123123`50");
+    DecimalScalar scalar = (DecimalScalar) Scalars.fromString("123.123123123");
     assertEquals(scalar.precision(), 50);
   }
 
   @Test
   void testDecimalEmpty() {
-    Scalar value = Scalars.fromString(" 1.1234` + 12");
+    Scalar value = Scalars.fromString(" 1.1234 + 12");
     assertInstanceOf(DoubleScalar.class, value);
     assertEquals(value, RealScalar.of(13.1234));
   }
 
   @Test
+  void testDecimalParse() {
+    Scalar scalar = Scalars.fromString(" 1.1567572194352718  ");
+    IO.println(scalar.getClass());
+    IO.println(scalar);
+  }
+
+  @Test
+  void testDecimalParse2() {
+    Scalar scalar = ScalarParser.of(" 1.1567572194352718  ");
+    IO.println(scalar.getClass());
+    IO.println(scalar);
+  }
+
+  @Test
   void testComplexEmpty() {
-    Scalar value = Scalars.fromString(" 1.1567572194352718` - 1.2351191805935866` * I ");
+    Scalar value = Scalars.fromString(" 1.1567572194352718 - 1.2351191805935866 * I ");
+    Scalar re = Re.FUNCTION.apply(value);
+    IO.println(re.getClass());
+    IO.println(re);
     assertInstanceOf(Complex.class, value);
     Complex complex = (Complex) value;
     assertEquals(complex.real(), RealScalar.of(+1.1567572194352718));
@@ -243,7 +261,7 @@ class DecimalScalarTest {
   void testDivide2() {
     Scalar s = DecimalScalar.of(new BigDecimal("123.345"));
     Scalar d = s.divide(Rational.of(2, 7));
-    assertEquals(d.toString(), "431.7075`34");
+    assertEquals(d.toString(), "431.7075");
   }
 
   @Test

@@ -68,7 +68,7 @@ class PowerTest {
   @Test
   void testNumberScalar() {
     Scalar scalar = Power.of(2, Rational.of(2, 3));
-    Chop._13.requireClose(scalar, Scalars.fromString("1.5874010519681994`"));
+    Chop._13.requireClose(scalar, Scalars.fromString("1.5874010519681994"));
   }
 
   @Test

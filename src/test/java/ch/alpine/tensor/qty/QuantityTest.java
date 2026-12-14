@@ -89,7 +89,7 @@ class QuantityTest {
 
   @Test
   void testDecimal() {
-    Quantity quantity = (Quantity) Scalars.fromString("-7.23459823746593784659387465`13.0123[m*kg^-2]");
+    Quantity quantity = (Quantity) Scalars.fromString("-7.234598237465937846593874650123[m*kg^-2]");
     assertInstanceOf(DecimalScalar.class, quantity.value());
   }
 

@@ -195,7 +195,7 @@ class QRDecompositionTest {
   void testMathematica1() {
     Tensor matrix = Tensors.fromString("{{1, 2}, {3, 4}, {5, 6}}");
     QRDecomposition qr = QRDecompositionWrap.of(matrix, QRSignOperators.ORIENTATION);
-    Tensor reference = Tensors.fromString("{5.916079783099616`, 0.828078671210825`}");
+    Tensor reference = Tensors.fromString("{5.916079783099616, 0.828078671210825}");
     Chop._10.requireClose(reference, Diagonal.of(qr.getR()));
     assertTrue(qr.toString().startsWith("QRDecomposition["));
   }

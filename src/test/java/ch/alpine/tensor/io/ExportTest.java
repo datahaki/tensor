@@ -42,7 +42,7 @@ class ExportTest {
   @Test
   void testMathematica() throws IOException {
     Path path = tempDir.resolve("fileMathematica.mathematica");
-    Tensor tensor = Tensors.fromString("{{2[m*s^-3], {3.123+3*I[V], {}}}, {{34.1231`32, 556}, 3/456, -323/2}}");
+    Tensor tensor = Tensors.fromString("{{2[m*s^-3], {3.123+3*I[V], {}}}, {{34.1231, 556}, 3/456, -323/2}}");
     assertFalse(StringScalarQ.any(tensor));
     Export.of(path, tensor);
     assertEquals(tensor, Import.of(path));
@@ -51,7 +51,7 @@ class ExportTest {
   @Test
   void testMathematicaGz() throws IOException {
     Path path = tempDir.resolve("fileMathematicaGz.mathematica.gz");
-    Tensor tensor = Tensors.fromString("{{2[m*s^-3], {3.123+3*I[V], {}}}, {{34.1231`32, 556}, 3/456, -323/2}}");
+    Tensor tensor = Tensors.fromString("{{2[m*s^-3], {3.123+3*I[V], {}}}, {{34.1231, 556}, 3/456, -323/2}}");
     assertFalse(StringScalarQ.any(tensor));
     Export.of(path, tensor);
     assertEquals(tensor, Import.of(path));
@@ -61,7 +61,7 @@ class ExportTest {
   @ValueSource(strings = { "csv", "csv.gz", "gz.csv", "tsv", "tsv.gz" })
   void testCsv(String extension) throws IOException {
     Path path = tempDir.resolve("fileCsvFunc." + extension);
-    Tensor tensor = Tensors.fromString("{{2, 3.123+3*I[V]}, {34.1231`32, 556, 3/456, -323/2}}");
+    Tensor tensor = Tensors.fromString("{{2, 3.123+3*I[V]}, {34.1231, 556, 3/456, -323/2}}");
     Export.of(path, tensor);
     assertEquals(tensor, Import.of(path));
   }
