@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
+import java.util.OptionalInt;
 import java.util.Set;
 import java.util.function.Predicate;
 
@@ -102,5 +103,12 @@ public class Dimensions implements Serializable {
   @Override
   public String toString() {
     return MathematicaFormat.concise("Dimensions", list, isArray());
+  }
+
+  /** @return number of elements of tensor if tensor is array, otherwise empty */
+  public OptionalInt numel() {
+    return isArray() //
+        ? OptionalInt.of(list.stream().reduce(Math::multiplyExact).orElse(1))
+        : OptionalInt.empty();
   }
 }

@@ -19,6 +19,7 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.tensor.lie.LeviCivitaTensor;
 import ch.alpine.tensor.mat.HilbertMatrix;
 import ch.alpine.tensor.num.Pi;
 
@@ -96,6 +97,7 @@ class DimensionsTest {
     assertEquals(dimensions.lengths(1), new HashSet<>(Arrays.asList(Scalar.LENGTH, 2, 3)));
     assertEquals(dimensions.lengths(2), new HashSet<>(Arrays.asList(Scalar.LENGTH, 1, 2)));
     assertEquals(dimensions.lengths(3), new HashSet<>(Arrays.asList(Scalar.LENGTH, 0)));
+    assertTrue(dimensions.numel().isEmpty());
   }
 
   @Test
@@ -109,6 +111,14 @@ class DimensionsTest {
     Dimensions dimensions = new Dimensions(Pi.VALUE);
     assertTrue(dimensions.isArray());
     assertEquals(dimensions.list(), List.of());
+    assertEquals(dimensions.numel().getAsInt(), 1);
+  }
+
+  @Test
+  void testRank3() {
+    Tensor tensor = LeviCivitaTensor.of(3);
+    Dimensions dimensions = new Dimensions(tensor);
+    assertEquals(dimensions.numel().getAsInt(), 3 * 3 * 3);
   }
 
   @Test

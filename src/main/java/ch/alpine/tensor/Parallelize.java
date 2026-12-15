@@ -11,7 +11,10 @@ import ch.alpine.tensor.jet.Hold;
  * <a href="https://reference.wolfram.com/language/ref/Parallelize.html">Parallelize</a> */
 public enum Parallelize {
   ;
-  /** dot product between two given tensors
+  /** Careful:
+   * DO NOT USE for vector1 . vector2 because it rarely gives any speedup!
+   * 
+   * dot product between two given tensors
    * 
    * <p>parallel stream processing can accelerate the computation of the dot-product
    * however, for small vectors or matrices, serial computation is faster.
@@ -25,7 +28,7 @@ public enum Parallelize {
    * @param rhs
    * @return lhs.dot(rhs) */
   public static Tensor dot(Tensor lhs, Tensor rhs) {
-    if (lhs.length() == 0 || lhs.get(0) instanceof Scalar) // quick hint whether lhs is a vector
+    if (lhs.length() == 0 || lhs.ref(0) instanceof Scalar) // quick hint whether lhs is a vector
       return IntStream.range(0, Integers.requireEquals(lhs.length(), rhs.length())) //
           .parallel() //
           .mapToObj(index -> rhs.ref(index).multiply(lhs.Get(index))) //

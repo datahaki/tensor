@@ -18,8 +18,7 @@ public enum Numel {
    * @return number of {@link Scalar}s in tensor */
   public static int of(Tensor tensor) {
     Dimensions dimensions = new Dimensions(tensor);
-    return dimensions.isArray() //
-        ? dimensions.list().stream().reduce(Math::multiplyExact).orElse(1)
-        : Math.toIntExact(Flatten.stream(tensor, -1).count());
+    return dimensions.numel() //
+        .orElse(Math.toIntExact(Flatten.stream(tensor, -1).count()));
   }
 }

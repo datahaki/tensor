@@ -1,3 +1,4 @@
+// code by gemini
 package ch.alpine.tensor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
