@@ -23,9 +23,9 @@ import ch.alpine.tensor.sca.pow.SqrtInterface;
  * <p>The string representation of a {@link DecimalScalar} is of the form
  * {@code [decimal]`[precision]}. Examples are
  * <pre>
- * 220255.6579480671651695790064528423`34
- * 1.414213562373095048801688724209698`34
- * -0.37840124765396412568631954725591454706`19.69897000433602
+ * 220255.6579480671651695790064528423
+ * 1.414213562373095048801688724209698
+ * -0.37840124765396412568631954725591454706
  * </pre>
  * [precision] denotes how many digits from left to right are correct.
  * The pattern is consistent with Mathematica.
