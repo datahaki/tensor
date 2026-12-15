@@ -15,6 +15,8 @@ import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.alg.Dimensions;
+import ch.alpine.tensor.alg.Flatten;
 
 /** the extraction of primitive data types from a {@link Tensor}
  * only works for tensors with {@link Scalar} entries
@@ -185,5 +187,17 @@ public enum Primitives {
     toNumberStream(vector).forEach(number -> byteBuffer.put(number.byteValue()));
     byteBuffer.flip();
     return byteBuffer;
+  }
+
+  // ---
+  /** @param tensor
+   * @param dimensions
+   * @return floats with alignment identical to NDArray */
+  public static FloatBuffer toFloatBuffer(Tensor tensor, Dimensions dimensions) {
+    int numel = dimensions.numel().orElseThrow();
+    FloatBuffer floatBuffer = FloatBuffer.allocate(numel);
+    Flatten.scalars(tensor).map(Scalar::number).map(Number::floatValue).forEach(floatBuffer::put);
+    floatBuffer.flip();
+    return floatBuffer;
   }
 }
