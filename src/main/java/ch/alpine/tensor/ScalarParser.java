@@ -17,7 +17,6 @@ enum ScalarParser {
   private static final char SUBTRACT = '-';
   private static final char MULTIPLY = '*';
   private static final char DIVIDE = '/';
-  private static final int MAX_DOUBLE_DIGITS = 15;
   private static final String I_SYMBOL = "I";
   private static final Predicate<String> PREDICATE_INTEGER = Pattern.compile("\\d+").asMatchPredicate();
   private static final Predicate<String> PREDICATE_DOUBLE = Pattern.compile(StaticHelper.fpRegex).asMatchPredicate();
@@ -110,17 +109,14 @@ enum ScalarParser {
     throw new IllegalArgumentException(_string);
   }
 
-  static Scalar parseDecimal(String string) {
-    if (string.equals("NaN") || string.equals("Infinity") || string.equals("+Infinity") || string.equals("-Infinity"))
-      return DoubleScalar.of(Double.parseDouble(string));
-    BigDecimal bd = new BigDecimal(string);
-    int precision = Math.max(1, bd.precision());
-    if (precision <= MAX_DOUBLE_DIGITS) {
-      double d = Double.parseDouble(string);
-      if (Double.isFinite(d) && bd.compareTo(BigDecimal.valueOf(d)) == 0)
-        return DoubleScalar.of(d);
-    }
-    return new DecimalScalar(bd, precision);
+  public static Scalar parseDecimal(String string) {
+    double value = Double.parseDouble(string);
+    if (!Double.isFinite(value))
+      return DoubleScalar.of(value);
+    BigDecimal bigDecimal = new BigDecimal(string);
+    return new BigDecimal(Double.toString(value)).compareTo(bigDecimal) == 0 //
+        ? DoubleScalar.of(value)
+        : DecimalScalar.of(bigDecimal);
   }
 
   /** helper function that formats imaginary part to a String

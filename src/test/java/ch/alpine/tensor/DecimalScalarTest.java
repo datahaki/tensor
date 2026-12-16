@@ -162,6 +162,13 @@ class DecimalScalarTest {
   }
 
   @Test
+  void testLowerCaseE() {
+    Scalar fromString = Scalars.fromString("2-1e-3");
+    assertInstanceOf(DoubleScalar.class, fromString);
+    Tolerance.CHOP.requireClose(fromString, RealScalar.of(1.999));
+  }
+
+  @Test
   void testDoubleSome() {
     String string1 = "1.1567572194352718";
     double value = Double.parseDouble(string1);

@@ -12,6 +12,8 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.tensor.mat.Tolerance;
+
 class StaticHelperTest {
   @Test
   void testSome() {
@@ -23,7 +25,8 @@ class StaticHelperTest {
   void testLowerCaseE() {
     double double1 = 2 - Double.parseDouble("1e-3");
     Scalar fromString = Scalars.fromString("2-1e-3");
-    IO.println(fromString);
+    assertInstanceOf(DoubleScalar.class, fromString);
+    Tolerance.CHOP.requireClose(fromString, RealScalar.of(1.999));
     assertEquals(RealScalar.of(double1), fromString);
   }
 
