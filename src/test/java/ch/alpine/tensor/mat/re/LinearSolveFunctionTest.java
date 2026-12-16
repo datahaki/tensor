@@ -17,9 +17,11 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.ext.Int;
+import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.num.GaussScalar;
+import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.NormalDistribution;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
@@ -86,7 +88,9 @@ class LinearSolveFunctionTest {
   void testRectNumeric(RepetitionInfo repetitionInfo) {
     int col = repetitionInfo.getCurrentRepetition();
     int row = col + 3;
-    Tensor matrix = RandomVariate.of(UniformDistribution.unit(20), row, col);
+    Distribution distribution = UniformDistribution.unit(20);
+    Serialization.copy(distribution);
+    Tensor matrix = RandomVariate.of(distribution, row, col);
     TensorUnaryOperator solver = LinearSolveFunction.of(matrix);
     SerializableQ.require(solver);
     Tensor grid = RandomVariate.of(NormalDistribution.standard(), col, col);

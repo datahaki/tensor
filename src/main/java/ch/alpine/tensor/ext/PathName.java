@@ -8,16 +8,22 @@ import java.util.Objects;
  * <a href="https://reference.wolfram.com/language/ref/FileBaseName.html">FileBaseName</a>
  * <a href="https://reference.wolfram.com/language/ref/FileExtension.html">FileExtension</a>
  * 
- * @param path
+ * @param path original path
  * @param parent may be null
  * @param title without DOT and extension
  * @param extension */
 public record PathName(Path path, Path parent, String title, String extension, boolean hasDot) {
   private static final char DOT = '.';
 
+  /** @param path
+   * @return */
   public static PathName of(Path path) {
     Path parent = path.getParent();
-    String string = path.getFileName().toString();
+    Path fileName = path.getFileName();
+    // fileName may be null for instance when path == "/"
+    if (Objects.isNull(fileName))
+      return new PathName(path, parent, "", "", false);
+    String string = fileName.toString();
     int index = string.lastIndexOf(DOT);
     return 0 < index //
         ? new PathName(path, parent, string.substring(0, index), string.substring(index + 1), true)

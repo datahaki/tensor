@@ -3,6 +3,7 @@ package ch.alpine.tensor;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.lang.reflect.Modifier;
@@ -13,9 +14,16 @@ import org.junit.jupiter.api.Test;
 
 class StaticHelperTest {
   @Test
+  void testSome() {
+    Scalar scalar = Scalars.fromString("1e-3");
+    assertInstanceOf(DoubleScalar.class, scalar);
+  }
+
+  @Test
   void testLowerCaseE() {
     double double1 = 2 - Double.parseDouble("1e-3");
     Scalar fromString = Scalars.fromString("2-1e-3");
+    IO.println(fromString);
     assertEquals(RealScalar.of(double1), fromString);
   }
 

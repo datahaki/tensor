@@ -78,7 +78,7 @@ class DecimalScalarSubtractTest {
     DecimalScalar realPart = assertInstanceOf(DecimalScalar.class, complex.real());
     assertEquals("0.000000000000006789", realPart.toString());
     assertEquals("2", complex.imag().toString());
-    IO.println(realPart.precision());
+    // IO.println(realPart.precision());
     // assertTrue(realPart.precision() < 20);
   }
 

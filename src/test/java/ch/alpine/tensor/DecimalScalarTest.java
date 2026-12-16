@@ -162,25 +162,26 @@ class DecimalScalarTest {
   }
 
   @Test
-  void testDecimalParse() {
-    Scalar scalar = Scalars.fromString(" 1.1567572194352718  ");
-    IO.println(scalar.getClass());
-    IO.println(scalar);
+  void testDoubleSome() {
+    String string1 = "1.1567572194352718";
+    double value = Double.parseDouble(string1);
+    String string2 = Double.toString(value);
+    assertEquals(string1, string2);
+    Scalar scalar = Scalars.fromString(string1);
+    assertInstanceOf(DoubleScalar.class, scalar);
   }
 
   @Test
-  void testDecimalParse2() {
-    Scalar scalar = ScalarParser.of(" 1.1567572194352718  ");
-    IO.println(scalar.getClass());
-    IO.println(scalar);
+  void testDecimalParse() {
+    Scalar scalar = Scalars.fromString(" 1.1567572194352718  ");
+    assertInstanceOf(DoubleScalar.class, scalar);
   }
 
   @Test
   void testComplexEmpty() {
     Scalar value = Scalars.fromString(" 1.1567572194352718 - 1.2351191805935866 * I ");
     Scalar re = Re.FUNCTION.apply(value);
-    IO.println(re.getClass());
-    IO.println(re);
+    assertInstanceOf(DoubleScalar.class, re);
     assertInstanceOf(Complex.class, value);
     Complex complex = (Complex) value;
     assertEquals(complex.real(), RealScalar.of(+1.1567572194352718));

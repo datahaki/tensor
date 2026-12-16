@@ -134,7 +134,7 @@ public class DecimalScalar extends AbstractRealScalar implements ChopInterface, 
 
   @Override // from NInterface
   public Scalar n() {
-    return DoubleScalar.of(value.doubleValue());
+    return DoubleScalar.of(number().doubleValue());
   }
 
   @Override // from NInterface

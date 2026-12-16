@@ -176,7 +176,7 @@ public class Rational extends AbstractRealScalar implements //
 
   @Override // from NInterface
   public Scalar n() {
-    return DoubleScalar.of(toBigDecimal(MathContext.DECIMAL64).doubleValue());
+    return DoubleScalar.of(number().doubleValue());
   }
 
   @Override // from NInterface

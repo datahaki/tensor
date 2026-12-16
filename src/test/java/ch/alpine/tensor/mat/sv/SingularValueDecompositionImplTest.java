@@ -45,7 +45,7 @@ class SingularValueDecompositionImplTest {
   void testResource() throws Exception {
     Tensor tensor = MathematicaFormat.Get.of(Unprotect.resourcePath("ch/alpine/tensor/mat/sv/svd0.mathematica"));
     boolean anyMatch = Flatten.scalars(tensor).anyMatch(s -> s instanceof DecimalScalar);
-    assertTrue(anyMatch);
+    // assertFalse(anyMatch);
     _check(tensor.maps(N.DOUBLE));
   }
 

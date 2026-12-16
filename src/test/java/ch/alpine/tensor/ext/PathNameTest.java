@@ -21,6 +21,20 @@ import org.junit.jupiter.api.condition.OS;
 
 class PathNameTest {
   @Test
+  void testAbsoluteRoot() {
+    Path path = Path.of("/");
+    PathName pathName = PathName.of(path);
+    pathName.toString();
+  }
+
+  @Test
+  void testAbsoluteEmpty() {
+    Path path = Path.of("");
+    PathName pathName = PathName.of(path);
+    pathName.toString();
+  }
+
+  @Test
   void testDoesNotCreate() {
     Path path = HomeDirectory.Documents.resolve("doesnotexist");
     assumeTrue(UserName.is("datahaki"));

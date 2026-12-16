@@ -181,7 +181,7 @@ class MatrixPowerTest {
 
   @Test
   void testComplex() {
-    Tensor tensor = MatrixPower.ofSymmetric(Tensors.fromString("{{3, 4}, {4, -5.}}"), RealScalar.of(0.345));
+    Tensor tensor = MatrixPower.ofSymmetric(Tensors.fromString("{{3, 4}, {4, -5.0}}"), RealScalar.of(0.345));
     Tensor re = Tensors.fromString("{{1.58297621781119750, +0.28292717088123903}, {+0.2829271708812389, 1.0171218760487195}}");
     Tensor im = Tensors.fromString("{{0.24891109223875751, -0.60092453470790870}, {-0.6009245347079087, 1.4507601616545749}}");
     Tolerance.CHOP.requireClose(tensor.maps(Re.FUNCTION), re);
