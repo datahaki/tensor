@@ -51,13 +51,10 @@ class ExpTest {
         DecimalScalar.of(new BigDecimal("1")), //
         DecimalScalar.of(new BigDecimal("2.12"))));
     assertInstanceOf(Complex.class, scalar);
-    IO.println(scalar);
     // mathematica gives -1.418965336830107244555625839338121 + 2.318532611762291024464362437539799*I
     Scalar m = Scalars.fromString("-1.418965336830107244555625839338121 +  2.318532611762291024464362437539799*I");
     // Chop._15.requireClose(scalar, m);
-    Scalar dif = m.subtract(scalar);
-    IO.println(dif);
-    // FIXME
+    Tolerance.CHOP.requireClose(m, scalar);
   }
 
   @Test

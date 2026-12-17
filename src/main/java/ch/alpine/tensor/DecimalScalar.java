@@ -37,6 +37,7 @@ import ch.alpine.tensor.sca.pow.SqrtInterface;
  * 
  * @see N
  * @see Pi */
+// TODO check that DecimalScalar +-*/ Rational does not fallback to double precision
 public class DecimalScalar extends AbstractRealScalar implements ChopInterface, //
     InexactScalarMarker, NInterface, SqrtInterface, Serializable {
   private static final int DEFAULT_CONTEXT = 34;
@@ -199,7 +200,9 @@ public class DecimalScalar extends AbstractRealScalar implements ChopInterface, 
   // ---
   @Override // from AbstractScalar
   public int hashCode() {
-    return value.compareTo(BigDecimal.ZERO) == 0 ? BigDecimal.ZERO.hashCode() : value.stripTrailingZeros().hashCode();
+    return value.compareTo(BigDecimal.ZERO) == 0 //
+        ? BigDecimal.ZERO.hashCode()
+        : value.stripTrailingZeros().hashCode();
   }
 
   @Override // from AbstractScalar

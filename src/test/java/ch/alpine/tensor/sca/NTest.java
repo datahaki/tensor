@@ -76,13 +76,10 @@ class NTest {
     Scalar scalar = Complex.of(3, 7).reciprocal();
     ExactScalarQ.require(scalar);
     Scalar d = N.DECIMAL128.apply(scalar);
-    IO.println(d);
     // mathematica gives ...... 0.05172413793103448275862068965517241...-0.12068965517241379310344827586206897 I
     assertEquals(d.toString(), "0.05172413793103448275862068965517241-0.120689655172413793103448275862069*I");
     Scalar e = Scalars.fromString(d.toString());
-    // IO.println(d);
-    // IO.println(e);
-    // assertEquals(d, e);
+    assertEquals(d, e);
   }
 
   @Test
