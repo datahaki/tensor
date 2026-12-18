@@ -21,6 +21,11 @@ import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import java.util.stream.Stream.Builder;
 
+import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.MergeIllegal;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -30,11 +35,6 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Last;
 import ch.alpine.tensor.alg.TensorComparator;
 import ch.alpine.tensor.chq.IntegerQ;
-import ch.alpine.tensor.ext.ArgMax;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.MergeIllegal;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.red.Tally;
 import ch.alpine.tensor.sca.Sign;
 

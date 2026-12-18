@@ -4,8 +4,8 @@ package ch.alpine.tensor.lie;
 import java.util.Arrays;
 import java.util.List;
 
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 
 public enum CliffordAlgebraCache {
   ;

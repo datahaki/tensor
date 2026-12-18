@@ -4,8 +4,8 @@ package ch.alpine.tensor.opt.nd;
 import java.util.Optional;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.red.Entrywise;
 import ch.alpine.tensor.sca.Clips;
 

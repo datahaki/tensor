@@ -3,7 +3,7 @@ package ch.alpine.tensor.num;
 
 import java.util.stream.IntStream;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** implementation consistent with Mathematica, except that in the tensor library
  * the indices start at 0 instead of 1.

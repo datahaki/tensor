@@ -5,6 +5,7 @@ package ch.alpine.tensor.lie;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Append;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.api.TensorBinaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.gam.Factorial;
 

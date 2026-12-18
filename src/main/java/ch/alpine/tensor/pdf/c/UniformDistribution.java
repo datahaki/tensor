@@ -5,13 +5,13 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.DecimalScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.chq.FiniteScalarQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.pdf.CentralMomentInterface;
 import ch.alpine.tensor.pdf.Distribution;

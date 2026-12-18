@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.tensor.mat;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.NestList;
-import ch.alpine.tensor.ext.Integers;
 
 /** Given a vector with entries {x0, x1, ..., xn}, the Vandermonde matrix
  * is the square matrix of the form

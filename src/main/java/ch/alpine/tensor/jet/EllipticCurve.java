@@ -5,6 +5,7 @@ package ch.alpine.tensor.jet;
 import java.math.BigInteger;
 import java.util.List;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -16,7 +17,6 @@ import ch.alpine.tensor.api.GroupInterface;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.chq.ExactScalarQ;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.num.BinaryPower;
 import ch.alpine.tensor.num.GaussScalar;

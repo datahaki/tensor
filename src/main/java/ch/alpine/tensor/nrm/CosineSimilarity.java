@@ -3,12 +3,12 @@ package ch.alpine.tensor.nrm;
 
 import java.util.Optional;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.chq.ExactTensorQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.Conjugate;
 

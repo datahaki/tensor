@@ -4,11 +4,11 @@ package ch.alpine.tensor.mat.qr;
 import java.io.Serializable;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMax;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
-import ch.alpine.tensor.ext.ArgMax;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.mat.gr.InfluenceMatrix;

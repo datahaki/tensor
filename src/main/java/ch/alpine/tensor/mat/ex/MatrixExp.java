@@ -1,11 +1,11 @@
 // code by jph
 package ch.alpine.tensor.mat.ex;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.Symmetrize;
 import ch.alpine.tensor.mat.ev.Eigensystem;
 import ch.alpine.tensor.nrm.Matrix2Norm;

@@ -7,10 +7,10 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
 
 /** Density-based spatial clustering of applications with noise
  * 

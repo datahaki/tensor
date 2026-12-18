@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.tensor.sca.gam;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -8,7 +9,6 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 
 /** In Mathematica Factorial2[x] can be abbreviated as x!!
  *

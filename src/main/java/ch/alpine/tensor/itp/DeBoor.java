@@ -4,12 +4,12 @@ package ch.alpine.tensor.itp;
 
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Integers;
 
 /** DeBoor denotes the function that is defined by control points over a sequence of knots.
  * 

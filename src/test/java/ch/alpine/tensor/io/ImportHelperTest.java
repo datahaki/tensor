@@ -14,6 +14,7 @@ import java.util.Arrays;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.PathName;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -22,7 +23,6 @@ import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.OrderedQ;
-import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Unitize;
 

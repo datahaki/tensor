@@ -5,10 +5,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Lists;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Lists;
 
 abstract class PadBase implements TensorUnaryOperator {
   private final Tensor element;

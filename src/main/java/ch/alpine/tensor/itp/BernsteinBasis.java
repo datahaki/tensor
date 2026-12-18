@@ -4,12 +4,12 @@ package ch.alpine.tensor.itp;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.pdf.d.BinomialDistribution;
 import ch.alpine.tensor.sca.pow.Power;
 

@@ -7,10 +7,10 @@ import java.util.zip.GZIPInputStream;
 
 import javax.imageio.ImageIO;
 
+import ch.alpine.extern.PathName;
+import ch.alpine.extern.ReadLine;
+import ch.alpine.extern.ResourceData;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.PathName;
-import ch.alpine.tensor.ext.ReadLine;
-import ch.alpine.tensor.ext.ResourceData;
 
 /** functionality used in {@link Import} and {@link ResourceData} */
 enum ImportHelper {

@@ -7,9 +7,9 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 /** Implementation is based on the dynamic programming solution in the reference
  * "Algorithmik", Section 4.2 "Matrizen-Kettenmultiplikation"

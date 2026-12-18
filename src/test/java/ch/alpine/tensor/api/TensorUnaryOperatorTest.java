@@ -7,12 +7,12 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.fft.ListCorrelate;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.sca.tri.Sin;

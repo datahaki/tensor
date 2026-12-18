@@ -13,9 +13,9 @@ import java.util.TreeMap;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.Serialization;
 
 class UnitImplTest {
   @Test

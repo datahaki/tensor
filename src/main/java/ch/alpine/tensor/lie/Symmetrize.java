@@ -1,14 +1,14 @@
 // code by jph
 package ch.alpine.tensor.lie;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.TensorRank;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.sca.gam.Factorial;
 

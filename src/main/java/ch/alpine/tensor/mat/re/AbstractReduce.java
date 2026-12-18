@@ -3,9 +3,9 @@ package ch.alpine.tensor.mat.re;
 
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** base class of {@link Det}, {@link GaussianElimination} and {@link RowReduce} */
 class AbstractReduce {

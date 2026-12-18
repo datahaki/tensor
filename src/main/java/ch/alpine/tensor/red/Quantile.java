@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.tensor.red;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -8,7 +9,6 @@ import ch.alpine.tensor.alg.OrderedQ;
 import ch.alpine.tensor.alg.Sort;
 import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.pdf.Distribution;
 import ch.alpine.tensor.pdf.InverseCDF;
 import ch.alpine.tensor.sca.Ceiling;

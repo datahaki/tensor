@@ -10,10 +10,10 @@ import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.sca.Clips;
 
 class TimeSeriesTest {

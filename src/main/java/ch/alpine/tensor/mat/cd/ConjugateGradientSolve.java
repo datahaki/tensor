@@ -1,10 +1,10 @@
 // code by jph
 package ch.alpine.tensor.mat.cd;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.qty.Quantity;
 
 /** Remark:

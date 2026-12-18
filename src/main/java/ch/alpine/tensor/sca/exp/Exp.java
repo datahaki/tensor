@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.tensor.sca.exp;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.chq.ExactScalarQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.sca.N;
 
 /** gives the exponential of a {@link Scalar} that implements {@link ExpInterface}.

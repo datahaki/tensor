@@ -4,8 +4,8 @@ package ch.alpine.tensor.alg;
 import java.util.Collections;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** MATLAB::repmat
  * 

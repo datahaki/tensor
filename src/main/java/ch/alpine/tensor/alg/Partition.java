@@ -5,9 +5,9 @@ import java.util.stream.Gatherers;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.chq.ScalarQ;
-import ch.alpine.tensor.ext.Integers;
 
 /** The tensor library implementation is consistent with Mathematica,
  * also when there are insufficient elements:

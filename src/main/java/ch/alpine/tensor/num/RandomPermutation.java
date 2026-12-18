@@ -4,8 +4,8 @@ package ch.alpine.tensor.num;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.alg.Ordering;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.pdf.RandomVariate;
 import ch.alpine.tensor.pdf.c.UniformDistribution;
 

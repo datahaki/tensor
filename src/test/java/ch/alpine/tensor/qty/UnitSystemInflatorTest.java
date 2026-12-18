@@ -9,7 +9,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 
 class UnitSystemInflatorTest {
   private final UnitSystemInflator unitSystemInflator = //

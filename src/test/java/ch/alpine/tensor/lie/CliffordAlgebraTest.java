@@ -9,6 +9,8 @@ import java.util.stream.IntStream;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.PackageTestAccess;
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -19,8 +21,6 @@ import ch.alpine.tensor.alg.Dot;
 import ch.alpine.tensor.alg.Numel;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.chq.ExactTensorQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.lie.rot.Quaternion;
 import ch.alpine.tensor.mat.DiagonalMatrix;
 import ch.alpine.tensor.mat.HilbertMatrix;

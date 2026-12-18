@@ -4,10 +4,10 @@ package ch.alpine.tensor.chq;
 import java.util.List;
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Dimensions;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.OrthogonalMatrixQ;
 import ch.alpine.tensor.mat.UnitaryMatrixQ;
 import ch.alpine.tensor.mat.pi.LinearSubspace;

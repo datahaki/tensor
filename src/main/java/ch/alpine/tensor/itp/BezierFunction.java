@@ -3,10 +3,10 @@ package ch.alpine.tensor.itp;
 
 import java.util.Objects;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Integers;
 
 /** <p>For parameters in the unit interval [0, 1] the function gives values "in between" the
  * control points.

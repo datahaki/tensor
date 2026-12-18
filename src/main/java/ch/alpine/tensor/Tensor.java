@@ -10,8 +10,8 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.alg.Dimensions;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.fft.ListCorrelate;
 import ch.alpine.tensor.io.TableBuilder;
 

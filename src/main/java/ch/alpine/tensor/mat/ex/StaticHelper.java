@@ -3,8 +3,8 @@ package ch.alpine.tensor.mat.ex;
 
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.mat.IdentityMatrix;
 
 /** Hint: implementation makes use of eigenvalue decomposition of

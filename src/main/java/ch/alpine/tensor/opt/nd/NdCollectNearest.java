@@ -8,9 +8,9 @@ import java.util.Objects;
 import java.util.PriorityQueue;
 import java.util.Queue;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.ext.Integers;
 
 /** to obtain k-nearest neighbors from given center
  * 

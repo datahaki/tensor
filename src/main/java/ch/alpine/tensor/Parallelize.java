@@ -4,7 +4,7 @@ package ch.alpine.tensor;
 import java.util.function.BiFunction;
 import java.util.stream.IntStream;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.jet.Hold;
 
 /** <p>inspired by

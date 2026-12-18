@@ -4,13 +4,13 @@ package ch.alpine.tensor.mat.qr;
 import java.io.Serializable;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Unprotect;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.mat.UpperTriangularize;
 import ch.alpine.tensor.nrm.Vector2Norm;
 

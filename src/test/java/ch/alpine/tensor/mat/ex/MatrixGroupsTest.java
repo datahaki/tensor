@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-import ch.alpine.tensor.ext.Serialization;
+import ch.alpine.extern.Serialization;
 
 class MatrixGroupsTest {
   @ParameterizedTest

@@ -4,9 +4,9 @@ package ch.alpine.tensor.mat;
 import java.util.function.BiFunction;
 import java.util.function.UnaryOperator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Array;
-import ch.alpine.tensor.ext.Integers;
 
 /** utility to build DistanceMatrix */
 public enum UpperEvaluation {

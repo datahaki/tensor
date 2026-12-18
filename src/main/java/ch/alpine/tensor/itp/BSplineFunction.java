@@ -6,13 +6,13 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
 
 /** The implementation of BSplineFunction in the tensor library is different from Mathematica.
  * 

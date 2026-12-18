@@ -3,14 +3,14 @@ package ch.alpine.tensor.mat.pi;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.alg.ArrayFlatten;
 import ch.alpine.tensor.alg.ConstantArray;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.ConjugateTranspose;
 import ch.alpine.tensor.mat.HermitianMatrixQ;

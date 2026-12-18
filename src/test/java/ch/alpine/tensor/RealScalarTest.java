@@ -13,8 +13,8 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.chq.ExactScalarQ;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.sca.Sign;
 
 class RealScalarTest {

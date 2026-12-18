@@ -4,7 +4,7 @@ package ch.alpine.tensor.alg;
 import java.util.List;
 import java.util.stream.IntStream;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** utility class for {@link Transpose} */
 class Size {

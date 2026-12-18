@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** suggested base class for implementations of {@link Scalar} */
 public abstract class AbstractScalar implements Scalar {

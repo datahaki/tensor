@@ -9,12 +9,12 @@ import java.util.NavigableMap;
 import java.util.Objects;
 import java.util.TreeMap;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.pdf.CentralMomentInterface;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.Sign;

@@ -5,6 +5,8 @@ import java.io.Serializable;
 import java.util.OptionalInt;
 import java.util.function.Function;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -12,8 +14,6 @@ import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Cache;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.gam.Gamma;
 
 /** binomial coefficient implemented for integer input

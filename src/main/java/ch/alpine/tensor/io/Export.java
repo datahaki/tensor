@@ -8,9 +8,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Objects;
 
+import ch.alpine.extern.ObjectFormat;
+import ch.alpine.extern.PathName;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.ObjectFormat;
-import ch.alpine.tensor.ext.PathName;
 import ch.alpine.tensor.io.MathematicaFormat.Get;
 import ch.alpine.tensor.io.MathematicaFormat.Put;
 

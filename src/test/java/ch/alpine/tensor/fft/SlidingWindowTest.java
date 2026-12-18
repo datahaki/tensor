@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 import test.wrap.SerializableQ;
 
 class SlidingWindowTest {

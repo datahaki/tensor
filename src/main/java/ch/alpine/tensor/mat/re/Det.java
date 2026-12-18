@@ -3,12 +3,12 @@ package ch.alpine.tensor.mat.re;
 
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.Range;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.lie.Permutations;
 import ch.alpine.tensor.lie.Signature;

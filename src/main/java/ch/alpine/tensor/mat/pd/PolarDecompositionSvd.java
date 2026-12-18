@@ -3,9 +3,9 @@ package ch.alpine.tensor.mat.pd;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.lie.TensorProduct;
 import ch.alpine.tensor.mat.MatrixDotTranspose;
 import ch.alpine.tensor.mat.OrthogonalMatrixQ;

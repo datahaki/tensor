@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.tensor.sca.exp;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.Chop;
 import ch.alpine.tensor.sca.ply.Polynomial;
 import ch.alpine.tensor.sca.tri.Sinc;

@@ -9,9 +9,9 @@ import java.util.function.Function;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.Lists;
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.Lists;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.jet.Hold;
 

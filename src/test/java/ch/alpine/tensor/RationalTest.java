@@ -13,8 +13,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.alg.Sort;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.mat.re.LinearSolve;
 import ch.alpine.tensor.red.Total;
 import ch.alpine.tensor.sca.Chop;

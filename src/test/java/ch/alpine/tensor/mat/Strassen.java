@@ -4,10 +4,10 @@ package ch.alpine.tensor.mat;
 import java.util.Arrays;
 import java.util.List;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.alg.ArrayFlatten;
 import ch.alpine.tensor.api.TensorBinaryOperator;
-import ch.alpine.tensor.ext.Integers;
 
 /** matrix multiplication by Strassen
  * 

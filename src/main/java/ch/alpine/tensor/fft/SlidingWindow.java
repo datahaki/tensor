@@ -5,6 +5,8 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
@@ -14,8 +16,6 @@ import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.alg.Subdivide;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.red.EqualsReduce;
 import ch.alpine.tensor.red.Times;
 import ch.alpine.tensor.red.Total;

@@ -9,10 +9,10 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.ResourceData;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.num.Pi;
 
 class UnitSimplifyTest {

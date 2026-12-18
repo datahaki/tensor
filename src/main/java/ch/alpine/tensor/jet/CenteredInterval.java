@@ -5,6 +5,7 @@ import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.Optional;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.AbstractScalar;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -18,7 +19,6 @@ import ch.alpine.tensor.api.AbsInterface;
 import ch.alpine.tensor.api.InexactScalarMarker;
 import ch.alpine.tensor.api.SignInterface;
 import ch.alpine.tensor.chq.FiniteScalarQ;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.red.Max;
 import ch.alpine.tensor.red.MinMax;
 import ch.alpine.tensor.sca.Abs;

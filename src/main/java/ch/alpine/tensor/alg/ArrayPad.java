@@ -4,10 +4,10 @@ package ch.alpine.tensor.alg;
 import java.util.ArrayList;
 import java.util.List;
 
+import ch.alpine.extern.Lists;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
-import ch.alpine.tensor.ext.Lists;
 import ch.alpine.tensor.red.EqualsReduce;
 
 /** In order to set a matrix/array as a block within a larger matrix/array one can

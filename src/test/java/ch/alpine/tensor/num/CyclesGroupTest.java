@@ -16,15 +16,15 @@ import java.util.stream.Collectors;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ArgMin;
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Rotate;
-import ch.alpine.tensor.ext.ArgMin;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.Serialization;
 
 class CyclesGroupTest {
   private final BinaryPower<Cycles> BINARY_POWER = new BinaryPower<>(CyclesGroup.INSTANCE);

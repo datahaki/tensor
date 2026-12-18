@@ -3,6 +3,7 @@ package ch.alpine.tensor.sca.ply;
 
 import java.util.function.Predicate;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
@@ -14,7 +15,6 @@ import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.alg.VectorQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.fft.FullConvolve;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.Tolerance;

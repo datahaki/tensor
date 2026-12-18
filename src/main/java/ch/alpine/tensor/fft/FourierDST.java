@@ -1,6 +1,8 @@
 // code by jph
 package ch.alpine.tensor.fft;
 
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.RomanNumeral;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
@@ -11,8 +13,6 @@ import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Join;
 import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.RomanNumeral;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.red.EqualsReduce;

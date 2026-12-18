@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.tensor.col;
 
+import ch.alpine.extern.Hue;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Hue;
 import ch.alpine.tensor.sca.Clips;
 
 class HueColorData implements ColorDataGradient {

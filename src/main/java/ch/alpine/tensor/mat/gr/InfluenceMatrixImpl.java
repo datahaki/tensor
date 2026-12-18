@@ -4,12 +4,12 @@ package ch.alpine.tensor.mat.gr;
 import java.io.Serializable;
 import java.util.Objects;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.alg.Transpose;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.mat.UpperEvaluation;
 import ch.alpine.tensor.red.Diagonal;

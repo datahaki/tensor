@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Objects;
 import java.util.function.BiFunction;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.TensorBinaryOperator;
-import ch.alpine.tensor.ext.Integers;
 
 /** The implementation is only consistent with Mathematica::Inner[f, l1, l2, g]
  * in the special case where g == Identity.

@@ -15,6 +15,11 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.Lists;
+import ch.alpine.extern.MergeIllegal;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.AbstractTensor;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -25,11 +30,6 @@ import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Dot;
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.Lists;
-import ch.alpine.tensor.ext.MergeIllegal;
-import ch.alpine.tensor.ext.PackageTestAccess;
 
 /** The string expression is as in Mathematica except that the tensor library starts indexing at 0.
  * Example:

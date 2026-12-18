@@ -6,12 +6,12 @@ import java.util.List;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 import ch.alpine.tensor.chq.MemberQ;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.red.Mean;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;

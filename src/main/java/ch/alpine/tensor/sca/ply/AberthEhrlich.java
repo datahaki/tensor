@@ -4,13 +4,13 @@ package ch.alpine.tensor.sca.ply;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.chq.DeterminateScalarQ;
 import ch.alpine.tensor.chq.FiniteTensorQ;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.nrm.VectorInfinityNorm;
 import ch.alpine.tensor.opt.fnd.FindRoot;

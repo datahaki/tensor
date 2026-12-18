@@ -12,10 +12,10 @@ import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import ch.alpine.extern.Cache;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.Cache;
 import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.io.StringScalar;
 import ch.alpine.tensor.sca.pow.Power;

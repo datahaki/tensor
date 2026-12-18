@@ -3,6 +3,7 @@ package ch.alpine.tensor.sca.ply;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
@@ -11,7 +12,6 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Drop;
 import ch.alpine.tensor.alg.Last;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.jet.Hold;
 import ch.alpine.tensor.nrm.Vector1Norm;
 import ch.alpine.tensor.nrm.VectorInfinityNorm;

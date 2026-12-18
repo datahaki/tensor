@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Integers;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/MapThread.html">MapThread</a> */

@@ -10,9 +10,9 @@ import java.util.zip.GZIPOutputStream;
 
 import javax.imageio.ImageIO;
 
+import ch.alpine.extern.Jpeg;
+import ch.alpine.extern.PathName;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Jpeg;
-import ch.alpine.tensor.ext.PathName;
 
 enum ExportHelper {
   ;

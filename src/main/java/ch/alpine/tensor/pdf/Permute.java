@@ -3,10 +3,10 @@ package ch.alpine.tensor.pdf;
 
 import java.util.random.RandomGenerator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.num.PermutationCycles;
 import ch.alpine.tensor.num.RandomPermutation;

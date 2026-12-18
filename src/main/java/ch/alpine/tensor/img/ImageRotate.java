@@ -3,11 +3,11 @@ package ch.alpine.tensor.img;
 
 import java.awt.image.BufferedImage;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Unprotect;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/ImageRotate.html">ImageRotate</a> */

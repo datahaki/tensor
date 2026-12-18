@@ -3,6 +3,7 @@ package ch.alpine.tensor.qty;
 
 import java.util.Objects;
 
+import ch.alpine.extern.ObjectFormat;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Throw;
@@ -12,7 +13,6 @@ import ch.alpine.tensor.api.ArgInterface;
 import ch.alpine.tensor.api.ComplexEmbedding;
 import ch.alpine.tensor.api.ConjugateInterface;
 import ch.alpine.tensor.api.SignInterface;
-import ch.alpine.tensor.ext.ObjectFormat;
 import ch.alpine.tensor.io.CsvFormat;
 import ch.alpine.tensor.io.StringScalar;
 import ch.alpine.tensor.sca.pow.PowerInterface;

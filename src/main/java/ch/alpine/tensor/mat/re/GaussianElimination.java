@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.tensor.mat.re;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.qty.LenientAdd;
 
 /** Gaussian elimination is the most important algorithm of all time.

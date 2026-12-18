@@ -3,10 +3,10 @@ package ch.alpine.tensor.num;
 
 import java.io.Serializable;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.sca.Im;
 import ch.alpine.tensor.sca.Re;

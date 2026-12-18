@@ -1,8 +1,8 @@
 // code by jph
 package test.wrap;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.fft.DiscreteFourierTransform;
 import ch.alpine.tensor.fft.FourierDCT;
 import ch.alpine.tensor.io.Pretty;

@@ -12,11 +12,11 @@ import java.util.Map.Entry;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.ResourceData;
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
-import ch.alpine.tensor.ext.ResourceData;
-import ch.alpine.tensor.ext.Serialization;
 import ch.alpine.tensor.sca.Chop;
 
 class UnitSystemsTest {

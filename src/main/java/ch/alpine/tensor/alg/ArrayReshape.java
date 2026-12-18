@@ -4,8 +4,8 @@ package ch.alpine.tensor.alg;
 import java.util.List;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** ArrayReshape is used in {@link Transpose}
  * 

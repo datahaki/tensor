@@ -3,8 +3,8 @@ package ch.alpine.tensor.red;
 
 import java.util.function.UnaryOperator;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/Nest.html">Nest</a> */

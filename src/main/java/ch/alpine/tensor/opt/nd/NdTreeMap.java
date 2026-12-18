@@ -7,10 +7,10 @@ import java.util.ArrayDeque;
 import java.util.Objects;
 import java.util.Queue;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** the permitted region for points to be added to a {@link NdTreeMap}
  * is the axis align bounding box provided at time of instantiation.

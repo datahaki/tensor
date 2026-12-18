@@ -1,7 +1,7 @@
 // code by jph
 package ch.alpine.tensor.qty;
 
-import ch.alpine.tensor.ext.ResourceData;
+import ch.alpine.extern.ResourceData;
 
 /** Initialization On Demand Holder Idiom */
 enum SiUnitSystem {

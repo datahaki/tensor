@@ -8,11 +8,11 @@ import java.util.TreeMap;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
+import ch.alpine.extern.MergeIllegal;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.api.ScalarTensorFunction;
-import ch.alpine.tensor.ext.Integers;
-import ch.alpine.tensor.ext.MergeIllegal;
 import ch.alpine.tensor.sca.Clip;
 
 /** A time series hosts a discrete set of (key, value)-pairs, i.e.

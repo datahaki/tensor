@@ -6,7 +6,7 @@ import java.math.BigInteger;
 import java.math.MathContext;
 import java.math.RoundingMode;
 
-import ch.alpine.tensor.ext.PackageTestAccess;
+import ch.alpine.extern.PackageTestAccess;
 
 /** DoubleDouble: ~106-bit floating point using two IEEE doubles.
  *

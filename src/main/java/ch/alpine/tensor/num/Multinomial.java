@@ -4,10 +4,10 @@ package ch.alpine.tensor.num;
 import java.util.Arrays;
 import java.util.stream.IntStream;
 
+import ch.alpine.extern.ArgMax;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
-import ch.alpine.tensor.ext.ArgMax;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.sca.gam.Factorial;
 
 /** Implementation does not support negative input.

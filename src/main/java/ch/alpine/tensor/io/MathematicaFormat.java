@@ -12,12 +12,12 @@ import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.ReadLine;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.alg.Numel;
-import ch.alpine.tensor.ext.ReadLine;
 import ch.alpine.tensor.spa.SparseArray;
 
 /** utility to exchange data with Wolfram Mathematica

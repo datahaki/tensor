@@ -4,10 +4,10 @@ package ch.alpine.tensor.tmp;
 import java.util.NavigableSet;
 import java.util.function.Predicate;
 
+import ch.alpine.extern.Int;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Int;
 import ch.alpine.tensor.num.Boole;
 
 public enum TsOp {

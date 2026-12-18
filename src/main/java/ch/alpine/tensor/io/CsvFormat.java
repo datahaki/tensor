@@ -1,12 +1,12 @@
 // code by jph
 package ch.alpine.tensor.io;
 
+import ch.alpine.extern.ObjectFormat;
 import ch.alpine.tensor.Complex;
 import ch.alpine.tensor.DoubleScalar;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.ObjectFormat;
 import ch.alpine.tensor.io.MathematicaFormat.Put;
 import ch.alpine.tensor.qty.Quantity;
 

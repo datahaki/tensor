@@ -1,13 +1,13 @@
 // code by jph
 package ch.alpine.tensor.sca.ply;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
-import ch.alpine.tensor.ext.Integers;
 import ch.alpine.tensor.fft.FourierDCT;
 import ch.alpine.tensor.mat.re.LinearSolve;
 import ch.alpine.tensor.num.Pi;

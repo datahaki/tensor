@@ -4,11 +4,11 @@ package ch.alpine.tensor.mat.ev;
 import java.util.function.Predicate;
 import java.util.function.UnaryOperator;
 
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.MultiplexScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.ext.PackageTestAccess;
 import ch.alpine.tensor.sca.ply.Polynomial;
 
 /** EXPERIMENTAL

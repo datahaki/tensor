@@ -4,9 +4,9 @@ package ch.alpine.tensor.alg;
 import java.util.Objects;
 import java.util.stream.Stream;
 
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.ext.Integers;
 
 /** inspired by
  * <a href="https://reference.wolfram.com/language/ref/Drop.html">Drop</a> */

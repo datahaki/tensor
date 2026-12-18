@@ -3,8 +3,8 @@ package ch.alpine.tensor;
 
 import java.util.function.Function;
 
-import ch.alpine.tensor.ext.Int;
-import ch.alpine.tensor.ext.Integers;
+import ch.alpine.extern.Int;
+import ch.alpine.extern.Integers;
 import ch.alpine.tensor.spa.SparseArray;
 
 /** base class for {@link TensorImpl} and {@link SparseArray} */
