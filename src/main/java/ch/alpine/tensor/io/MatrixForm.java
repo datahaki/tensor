@@ -4,6 +4,7 @@ package ch.alpine.tensor.io;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
@@ -44,15 +45,27 @@ public enum MatrixForm {
 
   // helper function
   private static String of(Tensor tensor, Collector<CharSequence, ?, String> collector) {
+    return stream(tensor, collector).collect(Collectors.joining("\n"));
+  }
+
+  /** @param tensor
+   * @return */
+  public static Stream<String> stream(Tensor tensor) {
+    return stream(tensor, COLLECTOR);
+  }
+
+  /** @param tensor
+   * @param collector
+   * @return */
+  public static Stream<String> stream(Tensor tensor, Collector<CharSequence, ?, String> collector) {
     if (tensor.length() == 0)
-      return "";
+      return Stream.of("");
     String[] array = Transpose.of(tensor).stream() //
         .map(col -> "%" + col.stream().map(Tensor::toString).mapToInt(String::length).max().orElseThrow() + "s") //
         .toArray(String[]::new);
     return tensor.stream() //
         .map(row -> IntStream.range(0, row.length()) //
             .mapToObj(index -> String.format(array[index], row.get(index))) //
-            .collect(collector)) //
-        .collect(Collectors.joining("\n"));
+            .collect(collector));
   }
 }

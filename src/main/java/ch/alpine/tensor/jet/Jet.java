@@ -24,6 +24,7 @@ import ch.alpine.tensor.alg.VectorQ;
 import ch.alpine.tensor.api.AbsInterface;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.api.SignInterface;
+import ch.alpine.tensor.io.MathematicaFormat;
 import ch.alpine.tensor.num.Binomial;
 import ch.alpine.tensor.pdf.CDF;
 import ch.alpine.tensor.pdf.PDF;
@@ -295,6 +296,6 @@ public class Jet extends MultiplexScalar implements //
 
   @Override
   public String toString() {
-    return "Jet" + derivatives.toString();
+    return MathematicaFormat.concise("Jet", derivatives.stream().toArray());
   }
 }
