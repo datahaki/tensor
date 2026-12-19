@@ -38,7 +38,7 @@ public enum ResourceData {
    * @throws Exception if input stream could not be created */
   public static InputStream inputStream(String string) {
     ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-    return Objects.requireNonNull(classLoader.getResourceAsStream(string), string);
+    return Objects.requireNonNull(classLoader.getResourceAsStream(string), string + " not found");
   }
 
   /** @param string as path to resource

@@ -16,5 +16,4 @@ import ch.alpine.tensor.mat.IdentityMatrix;
 enum StaticHelper {
   ;
   public static final Function<Integer, Tensor> IDENTITY_MATRIX = Cache.of(IdentityMatrix::of, 16);
-  // ---
 }
