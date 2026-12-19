@@ -44,14 +44,15 @@ enum MatrixLogs {
   // TODO do the same as in MatrixExp: finite steps with exact precision, then give up
   @PackageTestAccess
   static Tensor of(Tensor matrix) {
-    Tensor id = StaticHelper.IDENTITY_MATRIX.apply(matrix.length());
-    Tensor rem = matrix.subtract(id);
+    Tensor value = matrix;
+    Tensor id = StaticHelper.IDENTITY_MATRIX.apply(value.length());
+    Tensor rem = value.subtract(id);
     List<DenmanBeaversDet> deque = new LinkedList<>();
     int max = MatrixLog.MatrixLog_MAX_EXPONENT.get();
     for (int count = 0; count < max; ++count) {
       Scalar rho_max = Matrix2Norm.bound(rem);
       if (Scalars.lessThan(rho_max, MatrixLog.RHO_MAX)) {
-        Tensor sum = matrix.maps(Scalar::zero);
+        Tensor sum = value.maps(Scalar::zero);
         Scalar factor = RealScalar.ONE;
         for (DenmanBeaversDet denmanBeaversDet : deque) {
           sum = sum.add(denmanBeaversDet.mk().subtract(id).multiply(factor));
@@ -59,10 +60,10 @@ enum MatrixLogs {
         }
         return sum.add(series1P(rem).multiply(factor));
       }
-      DenmanBeaversDet denmanBeaversDet = new DenmanBeaversDet(matrix, Tolerance.CHOP);
+      DenmanBeaversDet denmanBeaversDet = new DenmanBeaversDet(value, Tolerance.CHOP);
       deque.add(denmanBeaversDet);
-      matrix = denmanBeaversDet.sqrt();
-      rem = matrix.subtract(id);
+      value = denmanBeaversDet.sqrt();
+      rem = value.subtract(id);
     }
     throw new Throw(matrix);
   }
@@ -73,7 +74,7 @@ enum MatrixLogs {
    * @return log[ I + x ]
    * @throws Exception if given matrix is non-square
    * @see Math#log1p(double) */
-  public static Tensor series1P(Tensor x) {
+  public static Tensor series1P(final Tensor x) {
     Tensor nxt = x;
     Tensor sum = nxt;
     for (int k = 2; k < MAX_ITERATIONS; ++k) {
