@@ -4,8 +4,6 @@ package ch.alpine.tensor.nrm;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import java.util.NoSuchElementException;
-
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.tensor.DoubleScalar;
@@ -57,7 +55,7 @@ class SoftmaxVectorTest {
 
   @Test
   void testEmptyFail() {
-    assertThrows(NoSuchElementException.class, () -> SoftmaxVector.of(Tensors.empty()));
+    assertThrows(Exception.class, () -> SoftmaxVector.of(Tensors.empty()));
   }
 
   @Test

@@ -57,13 +57,13 @@ public enum Partition {
    * 
    * @param tensor
    * @param size not smaller than offset
-   * @param offset positive
+   * @param stride positive
    * @return tensor of rank one higher than input tensor
    * @throws Exception if given tensor is a scalar */
-  public static Tensor of(Tensor tensor, int size, int offset) {
-    Integers.requirePositive(offset);
-    int ceilDiv = Math.ceilDiv(tensor.length() - size + 1, offset);
-    return Tensor.of(stream(tensor, size, offset), ceilDiv);
+  public static Tensor of(Tensor tensor, int size, int stride) {
+    Integers.requirePositive(stride);
+    int ceilDiv = Math.ceilDiv(tensor.length() - size + 1, stride);
+    return Tensor.of(stream(tensor, size, stride), ceilDiv);
   }
 
   /** Partition.stream[{a, b, c, d, e, f, g}, 3, 2] == stream {a, b, c}, {c, d, e}, {e, f, g}
@@ -72,15 +72,15 @@ public enum Partition {
    * 
    * @param tensor
    * @param size not smaller than offset
-   * @param offset positive
+   * @param stride positive
    * @return stream of tensors
    * @throws Exception if given tensor is a scalar */
-  public static Stream<Tensor> stream(Tensor tensor, int size, int offset) {
+  public static Stream<Tensor> stream(Tensor tensor, int size, int stride) {
     ScalarQ.thenThrow(tensor);
-    Integers.requirePositive(offset);
-    Integers.requireLessEquals(offset, size);
-    return IntStream.iterate(0, index -> index + offset) //
-        .limit((tensor.length() + offset - size) / offset) //
+    Integers.requirePositive(stride);
+    Integers.requireLessEquals(stride, size);
+    return IntStream.iterate(0, index -> index + stride) //
+        .limit((tensor.length() + stride - size) / stride) //
         .mapToObj(index -> tensor.extract(index, index + size));
   }
 

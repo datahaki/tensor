@@ -1,6 +1,7 @@
 // code by jph
 package ch.alpine.tensor.red;
 
+import java.util.Iterator;
 import java.util.function.BinaryOperator;
 import java.util.function.UnaryOperator;
 
@@ -20,6 +21,18 @@ import ch.alpine.tensor.api.ScalarUnaryOperator;
  * <a href="https://reference.wolfram.com/language/ref/Max.html">Max</a> */
 public enum Max {
   ;
+  /** Max.of({3, 7, 2, 5}) == 7
+   * 
+   * @param iterable
+   * @return */
+  public static <T> T of(Iterable<T> iterable) {
+    Iterator<T> iterator = iterable.iterator();
+    T value = iterator.next();
+    while (iterator.hasNext())
+      value = of(value, iterator.next());
+    return value;
+  }
+
   /** function is a {@link BinaryOperator} that can be used in reduce()
    * 
    * Symmetry shall be guaranteed

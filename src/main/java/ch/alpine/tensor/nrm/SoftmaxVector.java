@@ -18,7 +18,7 @@ public enum SoftmaxVector {
    * @return vector of probabilities that sum up to 1
    * @throws Exception if vector is empty */
   public static Tensor of(Tensor logits) {
-    Scalar n_max = logits.stream().reduce(Max::of).map(Scalar.class::cast).orElseThrow().negate();
+    Scalar n_max = (Scalar) Max.of(logits).negate();
     return NormalizeTotal.FUNCTION.apply(Tensor.of(logits.stream().map(n_max::add).map(Exp.FUNCTION), logits.length()));
   }
 }

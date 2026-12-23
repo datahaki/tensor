@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.function.UnaryOperator;
 import java.util.stream.Collectors;
 
+import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.extern.Serialization;
@@ -16,11 +17,32 @@ import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorZip;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.StringScalar;
 import ch.alpine.tensor.num.GaussScalar;
+import ch.alpine.tensor.pdf.RandomVariate;
+import ch.alpine.tensor.pdf.c.UniformDistribution;
 
 class MinTest {
+  @RepeatedTest(10)
+  void testOverall() {
+    Tensor tensor = RandomVariate.of(UniformDistribution.unit(), 10);
+    Scalar min = Flatten.scalars(tensor).reduce(Min::of).orElseThrow();
+    Tensor result = Min.of(tensor);
+    assertEquals(min, result);
+  }
+
+  @Test
+  void testSingle() {
+    assertEquals(Min.of(Tensors.vector(3)), RealScalar.of(3));
+  }
+
+  @Test
+  void testEmptyFail() {
+    assertThrows(Exception.class, () -> Min.of(Tensors.empty()));
+  }
+
   static Tensor min(List<Tensor> col) {
     return col.stream().reduce(Min::of).get();
   }

@@ -64,10 +64,7 @@ public enum Hypot {
   public static Scalar ofVector(Tensor vector) {
     // same issue as in Pivots
     Tensor abs = vector.maps(Abs.FUNCTION);
-    Scalar max = abs.stream() //
-        .map(Scalar.class::cast) //
-        .reduce(Max::of) //
-        .orElseThrow();
+    Scalar max = (Scalar) Max.of(abs);
     if (Scalars.isZero(max))
       return max;
     abs = abs.divide(max);
