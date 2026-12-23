@@ -36,21 +36,19 @@ public enum Partition {
     return of(tensor, size, size);
   }
 
-  /** EXPERIMENTAL
-   * 
-   * Partition[{a, b, c, d, e, f, g}, 2] == {{a, b}, {c, d}, {e, f}, {g}}
-   * 
-   * Partition[{a, b, c, d, e, f, g}, 4] == {{a, b, c, d}, {e, f, g}}
-   * 
-   * Partition[{a, b, c, d, e, f, g}, 10] == {{a, b, c, d, e, f, g}}
+  /** Examples:
+   * Partition.gather[{a, b, c, d, e, f, g}, 2] == {{a, b}, {c, d}, {e, f}, {g}}
+   * Partition.gather[{a, b, c, d, e, f, g}, 4] == {{a, b, c, d}, {e, f, g}}
+   * Partition.gather[{a, b, c, d, e, f, g}, 10] == {{a, b, c, d, e, f, g}}
    * 
    * @param tensor
-   * @param size
-   * @return unmodifiable tensor */
+   * @param size non-negative
+   * @return tensor grouped by adjacent entries of size */
   public static Tensor gather(Tensor tensor, int size) {
     return Tensor.of(tensor.stream() //
         .gather(Gatherers.windowFixed(size)) //
-        .map(Tensor::wrap));
+        .map(Tensor::wrap) //
+        .map(Tensor::copy));
   }
 
   /** Partition[{a, b, c, d, e, f, g}, 3, 2] == {{a, b, c}, {c, d, e}, {e, f, g}}

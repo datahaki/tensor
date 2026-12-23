@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.num.Pi;
 
 class PartitionTest {
@@ -69,6 +70,26 @@ class PartitionTest {
   @Test
   void testScalarFail() {
     assertThrows(Exception.class, () -> Partition.of(RealScalar.ONE, 2));
+  }
+
+  @Test
+  void testGather() {
+    Tensor gather = Partition.gather(Range.of(0, 4), 10);
+    assertEquals(gather, Tensors.fromString("{{0, 1, 2, 3}}"));
+  }
+
+  @Test
+  void testGather2() {
+    Tensor tensor = IdentityMatrix.of(5);
+    Tensor gather = Partition.gather(tensor, 2);
+    gather.set(s -> s.add(Pi.VALUE), 0, 0, 1);
+    assertEquals(tensor, IdentityMatrix.of(5));
+  }
+
+  @Test
+  void testGatherFail() {
+    Tensor tensor = IdentityMatrix.of(5);
+    assertThrows(Exception.class, () -> Partition.gather(tensor, -1));
   }
 
   @Test
