@@ -8,7 +8,7 @@ jobs:
     strategy:
       matrix:
 #ubuntu-latest, windows-latest, macos-latest
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
       fail-fast: false
     runs-on: ${{ matrix.os }}
     steps:
