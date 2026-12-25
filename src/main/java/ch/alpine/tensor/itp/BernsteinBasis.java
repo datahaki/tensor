@@ -1,15 +1,15 @@
 // code by jph
 package ch.alpine.tensor.itp;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import ch.alpine.extern.Integers;
+import ch.alpine.extern.PackageTestAccess;
 import ch.alpine.tensor.Rational;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Scalars;
 import ch.alpine.tensor.Tensor;
+import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.alg.Reverse;
 import ch.alpine.tensor.pdf.d.BinomialDistribution;
 import ch.alpine.tensor.sca.pow.Power;
 
@@ -32,16 +32,20 @@ public enum BernsteinBasis {
    * @throws Exception if p is not an instance of {@link RealScalar} */
   public static Tensor of(int n, Scalar p) {
     Integers.requirePositiveOrZero(n);
-    boolean reverse = Scalars.lessThan(Rational.HALF, p);
-    if (reverse)
-      p = p.one().subtract(p);
-    Scalar _1_p = p.one().subtract(p); // 1 - p
-    List<Tensor> list = new ArrayList<>(n + 1);
-    Scalar last = Power.of(_1_p, n);
-    list.add(last);
+    Scalar _1_p = p.one().subtract(p);
+    return Scalars.lessEquals(p, _1_p) //
+        ? vector(n, p, _1_p)
+        : Reverse.of(vector(n, _1_p, p));
+  }
+
+  @PackageTestAccess
+  static Tensor vector(int n, Scalar p, Scalar _1_p) {
+    Tensor list = Tensors.reserve(n + 1);
+    Scalar prev = Power.of(_1_p, n);
+    list.append(prev);
     Scalar pratio = p.divide(_1_p);
     for (int k = 1; k <= n; ++k)
-      list.add(last = last.multiply(Rational.of(n - k + 1, k).multiply(pratio)));
-    return Tensor.wrap(reverse ? list.reversed() : list);
+      list.append(prev = prev.multiply(Rational.of(n - k + 1, k).multiply(pratio)));
+    return list;
   }
 }

@@ -68,6 +68,7 @@ class BinomialDistributionTest {
   @Test
   void testValue() {
     Distribution distribution = BinomialDistribution.of(10, Rational.of(1, 2));
+    Serialization.copy(distribution);
     PDF pdf = PDF.of(distribution);
     assertEquals(pdf.at(RealScalar.of(0)), Rational.of(1, 1024));
     assertEquals(pdf.at(RealScalar.of(0.5)), RealScalar.ZERO);

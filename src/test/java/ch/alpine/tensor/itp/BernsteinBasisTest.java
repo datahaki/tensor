@@ -29,6 +29,7 @@ class BernsteinBasisTest {
   @Test
   void testSimple() {
     Tensor actual = BernsteinBasis.of(5, Rational.of(2, 3));
+    Serialization.copy(actual);
     Tensor expect = Tensors.fromString("{1/243, 10/243, 40/243, 80/243, 80/243, 32/243}");
     assertEquals(actual, expect);
     assertEquals(Total.of(actual), RealScalar.ONE);
@@ -37,6 +38,7 @@ class BernsteinBasisTest {
   @Test
   void testSimpleReverse() {
     Tensor actual = BernsteinBasis.of(5, Rational.of(1, 3));
+    Serialization.copy(actual);
     Tensor expect = Reverse.of(Tensors.fromString("{1/243, 10/243, 40/243, 80/243, 80/243, 32/243}"));
     assertEquals(actual, expect);
     assertEquals(Total.of(actual), RealScalar.ONE);
