@@ -2,6 +2,7 @@
 package ch.alpine.tensor.red;
 
 import java.util.EnumSet;
+import java.util.IntSummaryStatistics;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
@@ -15,6 +16,7 @@ import java.util.stream.Collector;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.io.MathematicaFormat;
+import ch.alpine.tensor.jet.Hold;
 
 public class MeanSummaryStatistics implements Consumer<Tensor> {
   /** Example:
@@ -73,6 +75,16 @@ public class MeanSummaryStatistics implements Consumer<Tensor> {
   /** @return may be null */
   public Scalar getMeanScalar() {
     return (Scalar) avg;
+  }
+
+  /** name is motivated by
+   * {@link IntSummaryStatistics#getCount()}
+   * 
+   * @return */
+  public Scalar getCount() {
+    return Objects.isNull(cnt) //
+        ? Hold.zero()
+        : cnt;
   }
 
   @Override // from Object

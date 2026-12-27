@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Scalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.qty.DateTime;
@@ -25,12 +26,14 @@ class MeanSummaryStatisticsTest {
     mss.toString();
     Tensor mean = mss.getMean().orElseThrow();
     assertInstanceOf(DateTime.class, mean);
+    assertEquals(mss.getCount(), RealScalar.of(2));
   }
 
   @Test
   void testCombine() {
     MeanSummaryStatistics mss1 = new MeanSummaryStatistics();
     MeanSummaryStatistics mss2 = new MeanSummaryStatistics();
+    assertEquals(mss1.getCount(), null);
     mss1.combine(mss2);
     mss2.combine(mss1);
     mss1.accept(DateTime.of(1234, 11, 3, 12, 23));
