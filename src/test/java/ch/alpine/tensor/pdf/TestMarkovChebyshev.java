@@ -56,7 +56,7 @@ public enum TestMarkovChebyshev {
   private static final Tensor NUMER = LARGE.maps(N.DOUBLE);
 
   public static void monotonous(Distribution distribution) {
-    // System.out.println(LARGE.map(PDF.of(distribution)::at).extract(0, 10));
+    // IO.println(LARGE.map(PDF.of(distribution)::at).extract(0, 10));
     OrderedQ.require(Reverse.of(LARGE.maps(PDF.of(distribution)::at)));
     if (distribution instanceof CDF)
       OrderedQ.require(LARGE.maps(CDF.of(distribution)::p_lessEquals));

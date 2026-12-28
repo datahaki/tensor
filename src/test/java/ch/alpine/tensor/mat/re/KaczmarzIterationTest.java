@@ -29,13 +29,13 @@ class KaczmarzIterationTest {
     Tensor b = Tensors.vector(4, 7);
     Tensor sol = LinearSolve.of(matrix, b);
     sol.copy();
-    // System.out.println(sol.map(N.DOUBLE));
+    // IO.println(sol.map(N.DOUBLE));
     KaczmarzIteration kaczmarzIteration = new KaczmarzIteration(matrix, b);
     for (int i = 0; i < 10; ++i) {
       Tensor x = kaczmarzIteration.refine();
       x.copy();
-      // System.out.println("x1=" + x.map(N.DOUBLE));
-      // System.out.println("err="+Vector2Norm.between(x, sol));
+      // IO.println("x1=" + x.map(N.DOUBLE));
+      // IO.println("err="+Vector2Norm.between(x, sol));
     }
   }
 
@@ -47,17 +47,17 @@ class KaczmarzIterationTest {
     Tensor b = RandomVariate.of(distribution, n);
     Tensor sol = LeastSquares.of(matrix, b);
     sol.copy();
-    // System.out.println(sol.map(N.DOUBLE));
+    // IO.println(sol.map(N.DOUBLE));
     KaczmarzIteration kaczmarzIteration = new KaczmarzIteration(matrix, b);
     // Tensor x = null;
     for (int i = 0; i < 30; ++i) {
       kaczmarzIteration.refine();
-      // System.out.println("x1=" + x.map(N.DOUBLE));
-      // System.out.println("err="+Vector2Norm.between(x, sol));
+      // IO.println("x1=" + x.map(N.DOUBLE));
+      // IO.println("err="+Vector2Norm.between(x, sol));
     }
     Tensor x = kaczmarzIteration.refine();
     x.copy();
-    // System.out.println("err="+Vector2Norm.between(x, sol));
+    // IO.println("err="+Vector2Norm.between(x, sol));
   }
 
   @Test

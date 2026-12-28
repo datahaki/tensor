@@ -93,8 +93,8 @@ class ConjugateGradientSolveTest {
     assertEquals(x, x1);
     // Tensor x2 = ConjugateGradientSolve.of(matrix, b);
     // ExactTensorQ.require(x2);
-    // System.out.println(x);
-    // System.out.println(x2);
+    // IO.println(x);
+    // IO.println(x2);
     // assertEquals(x, x2);
   }
 

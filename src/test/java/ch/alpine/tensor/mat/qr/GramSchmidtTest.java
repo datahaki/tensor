@@ -156,7 +156,7 @@ class GramSchmidtTest {
     QRDecomposition qrDecomposi = QRDecompositionWrap.of(matrix);
     Tensor pinv = PseudoInverse.of(matrix);
     Tolerance.CHOP.requireAllZero(qrDecomposi.getR().extract(m, qrDecomposi.getR().length()));
-    // System.out.println(Dimensions.of(qrDecomposi.getQConjugateTranspose()));
+    // IO.println(Dimensions.of(qrDecomposi.getQConjugateTranspose()));
     Tensor actu = qrDecomposi.pseudoInverse();
     _checkPInv(pinv, qrDecomposi.getR().extract(0, m), qrDecomposi.getQConjugateTranspose().extract(0, m));
     Tolerance.CHOP.requireClose(actu, pinv);
@@ -190,6 +190,6 @@ class GramSchmidtTest {
     assertEquals(r.get(0), UnitVector.of(4, 2));
     assertEquals(r.get(1), UnitVector.of(4, 3));
     // QRDecomposition of = QRDecomposition.of(matrix);
-    // System.out.println(of.getR());
+    // IO.println(of.getR());
   }
 }

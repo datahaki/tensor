@@ -60,10 +60,10 @@ public enum EditDistanceTraced {
       } while (Objects.nonNull(seed.prev()));
     }
     Collections.reverse(list);
-    // System.out.println("---");
-    // System.out.println("[" + origin + "] -> [" + target + "]");
+    // IO.println("---");
+    // IO.println("[" + origin + "] -> [" + target + "]");
     // for (trace seed : list)
-    // System.out.println(seed.cost() + " " + seed.info() + " " + seed.chr());
+    // IO.println(seed.cost() + " " + seed.info() + " " + seed.chr());
     // Lists.last(null);
     return list.getLast().cost();
   }

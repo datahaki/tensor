@@ -28,7 +28,7 @@ enum QREigensystem {
       qn = Objects.isNull(qn) ? q : qn.dot(q);
       // rather check if difference converges to 0 !?
       if (chop.isClose(r, DiagonalMatrix.sparse(Diagonal.of(r)))) {
-        // System.out.println("finish at " + index);
+        // IO.println("finish at " + index);
         break;
       }
       matrix = r.dot(q);

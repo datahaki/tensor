@@ -58,7 +58,7 @@ class SiUnitSystemTest {
               ++checked;
             }
           } catch (Exception exception) {
-            System.out.println(atom);
+            IO.println(atom);
             fail();
           }
       }

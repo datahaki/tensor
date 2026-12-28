@@ -202,7 +202,7 @@ class BinomialTest {
         break;
       top = top.subtract(n.one());
     }
-    // System.out.println(row);
+    // IO.println(row);
   }
 
   @Test

@@ -386,7 +386,7 @@ class EllipticCurveTest {
     Tensor matrix = UpperEvaluation.of(set, set, ellipticCurve::combine, s -> s);
     Map<Tensor, Long> map = Tally.of(Flatten.stream(matrix, 1));
     assertEquals(map.size(), 46 * 47 / 2);
-    // System.out.println(ellipticCurve.polynomial());
+    // IO.println(ellipticCurve.polynomial());
   }
 
   @ParameterizedTest

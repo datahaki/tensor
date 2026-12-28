@@ -33,8 +33,8 @@ class CoprimeQTest {
   // Scalar b = Complex.of(3, 1);
   // Scalar lcm = LCM.of(a, b);
   // Scalar prd = a.multiply(b);
-  // System.out.println(lcm);
-  // System.out.println(prd);
+  // IO.println(lcm);
+  // IO.println(prd);
   // // assertTrue(CoprimeQ.of(ComplexScalar.of(2, 1), ComplexScalar.of(3, 1)));
   // }
 }

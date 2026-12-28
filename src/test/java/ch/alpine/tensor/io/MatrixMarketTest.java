@@ -39,7 +39,7 @@ class MatrixMarketTest {
     assertEquals(Dimensions.of(matrix), List.of(1033, 320));
     assertFalse(ExactTensorQ.of(matrix));
     assertEquals(Nnz.of((SparseArray) matrix), 4732);
-    // System.out.println(MatrixRank.of(matrix));
+    // IO.println(MatrixRank.of(matrix));
     // LeastSquares.of(matrix, matrix);
   }
 

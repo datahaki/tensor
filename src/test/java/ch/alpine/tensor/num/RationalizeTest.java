@@ -114,7 +114,7 @@ class RationalizeTest {
     ScalarUnaryOperator suo = Rationalize.withDenominatorLessEquals(RealScalar.of(6));
     Scalar tenth = RealScalar.of(0.1);
     // double comp = 1/6.0; // 0.1666...
-    // System.out.println(comp);
+    // IO.println(comp);
     assertEquals(suo.apply(tenth), Rational.of(1, 6));
     assertEquals(suo.apply(tenth.negate()), Rational.of(-1, 6));
   }

@@ -22,7 +22,7 @@ class QREigensystemTest {
   // public void testNonSymmetric() {
   // Tensor matrix = Tensors.fromString("{{52, 20, 19, 38}, {30, 50, 8, 44}, {49, 12, 46, 16}, {28, 44, 16, 22}}");
   // QREigensystem qrEigensystem = new QREigensystem(matrix, Chop._12);
-  // System.out.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
-  // // System.out.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
+  // IO.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
+  // // IO.println(Pretty.of(qrEigensystem.qrDecomposition.getR().map(Round._2)));
   // }
 }

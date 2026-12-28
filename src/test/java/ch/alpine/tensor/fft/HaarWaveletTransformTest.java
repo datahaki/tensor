@@ -70,11 +70,11 @@ class HaarWaveletTransformTest {
     // Tensor wn = HaarWaveletTransform.FORWARD.matrix(n);
     Tensor id = IdentityMatrix.of(m);
     Tensor lhs = ArrayFlatten.of(new Tensor[][] { { wm, id }, { wm, id.negate() } });
-    // System.out.println(Pretty.of(lhs));
+    // IO.println(Pretty.of(lhs));
     Tensor w2 = HaarWaveletTransform.FORWARD.matrix(2);
     Tensor ze = Array.zeros(m, m);
     Tensor m1 = KroneckerProduct.of(w2, id);
-    // System.out.println(Pretty.of(m1));
+    // IO.println(Pretty.of(m1));
     Tensor m2 = ArrayFlatten.of(new Tensor[][] { { wm, ze }, { ze, id } });
     Tensor rhs = m1.dot(m2);
     assertEquals(lhs, rhs); // (1.4.13)

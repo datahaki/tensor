@@ -51,7 +51,7 @@ class UnitQTest {
     ScalarUnaryOperator suo = QuantityMagnitude.SI().in("s");
     assertEquals(ChronoUnit.WEEKS.getDuration().getSeconds(), suo.apply(Quantity.of(1, "wk")).number().longValue());
     // WEEKS 2629746
-    // System.out.println(ChronoUnit.DECADES.getDuration().getSeconds());
+    // IO.println(ChronoUnit.DECADES.getDuration().getSeconds());
     // YEARS 31556952
     assertEquals(ChronoUnit.DECADES.getDuration().getSeconds(), suo.apply(Quantity.of(1, "decades")).number().longValue());
     assertEquals(ChronoUnit.CENTURIES.getDuration().getSeconds(), suo.apply(Quantity.of(1, "centuries")).number().longValue());
