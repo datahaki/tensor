@@ -1,4 +1,4 @@
-// code by jph
+// code by gemini
 package ch.alpine.extern;
 
 import java.util.ArrayList;

@@ -17,4 +17,10 @@ class BooleTest {
   void testFalse() {
     assertEquals(Boole.of(false), RealScalar.ZERO);
   }
+
+  @Test
+  void testInt() {
+    assertEquals(Boole.intValue(true), 1);
+    assertEquals(Boole.intValue(false), 0);
+  }
 }

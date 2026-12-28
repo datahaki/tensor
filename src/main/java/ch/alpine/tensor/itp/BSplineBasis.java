@@ -13,6 +13,7 @@ import ch.alpine.tensor.alg.UnitVector;
 import ch.alpine.tensor.api.ScalarTensorFunction;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.io.MathematicaFormat;
+import ch.alpine.tensor.num.Boole;
 import ch.alpine.tensor.sca.Sign;
 
 /** Careful:
@@ -39,7 +40,7 @@ public class BSplineBasis implements ScalarUnaryOperator {
 
   private BSplineBasis(int degree) {
     Integers.requirePositiveOrZero(degree);
-    int ext = degree == 0 ? 1 : 0;
+    int ext = Boole.intValue(degree == 0);
     Tensor knots = UnitVector.of(degree + 1 + degree + ext, degree);
     support = RealScalar.of(knots.length() - 1);
     function = BSplineFunctionString.of(degree, knots);

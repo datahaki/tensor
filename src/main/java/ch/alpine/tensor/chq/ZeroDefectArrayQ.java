@@ -6,7 +6,6 @@ import java.util.Objects;
 
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.alg.Dimensions;
 import ch.alpine.tensor.mat.OrthogonalMatrixQ;
 import ch.alpine.tensor.mat.UnitaryMatrixQ;
@@ -44,9 +43,7 @@ public abstract class ZeroDefectArrayQ implements MemberQ {
 
   @Override // from MemberQ
   public final Tensor require(Tensor tensor) {
-    if (test(tensor))
-      return tensor;
-    throw new Throw(tensor);
+    return MemberQ.super.require(tensor);
   }
 
   /** @param list

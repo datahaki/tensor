@@ -5,7 +5,9 @@ import java.io.Serializable;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 
 import ch.alpine.extern.Cache;
 import ch.alpine.extern.DequeSet;
@@ -16,7 +18,7 @@ import ch.alpine.tensor.api.TensorUnaryOperator;
 
 public class PermutationGroup implements Serializable {
   public static PermutationGroup of(Cycles... cycles) {
-    return of(Set.of(cycles));
+    return of(Stream.of(cycles).collect(Collectors.toSet()));
   }
 
   public static PermutationGroup of(Set<Cycles> generators) {
@@ -39,7 +41,7 @@ public class PermutationGroup implements Serializable {
   /** Hint: possibly use in combination with {@link Cache}
    * 
    * @param length
-   * @param comparator
+   * @param comparator for instance TensorComparator.INSTANCE
    * @return */
   public TensorUnaryOperator minimum(int length, Comparator<Tensor> comparator) {
     return new Permutation(length, comparator);
