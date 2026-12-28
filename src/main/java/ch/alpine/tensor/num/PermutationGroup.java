@@ -2,109 +2,91 @@
 package ch.alpine.tensor.num;
 
 import java.io.Serializable;
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
-import java.util.Deque;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.IntStream;
 
+import ch.alpine.extern.Cache;
+import ch.alpine.extern.DequeSet;
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
+import ch.alpine.tensor.api.TensorUnaryOperator;
 
 public class PermutationGroup implements Serializable {
   public static PermutationGroup of(Cycles... cycles) {
-    List<Cycles> generators = new ArrayList<>(cycles.length);
-    Set<Cycles> seen = new HashSet<>();
-    for (Cycles gen : cycles)
-      if (seen.add(gen))
-        generators.add(gen);
-    Deque<Cycles> queue = new ArrayDeque<>(seen);
-    while (!queue.isEmpty()) {
-      Cycles current = queue.poll();
-      for (Cycles gen : generators)
-        for (Cycles next : List.of(gen.combine(current), current.combine(gen)))
-          if (seen.add(next))
-            queue.add(next);
+    return of(Set.of(cycles));
+  }
+
+  public static PermutationGroup of(Set<Cycles> generators) {
+    DequeSet<Cycles> dequeSet = new DequeSet<>(generators);
+    while (!dequeSet.isEmpty()) {
+      Cycles current = dequeSet.poll();
+      for (Cycles cycles : generators)
+        for (Cycles next : List.of(cycles.combine(current), current.combine(cycles)))
+          dequeSet.digest(next);
     }
-    return new PermutationGroup(seen);
+    return new PermutationGroup(dequeSet.set());
   }
 
   private final Set<Cycles> set;
 
-  public PermutationGroup(Set<Cycles> set) {
-    this.set = Collections.unmodifiableSet(set);
+  private PermutationGroup(Set<Cycles> set) {
+    this.set = set;
+  }
+
+  /** Hint: possibly use in combination with {@link Cache}
+   * 
+   * @param length
+   * @param comparator
+   * @return */
+  public TensorUnaryOperator minimum(int length, Comparator<Tensor> comparator) {
+    return new Permutation(length, comparator);
   }
 
   public Set<Cycles> set() {
     return set;
   }
 
-  public class Permutation {
+  private class Permutation implements TensorUnaryOperator {
     private final int length;
     private final Comparator<Tensor> comparator;
     private final int[][] arrays;
+    private final int[] identity;
 
-    public Permutation(int length, Comparator<Tensor> comparator) {
+    private Permutation(int length, Comparator<Tensor> comparator) {
       this.length = length;
       this.comparator = comparator;
+      this.identity = IntStream.range(0, length).toArray();
       this.arrays = new int[set.size()][];
       int index = 0;
       for (Cycles cycles : set)
         arrays[index++] = PermutationList.of(cycles, length);
     }
 
-    public Tensor min(Tensor tensor) {
+    @Override
+    public Tensor apply(Tensor tensor) {
       Integers.requireEquals(length, tensor.length());
       Tensor[] items = new Tensor[length];
       for (int i = 0; i < length; ++i)
         items[i] = tensor.ref(i);
-      int[] best = null;
+      int[] best = identity;
       for (int[] array : arrays)
         if (isSmaller(items, best, array))
           best = array;
-      return best == null ? tensor.copy() : TensorMap.of(tensor::ref, best).copy();
+      return best == identity //
+          ? tensor.copy()
+          : TensorMap.of(tensor::ref, best).copy();
     }
 
     private boolean isSmaller(Tensor[] items, int[] best, int[] candidate) {
       for (int i = 0; i < length; ++i) {
-        Tensor current = best == null ? items[i] : items[best[i]];
-        int cmp = comparator.compare(items[candidate[i]], current);
+        int cmp = comparator.compare(items[candidate[i]], items[best[i]]);
         if (cmp != 0)
           return cmp < 0;
       }
       return false;
     }
   }
-  // public class Permutation {
-  // private record CInd(Cycles cycles, int[] array) {
-  // }
-  //
-  // private final int length;
-  // private final Comparator<Tensor> comparator;
-  // private final List<CInd> list = new ArrayList<>(set.size());
-  //
-  // public Permutation(int length, Comparator<Tensor> comparator) {
-  // this.length = length;
-  // this.comparator = comparator;
-  // for (Cycles cycles : set) {
-  // int[] array = PermutationList.of(cycles, length);
-  // list.add(new CInd(cycles, array));
-  // }
-  // }
-  //
-  // public Tensor min(Tensor tensor) {
-  // Integers.requireEquals(length, tensor.length());
-  // Tensor min = tensor;
-  // for (CInd cInd : list) {
-  // Tensor cmp = TensorMap.of(tensor::ref, cInd.array);
-  // if (0 < comparator.compare(min, cmp))
-  // min = cmp;
-  // }
-  // return min.copy();
-  // }
-  // }
 }
