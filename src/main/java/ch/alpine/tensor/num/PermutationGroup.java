@@ -16,12 +16,20 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
 
+/** inspired by
+ * <a href="https://reference.wolfram.com/language/ref/PermutationGroup.html">PermutationGroup</a> */
 public class PermutationGroup implements Serializable {
-  public static PermutationGroup of(Cycles... cycles) {
-    return of(Stream.of(cycles).collect(Collectors.toSet()));
-  }
+  private static final PermutationGroup SINGLETON = new PermutationGroup(Set.of(Cycles.identity()));
 
+  /** Remark:
+   * if no cycles are provided as generators, the group of order 1
+   * with the identity as the single element is created
+   * 
+   * @param generators
+   * @return */
   public static PermutationGroup of(Set<Cycles> generators) {
+    if (generators.isEmpty())
+      return SINGLETON;
     DequeSet<Cycles> dequeSet = new DequeSet<>(generators);
     while (!dequeSet.isEmpty()) {
       Cycles current = dequeSet.poll();
@@ -30,6 +38,23 @@ public class PermutationGroup implements Serializable {
           dequeSet.digest(next);
     }
     return new PermutationGroup(dequeSet.set());
+  }
+
+  /** Example:
+   * the two cycles
+   * {{0, 2, 8, 6}, {1, 5, 7, 3}}
+   * {{0, 2}, {3, 5}, {6, 8}}
+   * represent the group of order 8
+   * for the rotation and mirror symmetries of a 3x3 board
+   * 
+   * Remark:
+   * if no cycles are provided as generators, the group of order 1
+   * with the identity as the single element is created
+   * 
+   * @param cycles
+   * @return */
+  public static PermutationGroup of(Cycles... cycles) {
+    return of(Stream.of(cycles).collect(Collectors.toSet()));
   }
 
   private final Set<Cycles> set;
@@ -50,6 +75,12 @@ public class PermutationGroup implements Serializable {
   /** @return unmodifiable set of all group elements */
   public Set<Cycles> set() {
     return set;
+  }
+
+  /** @param cycles
+   * @return */
+  public boolean contains(Cycles cycles) {
+    return set.contains(cycles);
   }
 
   /** @return number of elements in group */

@@ -2,12 +2,14 @@
 package ch.alpine.tensor.num;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.util.Map;
 import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import ch.alpine.extern.Serialization;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
@@ -27,6 +29,8 @@ class PermutationGroupTest {
     final int[] MIRROR = { 2, 1, 0, 5, 4, 3, 8, 7, 6 };
     Cycles c1 = PermutationCycles.of(ROTATE);
     Cycles c2 = PermutationCycles.of(MIRROR);
+    // IO.println(c1);
+    // IO.println(c2);
     PermutationGroup permutationGroup = PermutationGroup.of(c1, c2);
     Set<Cycles> set = permutationGroup.set();
     assertEquals(set.size(), 8);
@@ -51,6 +55,7 @@ class PermutationGroupTest {
     assertEquals(tensor.length(), 19683);
     long count = tensor.stream().map(permutation).distinct().count();
     assertEquals(count, 2862);
+    assertThrows(Exception.class, () -> permutationGroup.set().clear());
   }
 
   private static final ScalarUnaryOperator M1 = s -> s.subtract(RealScalar.ONE);
@@ -110,6 +115,7 @@ class PermutationGroupTest {
     assertEquals(map.get(Range.of(0, 3)), 3);
     // {0, 2, 1}
     assertEquals(map.get(Tensors.vector(0, 2, 1)), 3);
+    assertThrows(Exception.class, () -> permutationGroup.set().clear());
   }
 
   @Test
@@ -117,11 +123,20 @@ class PermutationGroupTest {
     Cycles c1 = Cycles.of(Tensors.fromString("{{0,1,2,3}}"));
     Cycles c2 = Cycles.of(Tensors.fromString("{{0,1}}"));
     PermutationGroup permutationGroup = PermutationGroup.of(c1, c2);
+    Serialization.copy(permutationGroup);
     Set<Cycles> set = permutationGroup.set();
     assertEquals(set.size(), 6 * 4);
     TensorUnaryOperator minimum = permutationGroup.minimum(4, TensorComparator.INSTANCE);
     Tensor tensor = TensorMap.of(minimum, Permutations.of(Range.of(0, 4)));
     Map<Tensor, Long> map = Tally.of(tensor);
     assertEquals(map.get(Range.of(0, 4)), 24);
+  }
+
+  @Test
+  void testEmpty() {
+    PermutationGroup permutationGroup = PermutationGroup.of();
+    int order = permutationGroup.order();
+    assertEquals(order, 1);
+    assertThrows(Exception.class, () -> permutationGroup.set().clear());
   }
 }
