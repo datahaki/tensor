@@ -11,8 +11,8 @@ class SquareWaveTest {
   @Test
   void test() {
     assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(0)), RealScalar.ONE);
-    assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(0.5)), RealScalar.ONE.negate());
+    assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(0.5)), RealScalar.MINUS_ONE);
     assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(1)), RealScalar.ONE);
-    assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(1.5)), RealScalar.ONE.negate());
+    assertEquals(SquareWave.FUNCTION.apply(RealScalar.of(1.5)), RealScalar.MINUS_ONE);
   }
 }

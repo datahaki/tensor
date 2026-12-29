@@ -153,7 +153,7 @@ class PoissonDistributionTest {
     assertTrue(Scalars.nonZero(pdf.at(RealScalar.of(1942))));
     assertTrue(Scalars.isZero(pdf.at(RealScalar.of(1945))));
     assertTrue(Scalars.isZero(pdf.at(RealScalar.of(10000000))));
-    assertTrue(Scalars.isZero(pdf.at(RealScalar.of(-1))));
+    assertTrue(Scalars.isZero(pdf.at(RealScalar.MINUS_ONE)));
     assertTrue(Scalars.isZero(pdf.at(RealScalar.of(-10000000))));
     assertTrue(Scalars.isZero(pdf.at(RealScalar.of(-1000000.12))));
   }

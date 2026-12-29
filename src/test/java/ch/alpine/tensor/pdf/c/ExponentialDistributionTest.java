@@ -88,8 +88,8 @@ class ExponentialDistributionTest {
   void testCDFNegative() {
     Distribution distribution = ExponentialDistribution.of(RealScalar.ONE);
     CDF cdf = CDF.of(distribution);
-    assertEquals(cdf.p_lessThan(RealScalar.of(-1)), RealScalar.ZERO);
-    assertEquals(cdf.p_lessEquals(RealScalar.of(-1)), RealScalar.ZERO);
+    assertEquals(cdf.p_lessThan(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(cdf.p_lessEquals(RealScalar.MINUS_ONE), RealScalar.ZERO);
     assertEquals(cdf.p_lessThan(RealScalar.of(0)), RealScalar.ZERO);
     assertEquals(cdf.p_lessEquals(RealScalar.of(0)), RealScalar.ZERO);
   }
@@ -161,10 +161,10 @@ class ExponentialDistributionTest {
     assertInstanceOf(Quantity.class, var);
     PDF pdf = PDF.of(distribution);
     assertThrows(Exception.class, () -> pdf.at(RealScalar.ONE));
-    assertThrows(Exception.class, () -> pdf.at(RealScalar.ONE.negate()));
+    assertThrows(Exception.class, () -> pdf.at(RealScalar.MINUS_ONE));
     CDF cdf = CDF.of(distribution);
     assertThrows(Exception.class, () -> cdf.p_lessEquals(RealScalar.ONE));
-    assertThrows(Exception.class, () -> cdf.p_lessEquals(RealScalar.ONE.negate()));
+    assertThrows(Exception.class, () -> cdf.p_lessEquals(RealScalar.MINUS_ONE));
     UnivariateDistribution ud = (UnivariateDistribution) distribution;
     assertEquals(ud.support(), Clips.positive(Quantity.of(Double.POSITIVE_INFINITY, "m^-1")));
   }

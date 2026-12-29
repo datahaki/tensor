@@ -79,7 +79,7 @@ class ClipsTest {
   @Test
   void testAbsoluteNumber() {
     Clip clip = Clips.absolute(Math.PI);
-    assertTrue(clip.isInside(RealScalar.of(-1)));
+    assertTrue(clip.isInside(RealScalar.MINUS_ONE));
     assertTrue(clip.isInside(RealScalar.of(+1)));
     assertTrue(clip.isInside(RealScalar.of(-Math.PI)));
     assertTrue(clip.isInside(RealScalar.of(+Math.PI)));
@@ -90,7 +90,7 @@ class ClipsTest {
   @Test
   void testAbsoluteOne() {
     Clip clip = Clips.absoluteOne();
-    assertTrue(clip.isInside(RealScalar.of(-1)));
+    assertTrue(clip.isInside(RealScalar.MINUS_ONE));
     assertTrue(clip.isInside(RealScalar.of(+1)));
     assertTrue(clip.isOutside(RealScalar.of(Math.nextUp(1.0))));
     assertTrue(clip.isOutside(RealScalar.of(Math.nextDown(-1.0))));

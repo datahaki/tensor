@@ -108,7 +108,7 @@ class FindRootTest {
 
   @Test
   void testOther() {
-    Scalar scalar = linear(Clips.interval(5, 6), RealScalar.of(2), RealScalar.of(-1));
+    Scalar scalar = linear(Clips.interval(5, 6), RealScalar.of(2), RealScalar.MINUS_ONE);
     assertEquals(scalar, Rational.of(5 * 3 + 2, 3));
   }
 
@@ -116,7 +116,7 @@ class FindRootTest {
   void testFail() {
     FindRoot findRoot = FindRoot.of(s -> Sign.isPositiveOrZero(s) //
         ? RealScalar.ONE
-        : RealScalar.ONE.negate());
+        : RealScalar.MINUS_ONE);
     assertThrows(Exception.class, () -> findRoot.inside(Clips.absolute(1)));
   }
 
@@ -132,7 +132,7 @@ class FindRootTest {
   void testTimeSeriesDateTime() {
     TimeSeries timeSeries = TimeSeries.empty(ResamplingMethod.LINEAR_INTERPOLATION);
     DateTime dateTime = DateTime.of(2020, 1, 1, 0, 0);
-    timeSeries.insert(dateTime, RealScalar.of(-1));
+    timeSeries.insert(dateTime, RealScalar.MINUS_ONE);
     Scalar hi = RandomVariate.of(UniformDistribution.of(2, 3));
     timeSeries.insert(dateTime.add(Quantity.of(3, "h")), hi);
     FindRoot findRoot = FindRoot.of(x -> (Scalar) timeSeries.evaluate(x));

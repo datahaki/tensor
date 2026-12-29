@@ -36,7 +36,7 @@ public enum Subdivide {
    * 
    * Subdivide operates on decreasing values:
    * <pre>
-   * Subdivide.of(RealScalar.of(-1), RealScalar.of(-4), 3) == {-1, -2, -3, -4}
+   * Subdivide.of(RealScalar.MINUS_ONE, RealScalar.of(-4), 3) == {-1, -2, -3, -4}
    * </pre>
    * 
    * Subdivide operates on vectors:

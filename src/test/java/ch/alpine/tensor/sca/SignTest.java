@@ -21,14 +21,14 @@ import ch.alpine.tensor.qty.Unit;
 class SignTest {
   @Test
   void testSome() {
-    assertEquals(Sign.FUNCTION.apply(DoubleScalar.of(-345)), RealScalar.of(-1));
+    assertEquals(Sign.FUNCTION.apply(DoubleScalar.of(-345)), RealScalar.MINUS_ONE);
     assertEquals(Sign.FUNCTION.apply(DoubleScalar.of(9324.5)), RealScalar.of(1));
     assertEquals(Sign.FUNCTION.apply(RealScalar.ZERO), RealScalar.ZERO);
   }
 
   @Test
   void testDiff() {
-    assertEquals(Sign.FUNCTION.apply(RealScalar.of(3 - 9)), RealScalar.ONE.negate());
+    assertEquals(Sign.FUNCTION.apply(RealScalar.of(3 - 9)), RealScalar.MINUS_ONE);
     assertEquals(Sign.FUNCTION.apply(RealScalar.of(3 - 3)), RealScalar.ZERO);
     assertEquals(Sign.FUNCTION.apply(RealScalar.of(9 - 3)), RealScalar.ONE);
   }
@@ -46,7 +46,7 @@ class SignTest {
   @Test
   void testInfinity() {
     assertEquals(Sign.FUNCTION.apply(DoubleScalar.POSITIVE_INFINITY), RealScalar.of(+1));
-    assertEquals(Sign.FUNCTION.apply(DoubleScalar.NEGATIVE_INFINITY), RealScalar.of(-1));
+    assertEquals(Sign.FUNCTION.apply(DoubleScalar.NEGATIVE_INFINITY), RealScalar.MINUS_ONE);
     assertTrue(Sign.isPositive(DoubleScalar.POSITIVE_INFINITY));
     assertTrue(Sign.isNegative(DoubleScalar.NEGATIVE_INFINITY));
   }
@@ -92,7 +92,7 @@ class SignTest {
     Sign.requirePositiveOrZero(RealScalar.ZERO);
     Sign.requirePositiveOrZero(RealScalar.ONE);
     Sign.requirePositiveOrZero(Quantity.of(2, "m*s^-2"));
-    assertThrows(Exception.class, () -> Sign.requirePositiveOrZero(RealScalar.ONE.negate()));
+    assertThrows(Exception.class, () -> Sign.requirePositiveOrZero(RealScalar.MINUS_ONE));
     assertThrows(Exception.class, () -> Sign.requirePositiveOrZero(DoubleScalar.INDETERMINATE));
   }
 
@@ -101,7 +101,7 @@ class SignTest {
     Sign.requirePositive(RealScalar.ONE);
     Sign.requirePositive(Quantity.of(2, "m*s^-2"));
     assertThrows(Exception.class, () -> Sign.requirePositive(RealScalar.ZERO));
-    assertThrows(Exception.class, () -> Sign.requirePositive(RealScalar.ONE.negate()));
+    assertThrows(Exception.class, () -> Sign.requirePositive(RealScalar.MINUS_ONE));
     assertThrows(Exception.class, () -> Sign.requirePositive(DoubleScalar.INDETERMINATE));
   }
 

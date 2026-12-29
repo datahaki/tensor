@@ -82,7 +82,7 @@ class TrapezoidalDistributionTest {
     Distribution distribution = TrapezoidalDistribution.of(a, b, c, d);
     // assertEquals(distribution.toString(), "TrapezoidalDistribution[1, 2, 3, 4]");
     CDF cdf = CDF.of(distribution);
-    assertEquals(cdf.p_lessEquals(RealScalar.of(-1)), RealScalar.ZERO);
+    assertEquals(cdf.p_lessEquals(RealScalar.MINUS_ONE), RealScalar.ZERO);
     assertEquals(cdf.p_lessEquals(RealScalar.of(1.5)), Rational.of(1, 16));
     assertEquals(cdf.p_lessEquals(RealScalar.of(+4)), RealScalar.ONE);
   }

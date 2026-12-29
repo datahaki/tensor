@@ -74,7 +74,7 @@ class DecimalScalarTest {
   void testTrig() {
     Scalar s = DecimalScalar.of(new BigDecimal(PI100, MathContext.DECIMAL32));
     Chop._06.requireZero(Sin.FUNCTION.apply(s)); // decimal32 is similiar to float
-    Tolerance.CHOP.requireClose(Cos.FUNCTION.apply(s), RealScalar.ONE.negate());
+    Tolerance.CHOP.requireClose(Cos.FUNCTION.apply(s), RealScalar.MINUS_ONE);
   }
 
   @Test

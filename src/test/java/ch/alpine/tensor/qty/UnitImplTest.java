@@ -22,7 +22,7 @@ class UnitImplTest {
   void testMap() {
     Unit unit = Unit.of("kg^2*m^-1");
     assertEquals(unit.map().get("kg"), RealScalar.of(2));
-    assertEquals(unit.map().get("m"), RealScalar.of(-1));
+    assertEquals(unit.map().get("m"), RealScalar.MINUS_ONE);
     assertFalse(unit.map().containsKey("A"));
   }
 
@@ -30,7 +30,7 @@ class UnitImplTest {
   void testMap2() {
     Unit unit = Unit.of("kg^2*m^-1*s");
     assertEquals(unit.map().get("kg"), RealScalar.of(2));
-    assertEquals(unit.map().get("m"), RealScalar.of(-1));
+    assertEquals(unit.map().get("m"), RealScalar.MINUS_ONE);
     assertEquals(unit.map().get("s"), RealScalar.ONE);
     assertFalse(unit.map().containsKey("A"));
   }

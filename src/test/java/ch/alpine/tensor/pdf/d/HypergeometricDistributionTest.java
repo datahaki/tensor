@@ -45,7 +45,7 @@ class HypergeometricDistributionTest {
   @Test
   void testSpecialCase() {
     PDF pdf = PDF.of(HypergeometricDistribution.of(10, 0, 100));
-    assertEquals(pdf.at(RealScalar.of(-1)), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
     assertEquals(pdf.at(RealScalar.of(0)), RealScalar.ONE);
     assertEquals(pdf.at(RealScalar.of(1)), RealScalar.ZERO);
     assertEquals(pdf.at(RealScalar.of(10)), RealScalar.ZERO);
@@ -76,7 +76,7 @@ class HypergeometricDistributionTest {
   @Test
   void testOutside() {
     PDF pdf = PDF.of(HypergeometricDistribution.of(10, 50, 100));
-    assertEquals(pdf.at(RealScalar.of(-1)), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
     assertEquals(pdf.at(RealScalar.of(11)), RealScalar.ZERO);
   }
 

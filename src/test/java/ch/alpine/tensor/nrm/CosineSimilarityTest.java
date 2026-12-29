@@ -27,7 +27,7 @@ class CosineSimilarityTest {
   void testNOne() {
     Optional<Scalar> optional = CosineSimilarity.of(UnitVector.of(3, 1), UnitVector.of(3, 1).negate());
     Scalar scalar = optional.orElseThrow();
-    assertEquals(scalar, RealScalar.ONE.negate());
+    assertEquals(scalar, RealScalar.MINUS_ONE);
   }
 
   @Test

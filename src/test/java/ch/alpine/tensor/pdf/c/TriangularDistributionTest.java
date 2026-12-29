@@ -181,6 +181,6 @@ class TriangularDistributionTest {
   @Test
   void testWithFail() {
     assertThrows(Exception.class, () -> TriangularDistribution.with(RealScalar.of(0), RealScalar.of(0)));
-    assertThrows(Exception.class, () -> TriangularDistribution.with(RealScalar.of(0), RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> TriangularDistribution.with(RealScalar.of(0), RealScalar.MINUS_ONE));
   }
 }

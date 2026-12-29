@@ -36,7 +36,7 @@ class StandardNormalDistributionTest {
   @Test
   void testPdfOneSymmetric() {
     Scalar x = StandardNormalDistribution.INSTANCE.at(RealScalar.ONE);
-    Scalar xn = StandardNormalDistribution.INSTANCE.at(RealScalar.ONE.negate());
+    Scalar xn = StandardNormalDistribution.INSTANCE.at(RealScalar.MINUS_ONE);
     assertTrue(x.toString().startsWith("0.241970724"));
     assertEquals(x, xn);
   }

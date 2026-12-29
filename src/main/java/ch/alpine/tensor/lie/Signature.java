@@ -26,7 +26,7 @@ public enum Signature {
   ;
   private static final Scalar[] SIGN = new Scalar[] { //
       RealScalar.ONE, //
-      RealScalar.ONE.negate() };
+      RealScalar.MINUS_ONE };
 
   /** @param tensor not a scalar
    * @return either +1 or -1, or zero if given vector contains duplicate values

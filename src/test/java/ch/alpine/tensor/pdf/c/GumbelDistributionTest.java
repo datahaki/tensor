@@ -186,7 +186,7 @@ class GumbelDistributionTest {
   @Test
   void testBetaNonPositiveFail() {
     assertThrows(Exception.class, () -> GumbelDistribution.of(RealScalar.of(3), RealScalar.of(0)));
-    assertThrows(Exception.class, () -> GumbelDistribution.of(RealScalar.of(3), RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> GumbelDistribution.of(RealScalar.of(3), RealScalar.MINUS_ONE));
   }
 
   @Test

@@ -40,7 +40,7 @@ class WaringYuleDistributionTest {
     Scalar mean = Mean.of(distribution);
     Tolerance.CHOP.requireClose(mean, RealScalar.of(2.5));
     assertTrue(distribution.toString().startsWith("WaringYuleDistribution["));
-    Tolerance.CHOP.requireZero(pdf.at(RealScalar.ONE.negate()));
+    Tolerance.CHOP.requireZero(pdf.at(RealScalar.MINUS_ONE));
     Scalar x = RealScalar.of(Long.MAX_VALUE);
     Tolerance.CHOP.requireClose(pdf.at(x), RealScalar.ZERO);
   }

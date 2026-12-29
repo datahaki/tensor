@@ -28,7 +28,7 @@ class ExpTest {
   @Test
   void testEuler() {
     Scalar emi = Exp.FUNCTION.apply(Complex.of(RealScalar.ZERO, Pi.VALUE.negate()));
-    Scalar tru = RealScalar.ONE.negate();
+    Scalar tru = RealScalar.MINUS_ONE;
     Chop._15.requireClose(emi, tru);
   }
 

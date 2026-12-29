@@ -66,7 +66,7 @@ class ChebyshevTest {
     for (int n = 0; n < 10; ++n) {
       Polynomial polynomial = chebyshev.of(n).antiderivative();
       Scalar ip1 = polynomial.apply(RealScalar.ONE);
-      Scalar in1 = polynomial.apply(RealScalar.ONE.negate());
+      Scalar in1 = polynomial.apply(RealScalar.MINUS_ONE);
       ExactScalarQ.require(ip1);
       ExactScalarQ.require(in1);
       if (Integers.isOdd(n))

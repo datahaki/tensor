@@ -15,7 +15,7 @@ class ArcSinhTest {
   void testReal() {
     Scalar value = RealScalar.of(0.88137358701954302523);
     Chop._12.requireClose(ArcSinh.FUNCTION.apply(RealScalar.ONE), value);
-    Chop._12.requireClose(ArcSinh.FUNCTION.apply(RealScalar.ONE.negate()), value.negate());
+    Chop._12.requireClose(ArcSinh.FUNCTION.apply(RealScalar.MINUS_ONE), value.negate());
     Chop._12.requireClose(ArcSinh.FUNCTION.apply(RealScalar.of(3)), RealScalar.of(1.8184464592320668235));
   }
 

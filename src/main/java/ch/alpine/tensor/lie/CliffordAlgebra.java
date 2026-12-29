@@ -45,7 +45,7 @@ import ch.alpine.tensor.spa.SparseArray;
 public class CliffordAlgebra implements Serializable {
   private static final Scalar[] SIGN = { //
       RealScalar.ONE, //
-      RealScalar.ONE.negate() };
+      RealScalar.MINUS_ONE };
 
   /** @param p non-negative
    * @param q non-negative

@@ -57,7 +57,7 @@ class TruncatedDistributionTest {
   void testInfinite() {
     Clip clip = Clips.interval(0, Double.POSITIVE_INFINITY);
     Distribution distribution = TruncatedDistribution.of(NormalDistribution.of(0, 1), clip);
-    assertEquals(PDF.of(distribution).at(RealScalar.of(-1)), RealScalar.ZERO);
+    assertEquals(PDF.of(distribution).at(RealScalar.MINUS_ONE), RealScalar.ZERO);
     assertEquals(PDF.of(distribution).at(RealScalar.of(1)), //
         PDF.of(NormalDistribution.of(0, 1)).at(RealScalar.ONE).multiply(RealScalar.of(2)));
     Sign.requirePositiveOrZero(RandomVariate.of(distribution));

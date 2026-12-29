@@ -116,7 +116,7 @@ class CauchyDistributionTest {
 
   @Test
   void testNegativeFail() {
-    assertThrows(Exception.class, () -> CauchyDistribution.of(RealScalar.ONE, RealScalar.of(-1)));
+    assertThrows(Exception.class, () -> CauchyDistribution.of(RealScalar.ONE, RealScalar.MINUS_ONE));
   }
 
   @Test

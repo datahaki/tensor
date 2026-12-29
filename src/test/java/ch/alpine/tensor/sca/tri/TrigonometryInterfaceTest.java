@@ -52,7 +52,7 @@ class TrigonometryInterfaceTest {
   void testQuantityDegree() {
     Scalar scalar = UnitSystem.SI().apply(Quantity.of(180, "deg"));
     Chop._13.requireClose(Sin.FUNCTION.apply(scalar), RealScalar.ZERO);
-    Chop._13.requireClose(Cos.FUNCTION.apply(scalar), RealScalar.ONE.negate());
+    Chop._13.requireClose(Cos.FUNCTION.apply(scalar), RealScalar.MINUS_ONE);
   }
 
   static List<ScalarUnaryOperator> functions() {

@@ -25,7 +25,7 @@ class BorelTannerDistributionTest {
     Distribution distribution = Serialization.copy(BorelTannerDistribution.of(0.3, 5));
     assertTrue(distribution.toString().startsWith("BorelTannerDistribution["));
     PDF pdf = PDF.of(distribution);
-    assertEquals(RealScalar.ZERO, pdf.at(RealScalar.of(-1)));
+    assertEquals(RealScalar.ZERO, pdf.at(RealScalar.MINUS_ONE));
     assertEquals(RealScalar.ZERO, pdf.at(RealScalar.of(0)));
     assertEquals(RealScalar.ZERO, pdf.at(RealScalar.of(4)));
     Tolerance.CHOP.requireClose(pdf.at(RealScalar.of(10)), RealScalar.of(0.05040940672246232));

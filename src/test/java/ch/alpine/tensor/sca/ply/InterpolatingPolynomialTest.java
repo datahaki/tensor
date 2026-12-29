@@ -34,7 +34,7 @@ import ch.alpine.tensor.qty.QuantityTensor;
 import ch.alpine.tensor.sca.N;
 
 class InterpolatingPolynomialTest {
-  private final ScalarUnaryOperator MINUS_ONE = RealScalar.ONE.negate()::add;
+  private final ScalarUnaryOperator MINUS_ONE = RealScalar.MINUS_ONE::add;
 
   @Test
   void testScaleInvariant() {
