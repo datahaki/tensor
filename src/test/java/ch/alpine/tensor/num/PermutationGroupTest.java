@@ -30,6 +30,7 @@ class PermutationGroupTest {
     PermutationGroup permutationGroup = PermutationGroup.of(c1, c2);
     Set<Cycles> set = permutationGroup.set();
     assertEquals(set.size(), 8);
+    assertEquals(permutationGroup.order(), 8);
     TensorUnaryOperator permutation = permutationGroup.minimum(9, TensorComparator.INSTANCE);
     {
       Tensor board = Tensors.vector(0, 0, 1, 0, 0, 0, 0, 0, 0);

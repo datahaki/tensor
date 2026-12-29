@@ -47,8 +47,14 @@ public class PermutationGroup implements Serializable {
     return new Permutation(length, comparator);
   }
 
+  /** @return unmodifiable set of all group elements */
   public Set<Cycles> set() {
     return set;
+  }
+
+  /** @return number of elements in group */
+  public int order() {
+    return set.size();
   }
 
   private class Permutation implements TensorUnaryOperator {
