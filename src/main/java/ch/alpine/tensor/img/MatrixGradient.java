@@ -50,11 +50,11 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
   }
 
   public Tensor array() {
-    return Transpose.of(Tensors.byRef(dx, dy), sigma());
+    return Transpose.of(Tensor.wrap(dx, dy), sigma());
   }
 
   public Tensor cross() {
-    return Transpose.of(Tensors.byRef(dy.negate(), dx), sigma());
+    return Transpose.of(Tensor.wrap(dy.negate(), dx), sigma());
   }
 
   public Tensor Get(int i, int j) {

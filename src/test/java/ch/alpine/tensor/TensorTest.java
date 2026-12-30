@@ -19,11 +19,15 @@ import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Flatten;
 import ch.alpine.tensor.alg.Numel;
 import ch.alpine.tensor.mat.Tolerance;
+import ch.alpine.tensor.num.Pi;
 
 class TensorTest {
   @Test
   void testWrapNullFail() {
-    assertThrows(NullPointerException.class, () -> Tensor.wrap(null));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap((List<Tensor>) null));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap((Tensor[]) null));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.MINUS_ONE, null));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.MINUS_ONE, null, Pi.VALUE));
   }
 
   @Test
@@ -32,6 +36,8 @@ class TensorTest {
     assertEquals(Tensor.wrap(new LinkedList<>()), Tensors.unmodifiableEmpty());
     assertEquals(Tensor.wrap(List.of()), Tensors.empty());
     assertEquals(Tensor.wrap(List.of()), Tensors.unmodifiableEmpty());
+    assertEquals(Tensor.wrap(), Tensors.empty());
+    assertEquals(Tensor.wrap(), Tensors.unmodifiableEmpty());
   }
 
   @Test

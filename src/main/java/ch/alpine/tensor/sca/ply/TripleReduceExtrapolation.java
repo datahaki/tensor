@@ -41,9 +41,9 @@ public abstract class TripleReduceExtrapolation implements TensorUnaryOperator {
     int zero = 0;
     int last = length - 1;
     if (5 <= length) {
-      Tensor prefix = Tensors.byRef(tensors[zero + 1], tensors[zero + 2], tensors[zero + 3]);
+      Tensor prefix = Tensor.wrap(tensors[zero + 1], tensors[zero + 2], tensors[zero + 3]);
       tensors[zero] = INTERPOLATING_POLYNOMIAL.scalarTensorFunction(prefix).apply(RealScalar.ZERO);
-      Tensor suffix = Tensors.byRef(tensors[last - 3], tensors[last - 2], tensors[last - 1]);
+      Tensor suffix = Tensor.wrap(tensors[last - 3], tensors[last - 2], tensors[last - 1]);
       tensors[last] = INTERPOLATING_POLYNOMIAL.scalarTensorFunction(suffix).apply(LAST);
     } else {
       tensors[zero] = tensors[zero + 1].copy();

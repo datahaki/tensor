@@ -41,7 +41,11 @@ public enum Tensors {
     return Tensor.of(Arrays.stream(tensors).map(Tensor::copy), tensors.length);
   }
 
-  /** Remark:
+  /** Function is slower than
+   * Tensor.wrap(List.of(tensors));
+   * but returned tensor can be appended to
+   * 
+   * Remark:
    * In order to obtain the references to the entries of a given tensor
    * use the following pattern:
    * Tensor[] entries = tensor.stream().toArray(Tensor[]::new);

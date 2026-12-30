@@ -86,6 +86,14 @@ public interface Tensor extends Iterable<Tensor> {
     return new TensorImpl(Objects.requireNonNull(list));
   }
 
+  /** @param tensors
+   * @return tensor unmodifiable on the 0-th level but
+   * uses references to input tensors as content
+   * @throws Exception if any of the input tensors is null */
+  static Tensor wrap(Tensor... tensors) {
+    return new TensorImpl(List.of(tensors));
+  }
+
   /** function returns a tensor with content equal to this tensor but with the
    * guarantee that its contents cannot be altered via member functions.
    * 

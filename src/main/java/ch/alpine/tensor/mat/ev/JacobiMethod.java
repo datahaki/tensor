@@ -39,7 +39,7 @@ abstract class JacobiMethod {
       if (Scalars.isZero(sum))
         return new Eigensystem( //
             Tensors.vector(this::diag, n), // values
-            Tensors.byRef(V).maps(Conjugate.FUNCTION)); // vectors
+            Tensor.wrap(V).maps(Conjugate.FUNCTION)); // vectors
       Scalar tresh = iteration < PHASE1 //
           ? sum.multiply(factor)
           : sum.zero();
