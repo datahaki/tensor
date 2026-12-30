@@ -58,11 +58,11 @@ public record MatrixGradient(Tensor dx, Tensor dy) implements Serializable {
   }
 
   public Tensor Get(int i, int j) {
-    return Tensors.byRef(dx.Get(i, j), dy.Get(i, j));
+    return Tensors.of(dx.Get(i, j), dy.Get(i, j));
   }
 
   public Tensor Cross(int i, int j) {
-    return Tensors.byRef(dy.Get(i, j).negate(), dx.Get(i, j));
+    return Tensors.of(dy.Get(i, j).negate(), dx.Get(i, j));
   }
 
   public MatrixGradient rescale(Scalar h0, Scalar h1) {

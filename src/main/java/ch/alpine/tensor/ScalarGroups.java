@@ -1,9 +1,9 @@
 // code by jph
 package ch.alpine.tensor;
 
-import ch.alpine.tensor.api.GroupInterface;
+import ch.alpine.tensor.grp.BinaryPower;
+import ch.alpine.tensor.grp.GroupInterface;
 import ch.alpine.tensor.lie.rot.Quaternion;
-import ch.alpine.tensor.num.BinaryPower;
 
 /** implementation computes integer powers of {@link Complex},
  * {@link Quaternion}, etc. */

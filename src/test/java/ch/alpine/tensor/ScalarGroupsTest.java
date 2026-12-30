@@ -9,7 +9,7 @@ import java.math.BigInteger;
 import org.junit.jupiter.api.Test;
 
 import ch.alpine.extern.Serialization;
-import ch.alpine.tensor.num.BinaryPower;
+import ch.alpine.tensor.grp.BinaryPower;
 import ch.alpine.tensor.num.GaussScalar;
 import ch.alpine.tensor.qty.Quantity;
 

@@ -2,10 +2,10 @@
 package ch.alpine.tensor.mat.ex;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.api.GroupInterface;
+import ch.alpine.tensor.grp.BinaryPower;
+import ch.alpine.tensor.grp.GroupInterface;
 import ch.alpine.tensor.mat.IdentityMatrix;
 import ch.alpine.tensor.mat.re.Inverse;
-import ch.alpine.tensor.num.BinaryPower;
 
 /** for the group of invertible, square matrices */
 enum MatrixGroups implements GroupInterface<Tensor> {

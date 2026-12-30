@@ -1,8 +1,7 @@
 // code by jph
-package ch.alpine.tensor.api;
+package ch.alpine.tensor.grp;
 
 import ch.alpine.tensor.mat.ex.MatrixPower;
-import ch.alpine.tensor.num.BinaryPower;
 
 /** the tensor library uses the group properties to efficiently compute
  * powers of scalars and matrices where the exponent is an integer. The

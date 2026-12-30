@@ -8,8 +8,8 @@ import java.util.OptionalInt;
 import java.util.function.Predicate;
 
 import ch.alpine.tensor.chq.IntegerQ;
+import ch.alpine.tensor.grp.BinaryPower;
 import ch.alpine.tensor.io.StringScalar;
-import ch.alpine.tensor.num.BinaryPower;
 import ch.alpine.tensor.num.Divisible;
 import ch.alpine.tensor.num.GaussScalar;
 import ch.alpine.tensor.qty.DateTime;

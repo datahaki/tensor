@@ -7,7 +7,7 @@ import java.util.random.RandomGenerator;
 import java.util.stream.Stream;
 
 import ch.alpine.tensor.Tensor;
-import ch.alpine.tensor.num.RandomPermutation;
+import ch.alpine.tensor.grp.RandomPermutation;
 
 public enum TensorShuffle {
   ;

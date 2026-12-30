@@ -1,13 +1,11 @@
 // code by jph
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-
-import ch.alpine.tensor.api.GroupInterface;
 
 class BinaryPowerTest {
   @Test

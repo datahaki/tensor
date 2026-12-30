@@ -1,12 +1,11 @@
 // code by jph
 // implementation adapted from Ruby code of https://en.wikipedia.org/wiki/Exponentiation_by_squaring
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import java.io.Serializable;
 import java.math.BigInteger;
 import java.util.Objects;
 
-import ch.alpine.tensor.api.GroupInterface;
 import ch.alpine.tensor.io.MathematicaFormat;
 
 /** exponentiation with integer exponents

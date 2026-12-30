@@ -1,6 +1,6 @@
 // code by jph, gemini
 // https://de.wikipedia.org/wiki/Elliptische_Kurve
-package ch.alpine.tensor.jet;
+package ch.alpine.tensor.grp;
 
 import java.math.BigInteger;
 import java.util.List;
@@ -13,12 +13,10 @@ import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.Throw;
 import ch.alpine.tensor.Unprotect;
-import ch.alpine.tensor.api.GroupInterface;
 import ch.alpine.tensor.api.ScalarUnaryOperator;
 import ch.alpine.tensor.chq.ExactScalarQ;
 import ch.alpine.tensor.chq.ZeroDefectArrayQ;
 import ch.alpine.tensor.io.MathematicaFormat;
-import ch.alpine.tensor.num.BinaryPower;
 import ch.alpine.tensor.num.GaussScalar;
 import ch.alpine.tensor.qty.Quantity;
 import ch.alpine.tensor.red.Times;

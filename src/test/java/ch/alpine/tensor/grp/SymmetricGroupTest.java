@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 

@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensors;

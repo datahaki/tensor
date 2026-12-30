@@ -1,5 +1,5 @@
 // code by jph, gemini
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import java.io.Serializable;
 import java.util.Comparator;

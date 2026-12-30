@@ -7,9 +7,9 @@ import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
+import ch.alpine.tensor.grp.PermutationCycles;
+import ch.alpine.tensor.grp.RandomPermutation;
 import ch.alpine.tensor.io.Primitives;
-import ch.alpine.tensor.num.PermutationCycles;
-import ch.alpine.tensor.num.RandomPermutation;
 
 /** Permute is useful when the same permutation needs to be applied to several tensors,
  * for instance an xdata and ydata vector.

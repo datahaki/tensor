@@ -2,8 +2,8 @@
 package ch.alpine.tensor.sca.ply;
 
 import ch.alpine.tensor.Throw;
-import ch.alpine.tensor.api.GroupInterface;
-import ch.alpine.tensor.num.BinaryPower;
+import ch.alpine.tensor.grp.BinaryPower;
+import ch.alpine.tensor.grp.GroupInterface;
 
 enum StaticHelper {
   ;

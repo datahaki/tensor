@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.num;
+package ch.alpine.tensor.grp;
 
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.random.RandomGenerator;

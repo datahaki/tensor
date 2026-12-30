@@ -41,8 +41,7 @@ public enum Tensors {
     return Tensor.of(Arrays.stream(tensors).map(Tensor::copy), tensors.length);
   }
 
-  /** Function is slower than
-   * Tensor.wrap(List.of(tensors));
+  /** function is slower than {@link Tensor#wrap(Tensor...)}
    * but returned tensor can be appended to
    * 
    * Remark:
@@ -51,8 +50,8 @@ public enum Tensors {
    * Tensor[] entries = tensor.stream().toArray(Tensor[]::new);
    * 
    * @param tensors
-   * @return It That Must Not Be Described
-   * @see of */
+   * @return tensor with given tensors as entries. any modification
+   * to which are reflected */
   public static Tensor byRef(Tensor... tensors) {
     return Tensor.of(Arrays.stream(tensors), tensors.length);
   }
