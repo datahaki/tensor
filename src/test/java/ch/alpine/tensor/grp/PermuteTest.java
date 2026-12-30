@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.pdf;
+package ch.alpine.tensor.grp;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -11,8 +11,6 @@ import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.Tensors;
 import ch.alpine.tensor.alg.Range;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.grp.Cycles;
-import ch.alpine.tensor.grp.PermutationList;
 import ch.alpine.tensor.io.Primitives;
 import ch.alpine.tensor.mat.IdentityMatrix;
 

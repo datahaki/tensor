@@ -56,6 +56,7 @@ class VectorQTest {
   void testRequire() {
     Tensor tensor = VectorQ.requireLength(Tensors.vector(1, 2, 3), 3);
     assertEquals(tensor, Tensors.vector(1, 2, 3));
+    assertEquals(tensor, VectorQ.requireLength(3).apply(tensor));
   }
 
   @Test

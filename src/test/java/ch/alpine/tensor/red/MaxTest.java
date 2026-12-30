@@ -44,6 +44,12 @@ class MaxTest {
     assertThrows(Exception.class, () -> Max.of(Tensors.empty()));
   }
 
+  @Test
+  void testIntegers() {
+    assertEquals(3, Max.of(2, 3));
+    assertEquals(3, Max.of(3, 2));
+  }
+
   static Tensor max(List<Tensor> col) {
     return col.stream().reduce(Max::of).get();
   }

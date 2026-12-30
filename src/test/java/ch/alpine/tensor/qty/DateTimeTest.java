@@ -14,6 +14,7 @@ import java.time.DayOfWeek;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.time.Month;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -33,6 +34,7 @@ import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.chq.FiniteScalarQ;
 import ch.alpine.tensor.itp.LinearInterpolation;
 import ch.alpine.tensor.num.Pi;
+import ch.alpine.tensor.sca.Abs;
 import ch.alpine.tensor.sca.Ceiling;
 import ch.alpine.tensor.sca.Clip;
 import ch.alpine.tensor.sca.Clips;
@@ -182,6 +184,14 @@ class DateTimeTest {
     DateTime dt2 = dt1.plus(Duration.ofHours(3));
     DateTime dt3 = DateTime.of(2017, 12, 20, 7, 30);
     assertEquals(dt2, dt3);
+  }
+
+  @Test
+  void testZone() {
+    DateTime dateTime1 = DateTime.now(ZoneOffset.UTC);
+    DateTime dateTime2 = DateTime.now(ZoneOffset.MAX);
+    Scalar diff = Abs.between(dateTime1, dateTime2);
+    assertTrue(Sign.isPositive(diff));
   }
 
   @Test

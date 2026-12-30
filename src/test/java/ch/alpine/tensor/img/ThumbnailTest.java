@@ -63,6 +63,9 @@ class ThumbnailTest {
   @Test
   void testAuGrayBufferedImage() throws IOException {
     BufferedImage original = ResourceData.bufferedImage("ch/alpine/tensor/img/album_au_gray.jpg");
+    BufferedImage bufferedImage = Thumbnail.of(original, 32, true);
+    assertEquals(bufferedImage.getWidth(), 32);
+    assertEquals(bufferedImage.getHeight(), 32);
     BufferedImage expected = Thumbnail.of(original, 64);
     Path path = tempDir.resolve("file.jpg");
     assertFalse(Files.exists(path));

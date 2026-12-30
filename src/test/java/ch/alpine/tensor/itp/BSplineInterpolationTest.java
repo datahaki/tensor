@@ -26,6 +26,8 @@ import ch.alpine.tensor.col.ColorDataGradients;
 import ch.alpine.tensor.lie.LeviCivitaTensor;
 import ch.alpine.tensor.mat.HilbertMatrix;
 import ch.alpine.tensor.mat.IdentityMatrix;
+import ch.alpine.tensor.opt.nd.CoordinateBoundingBox;
+import ch.alpine.tensor.sca.Clips;
 import ch.alpine.tensor.sca.tri.Sin;
 
 class BSplineInterpolationTest {
@@ -39,6 +41,8 @@ class BSplineInterpolationTest {
         assertEquals(scalar, tensor.Get(index));
         ExactScalarQ.require(scalar);
       }
+      CoordinateBoundingBox cbb = interpolation.domain();
+      assertEquals(cbb, CoordinateBoundingBox.of(Clips.positive(5)));
     }
   }
 

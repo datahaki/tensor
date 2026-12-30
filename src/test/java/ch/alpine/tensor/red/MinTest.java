@@ -43,6 +43,12 @@ class MinTest {
     assertThrows(Exception.class, () -> Min.of(Tensors.empty()));
   }
 
+  @Test
+  void testIntegers() {
+    assertEquals(2, Min.of(2, 3));
+    assertEquals(2, Min.of(3, 2));
+  }
+
   static Tensor min(List<Tensor> col) {
     return col.stream().reduce(Min::of).get();
   }

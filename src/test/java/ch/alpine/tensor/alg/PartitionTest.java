@@ -111,6 +111,13 @@ class PartitionTest {
   }
 
   @Test
+  void testStream() {
+    Tensor tensor = Range.of(0, 9);
+    Tensor result = Tensor.of(Partition.stream(tensor, 3));
+    assertEquals(result, Tensors.fromString("{{0, 1, 2}, {3, 4, 5}, {6, 7, 8}}"));
+  }
+
+  @Test
   void testStreamFail() {
     assertThrows(Exception.class, () -> Partition.stream(Pi.VALUE, 3, 2));
     assertThrows(Exception.class, () -> Partition.stream(Pi.VALUE, 2, 3));

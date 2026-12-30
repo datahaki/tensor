@@ -22,8 +22,10 @@ public record ReIm(Scalar re, Scalar im) implements Serializable {
         Im.FUNCTION.apply(z));
   }
 
+  /** @param z
+   * @return */
   public static Tensor vector(Scalar z) {
-    return Tensors.of( //
+    return Tensor.wrap( //
         Re.FUNCTION.apply(z), //
         Im.FUNCTION.apply(z));
   }

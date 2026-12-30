@@ -2,6 +2,7 @@
 package ch.alpine.tensor.alg;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -18,7 +19,9 @@ import org.junit.jupiter.api.Test;
 import ch.alpine.tensor.RealScalar;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.Tensors;
+import ch.alpine.tensor.chq.ExactTensorQ;
 import ch.alpine.tensor.mat.HilbertMatrix;
+import ch.alpine.tensor.mat.Tolerance;
 import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.red.Tally;
 import ch.alpine.tensor.spa.SparseArray;
@@ -79,6 +82,13 @@ class ArrayTest {
     Tensor empties2 = Array.zeros(3, 5);
     Tensor of = Join.of(1, empties1, empties2);
     assertEquals(of, empties2);
+  }
+
+  @Test
+  void testNumZero() {
+    Tensor zeros = Array.numericZeros(1);
+    Tolerance.CHOP.requireAllZero(zeros);
+    assertFalse(ExactTensorQ.of(zeros));
   }
 
   @Test

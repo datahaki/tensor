@@ -29,9 +29,7 @@ public enum TensorSum {
       BiFunction<Tensor, S, Tensor> combiner, //
       Function<Tensor, S> rightAdapter, //
       Tensor a, Tensor b) {
-    Integers.requireEquals(a.length(), b.length());
-    if (a.length() == 0)
-      throw new Throw();
+    Throw.unless(0 < Integers.requireEquals(a.length(), b.length()));
     Iterator<Tensor> ia = a.iterator();
     Iterator<Tensor> ib = b.iterator();
     Tensor total = combiner.apply(ia.next(), rightAdapter.apply(ib.next()));

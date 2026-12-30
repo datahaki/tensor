@@ -32,6 +32,10 @@ public enum Thumbnail {
     return of(bufferedImage, size, false);
   }
 
+  /** @param bufferedImage
+   * @param size
+   * @param rotate
+   * @return */
   public static BufferedImage of(BufferedImage bufferedImage, int size, boolean rotate) {
     // TODO CbbFit
     int w = bufferedImage.getWidth();

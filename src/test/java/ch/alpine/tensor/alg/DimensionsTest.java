@@ -119,6 +119,8 @@ class DimensionsTest {
     Tensor tensor = LeviCivitaTensor.of(3);
     Dimensions dimensions = new Dimensions(tensor);
     assertEquals(dimensions.numel().getAsInt(), 3 * 3 * 3);
+    String string = dimensions.toString();
+    assertTrue(string.startsWith("Dimensions["));
   }
 
   @Test

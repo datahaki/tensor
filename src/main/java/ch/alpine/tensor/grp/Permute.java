@@ -1,5 +1,5 @@
 // code by jph
-package ch.alpine.tensor.pdf;
+package ch.alpine.tensor.grp;
 
 import java.util.random.RandomGenerator;
 
@@ -7,8 +7,6 @@ import ch.alpine.extern.Integers;
 import ch.alpine.tensor.Tensor;
 import ch.alpine.tensor.TensorMap;
 import ch.alpine.tensor.api.TensorUnaryOperator;
-import ch.alpine.tensor.grp.PermutationCycles;
-import ch.alpine.tensor.grp.RandomPermutation;
 import ch.alpine.tensor.io.Primitives;
 
 /** Permute is useful when the same permutation needs to be applied to several tensors,

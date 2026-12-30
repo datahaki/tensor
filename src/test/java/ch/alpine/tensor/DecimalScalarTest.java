@@ -38,6 +38,12 @@ class DecimalScalarTest {
   private static final String PI100 = "3.141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117068";
 
   @Test
+  void testZeroHash() {
+    Scalar scalar = DecimalScalar.of(BigDecimal.ZERO);
+    assertEquals(scalar.hashCode(), BigDecimal.ZERO.hashCode());
+  }
+
+  @Test
   void testUnderDouble() {
     Scalar s = DecimalScalar.of(new BigDecimal(PI100, MathContext.DECIMAL128));
     Scalar d = s.under(Pi.TWO);

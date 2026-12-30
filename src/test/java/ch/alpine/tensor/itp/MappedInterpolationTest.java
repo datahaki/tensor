@@ -18,6 +18,7 @@ class MappedInterpolationTest {
         Serialization.copy(MappedInterpolation.of(Tensors.vector(10, 20, 30, 40), Floor.FUNCTION));
     assertEquals(interpolation.get(Tensors.vector(2.8)), RealScalar.of(30));
     assertEquals(interpolation.get(Tensors.vector(1.1)), RealScalar.of(20));
+    assertEquals(interpolation.domain(), null);
   }
 
   @Test

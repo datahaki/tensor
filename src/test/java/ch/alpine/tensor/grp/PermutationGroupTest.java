@@ -3,6 +3,7 @@ package ch.alpine.tensor.grp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Map;
 import java.util.Set;
@@ -32,6 +33,7 @@ class PermutationGroupTest {
     // IO.println(c1);
     // IO.println(c2);
     PermutationGroup permutationGroup = PermutationGroup.of(c1, c2);
+    assertTrue(permutationGroup.contains(c2));
     Set<Cycles> set = permutationGroup.set();
     assertEquals(set.size(), 8);
     assertEquals(permutationGroup.order(), 8);

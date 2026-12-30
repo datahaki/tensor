@@ -37,6 +37,8 @@ class DeterminateScalarQTest {
   @Test
   void testNullFail() {
     assertThrows(Exception.class, () -> DeterminateScalarQ.of(null));
+    assertThrows(Exception.class, () -> DeterminateScalarQ.require(DoubleScalar.INDETERMINATE));
+    DeterminateScalarQ.require(DoubleScalar.POSITIVE_INFINITY);
   }
 
   @Test

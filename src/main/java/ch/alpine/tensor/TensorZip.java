@@ -28,6 +28,11 @@ public enum TensorZip {
     return Tensor.wrap(list);
   }
 
+  /** @param combiner
+   * @param a
+   * @param b
+   * @return */
+  // TODO function is not used
   public static <T> Tensor of(BiFunction<Tensor, T, Tensor> combiner, List<Tensor> a, Iterable<T> b) {
     Iterator<Tensor> ia = a.iterator();
     Iterator<T> ib = b.iterator();

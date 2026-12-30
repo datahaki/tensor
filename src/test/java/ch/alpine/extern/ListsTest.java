@@ -42,6 +42,14 @@ class ListsTest {
   }
 
   @Test
+  void testRemReserve() {
+    List<Integer> list = List.of(2, 2, 3, 4, 4, 3, 4, 4, 5, 6, 6, 2, 4, 5, 7);
+    List<Integer> result = RemoveAdjacentDuplicates.of(list.stream(), 20);
+    List<Integer> expect = List.of(2, 3, 4, 3, 4, 5, 6, 2, 4, 5, 7);
+    assertEquals(result, expect);
+  }
+
+  @Test
   void testRemS() {
     List<Integer> list = List.of(2);
     List<Integer> result = RemoveAdjacentDuplicates.of(list.stream());
@@ -69,5 +77,13 @@ class ListsTest {
     List<Integer> l1 = List.of();
     List<Integer> l2 = List.of();
     assertEquals(Lists.hammingDistance(l1, l2), 0);
+  }
+
+  @Test
+  void testFail() {
+    List<Integer> l1 = List.of(1, 2, 3);
+    List<Integer> l2 = List.of(9, 2, 3, 0, 5);
+    assertThrows(Exception.class, () -> Lists.hammingDistance(l1, l2));
+    assertThrows(Exception.class, () -> Lists.hammingDistance(l2, l1));
   }
 }

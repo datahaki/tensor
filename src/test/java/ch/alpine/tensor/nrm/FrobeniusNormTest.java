@@ -43,6 +43,8 @@ class FrobeniusNormTest {
     Scalar d1 = FrobeniusNorm.of(t1.subtract(t2));
     Scalar d2 = Vector2Norm.between(Flatten.of(t1), Flatten.of(t2));
     assertEquals(d1, d2);
+    Scalar d3 = FrobeniusNorm.between(t1, t2);
+    assertEquals(d1, d3);
   }
 
   @ParameterizedTest

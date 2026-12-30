@@ -46,6 +46,8 @@ class ReImTest {
     ExactTensorQ.require(tensor);
     Scalar compare = z.multiply(a);
     assertEquals(compare, Complex.of(-23, 37));
+    Tensor vector2 = ReIm.vector(z);
+    assertEquals(vector2, Tensors.vector(2, 3));
   }
 
   @Test

@@ -45,4 +45,17 @@ class MeanSummaryStatisticsTest {
     Tensor mean = mss1.getMean().orElseThrow();
     assertInstanceOf(DateTime.class, mean);
   }
+
+  @Test
+  void testCombine2() {
+    MeanSummaryStatistics mss1 = new MeanSummaryStatistics();
+    MeanSummaryStatistics mss2 = new MeanSummaryStatistics();
+    assertTrue(Scalars.isZero(mss1.getCount()));
+    mss1.accept(DateTime.of(1234, 11, 3, 12, 23));
+    mss2.accept(DateTime.of(1834, 10, 3, 12, 23));
+    mss1.combine(mss2);
+    mss2.combine(mss1);
+    Tensor mean = mss1.getMean().orElseThrow();
+    assertInstanceOf(DateTime.class, mean);
+  }
 }
