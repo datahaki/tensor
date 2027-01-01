@@ -5,8 +5,6 @@
 Math Library with exact precision, and physical units
 for tensor computations in Java 27.
 
-![](https://github.com/datahaki/tensor/actions/workflows/mvn_test.yml/badge.svg)
-
 The tensor library was developed with the following objectives in mind
 * support for exact precision using integer fractions
 * support for calculation with physical units
@@ -27,7 +25,7 @@ Diverse projects rely on the tensor library:
 <tr>
 <td>
 
-![usecase_amodeus](https://user-images.githubusercontent.com/4012178/35968174-668b6e54-0cc3-11e8-9c1b-a3e011fa0600.png)
+![usecase_amodeus](src/test/resources/info/img/usecase_amodeus.png)
 
 Mobility-on-Demand
 

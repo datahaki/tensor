@@ -28,7 +28,8 @@ import ch.alpine.tensor.sca.pow.Sqrt;
  * 
  * y^2 == x^3 + a*x + b
  * 
- * https://bugs.java.com/bugdatabase/JDK-8374189/description */
+ * https://bugs.java.com/bugdatabase/JDK-8374189/description
+ * https://bugs.openjdk.org/browse/JDK-8374189 */
 public class EllipticCurve extends ZeroDefectArrayQ implements GroupInterface<Tensor>, ScalarUnaryOperator {
   public static final Tensor NEUTRAL = Tensors.unmodifiableEmpty();
 
