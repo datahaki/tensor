@@ -49,7 +49,7 @@ class ScalarParserTest {
   @Test
   void testImagFormatI() {
     assertEquals(ScalarParser.imagToString(RealScalar.ONE), "I");
-    assertEquals(ScalarParser.imagToString(RealScalar.MINUS_ONE), "-I");
+    assertEquals(ScalarParser.imagToString(RealScalar.NEGATIVE_ONE), "-I");
   }
 
   @Test

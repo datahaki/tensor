@@ -13,7 +13,7 @@ abstract class ArgBase<T> implements IntPredicate {
   /** @param iterable
    * @param comparator
    * @return */
-  public int find(Iterable<T> iterable, Comparator<T> comparator) {
+  int find(Iterable<T> iterable, Comparator<T> comparator) {
     Objects.requireNonNull(comparator);
     Iterator<T> iterator = iterable.iterator();
     if (!iterator.hasNext())
@@ -33,7 +33,7 @@ abstract class ArgBase<T> implements IntPredicate {
   /** @param iterable
    * @return */
   @SuppressWarnings("unchecked")
-  public int find(Iterable<T> iterable) {
+  int find(Iterable<T> iterable) {
     Iterator<T> iterator = iterable.iterator();
     if (!iterator.hasNext())
       return EMPTY;

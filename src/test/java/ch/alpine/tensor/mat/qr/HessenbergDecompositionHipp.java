@@ -49,7 +49,7 @@ class HessenbergDecompositionHipp implements HessenbergDecomposition, Serializab
         Scalar piv = vec.Get(0);
         final Scalar g = Scalars.nonZero(Im.FUNCTION.apply(piv)) //
             || Sign.isPositive(piv) //
-                ? RealScalar.MINUS_ONE
+                ? RealScalar.NEGATIVE_ONE
                 : RealScalar.ONE;
         final Scalar h = piv.multiply(g).subtract(RealScalar.ONE);
         vec.set(g.negate()::add, 0);

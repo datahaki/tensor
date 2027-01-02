@@ -36,7 +36,7 @@ public interface RealScalar extends Scalar, //
   /** real scalar 2 as a {@link Rational} */
   Scalar TWO = of(2);
   /** real scalar -1 as a {@link Rational} */
-  Scalar MINUS_ONE = of(-1);
+  Scalar NEGATIVE_ONE = of(-1);
 
   /** @param value
    * @return real scalar of given integer value */

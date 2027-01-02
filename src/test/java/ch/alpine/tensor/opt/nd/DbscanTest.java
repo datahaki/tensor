@@ -60,14 +60,14 @@ class DbscanTest {
   void testInsufficientRadius() {
     Tensor points = Range.of(0, 8).maps(Tensors::of);
     Integer[] integers = Dbscan.of(points, NdCenters.VECTOR_2_NORM, RealScalar.of(0.1), 2);
-    assertEquals(Tensors.vector(integers), ConstantArray.of(RealScalar.MINUS_ONE, integers.length));
+    assertEquals(Tensors.vector(integers), ConstantArray.of(RealScalar.NEGATIVE_ONE, integers.length));
   }
 
   @Test
   void testInsufficientPoints() {
     Tensor points = Range.of(0, 8).maps(Tensors::of);
     Integer[] integers = Dbscan.of(points, NdCenters.VECTOR_INFINITY_NORM, RealScalar.of(1), 4);
-    assertEquals(Tensors.vector(integers), ConstantArray.of(RealScalar.MINUS_ONE, integers.length));
+    assertEquals(Tensors.vector(integers), ConstantArray.of(RealScalar.NEGATIVE_ONE, integers.length));
   }
 
   @Test

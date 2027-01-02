@@ -26,7 +26,7 @@ class Factorial2Test {
 
   @Test
   void testNegative1() {
-    assertEquals(Factorial2.FUNCTION.apply(RealScalar.MINUS_ONE), RealScalar.ONE);
+    assertEquals(Factorial2.FUNCTION.apply(RealScalar.NEGATIVE_ONE), RealScalar.ONE);
   }
 
   @Test
@@ -39,7 +39,7 @@ class Factorial2Test {
   @Test
   void testNegativeOff() {
     assertEquals(Factorial2.of(-1), RealScalar.ONE);
-    assertEquals(Factorial2.of(-3), RealScalar.MINUS_ONE);
+    assertEquals(Factorial2.of(-3), RealScalar.NEGATIVE_ONE);
     assertEquals(Factorial2.of(-5), Rational.of(1, 3));
     assertEquals(Factorial2.of(-7), Rational.of(-1, 15));
   }

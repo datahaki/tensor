@@ -44,5 +44,5 @@ public enum QRSignOperators implements QRSignOperator {
     }
   };
 
-  private static final Scalar ONE_NEGATE = RealScalar.MINUS_ONE;
+  private static final Scalar ONE_NEGATE = RealScalar.NEGATIVE_ONE;
 }

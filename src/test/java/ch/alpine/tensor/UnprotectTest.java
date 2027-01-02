@@ -15,6 +15,7 @@ import java.util.LinkedList;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import ch.alpine.extern.ArgMax;
 import ch.alpine.tensor.alg.Array;
 import ch.alpine.tensor.alg.Partition;
 import ch.alpine.tensor.alg.Range;
@@ -27,6 +28,11 @@ import ch.alpine.tensor.num.Pi;
 import ch.alpine.tensor.qty.Quantity;
 
 class UnprotectTest {
+  @Test
+  void testArgMaxEmpty() {
+    assertEquals(ArgMax.EMPTY, "asd".indexOf('j'));
+  }
+
   @Test
   void testEmptyLinkedListUnmodifiable() {
     assertThrows(UnsupportedOperationException.class, () -> Tensor.wrap(new LinkedList<>()).unmodifiable().append(RealScalar.ZERO));

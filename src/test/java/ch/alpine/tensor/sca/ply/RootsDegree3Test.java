@@ -163,7 +163,7 @@ class RootsDegree3Test {
     Tensor roots = Roots.of(coeffs);
     Map<Tensor, Long> map = Tally.of(roots);
     assertEquals((long) map.get(RealScalar.ONE), 1);
-    assertEquals((long) map.get(RealScalar.MINUS_ONE), 2);
+    assertEquals((long) map.get(RealScalar.NEGATIVE_ONE), 2);
     ScalarUnaryOperator scalarUnaryOperator = Polynomial.of(coeffs);
     Tensor tensor = roots.maps(scalarUnaryOperator);
     Chop._07.requireAllZero(tensor);

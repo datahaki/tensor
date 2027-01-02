@@ -62,7 +62,7 @@ class BSplineFunctionStringTest {
     assertEquals(bSplineFunction.apply(RealScalar.of(2)), RealScalar.of(5));
     assertEquals(bSplineFunction.apply(RealScalar.of(2.50)), RealScalar.of(2.5));
     assertEquals(bSplineFunction.apply(RealScalar.of(3)), RealScalar.of(0));
-    assertEquals(bSplineFunction.apply(RealScalar.of(3.5)), RealScalar.MINUS_ONE);
+    assertEquals(bSplineFunction.apply(RealScalar.of(3.5)), RealScalar.NEGATIVE_ONE);
     assertEquals(bSplineFunction.apply(RealScalar.of(4)), RealScalar.of(-2));
   }
 

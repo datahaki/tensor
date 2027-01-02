@@ -27,10 +27,10 @@ class WeibullDistributionTest {
     Distribution distribution = WeibullDistribution.of(1, 2);
     PDF pdf = PDF.of(distribution);
     Tolerance.CHOP.requireClose(pdf.at(RealScalar.of(3)), RealScalar.of(0.11156508007421491));
-    Tolerance.CHOP.requireClose(pdf.at(RealScalar.MINUS_ONE), RealScalar.of(0));
+    Tolerance.CHOP.requireClose(pdf.at(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     CDF cdf = CDF.of(distribution);
     Tolerance.CHOP.requireClose(cdf.p_lessEquals(RealScalar.of(3)), RealScalar.of(0.7768698398515702));
-    Tolerance.CHOP.requireClose(cdf.p_lessEquals(RealScalar.MINUS_ONE), RealScalar.of(0));
+    Tolerance.CHOP.requireClose(cdf.p_lessEquals(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     InverseCDF inverseCDF = InverseCDF.of(distribution);
     Scalar quantile = inverseCDF.quantile(RealScalar.of(0.4));
     Tolerance.CHOP.requireClose(quantile, RealScalar.of(1.0216512475319814));

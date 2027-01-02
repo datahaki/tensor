@@ -36,7 +36,7 @@ class LaguerreLTest {
 
   @Test
   void testNotSupported() {
-    assertThrows(Exception.class, () -> LaguerreL.of(RealScalar.MINUS_ONE, RealScalar.of(0.2)));
+    assertThrows(Exception.class, () -> LaguerreL.of(RealScalar.NEGATIVE_ONE, RealScalar.of(0.2)));
     assertThrows(Exception.class, () -> LaguerreL.of(Pi.VALUE, RealScalar.of(0.2)));
   }
 }

@@ -144,7 +144,7 @@ class UnitTest {
   void testKeyCollision() {
     Map<String, Scalar> map1 = new HashMap<>();
     map1.put("a", RealScalar.ONE);
-    map1.put("b", RealScalar.MINUS_ONE);
+    map1.put("b", RealScalar.NEGATIVE_ONE);
     Map<String, Scalar> map2 = new HashMap<>();
     map2.put("a", RealScalar.TWO);
     assertThrows(IllegalStateException.class, () -> Stream.concat(map1.entrySet().stream(), map2.entrySet().stream()).collect(COLLECTOR));

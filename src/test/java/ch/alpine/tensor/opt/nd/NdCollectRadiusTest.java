@@ -83,6 +83,6 @@ class NdCollectRadiusTest {
   @Test
   void testNonPositiveFail() {
     NdCenterInterface ndCenterInterface = NdCenters.VECTOR_INFINITY_NORM.apply(Array.zeros(2));
-    assertThrows(Exception.class, () -> new NdCollectRadius<>(ndCenterInterface, RealScalar.MINUS_ONE));
+    assertThrows(Exception.class, () -> new NdCollectRadius<>(ndCenterInterface, RealScalar.NEGATIVE_ONE));
   }
 }

@@ -13,7 +13,7 @@ public enum SquareWave implements ScalarUnaryOperator {
   FUNCTION;
 
   private final Mod mod = Mod.function(1);
-  private final Scalar minusOne = RealScalar.MINUS_ONE;
+  private final Scalar minusOne = RealScalar.NEGATIVE_ONE;
 
   @Override
   public Scalar apply(Scalar t) {

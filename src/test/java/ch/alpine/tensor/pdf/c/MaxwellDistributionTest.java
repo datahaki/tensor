@@ -32,12 +32,12 @@ class MaxwellDistributionTest {
         PDF.of(distribution).at(RealScalar.of(0.7)), //
         RealScalar.of(0.15393813960787467));
     assertEquals(PDF.of(distribution).at(RealScalar.of(0)), RealScalar.of(0));
-    assertEquals(PDF.of(distribution).at(RealScalar.MINUS_ONE), RealScalar.of(0));
+    assertEquals(PDF.of(distribution).at(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     Tolerance.CHOP.requireClose( //
         CDF.of(distribution).p_lessEquals(RealScalar.of(0.7)), //
         RealScalar.of(0.03809089734621629));
     Tolerance.CHOP.requireClose(CDF.of(distribution).p_lessEquals(RealScalar.of(0)), RealScalar.of(0));
-    assertEquals(CDF.of(distribution).p_lessEquals(RealScalar.MINUS_ONE), RealScalar.of(0));
+    assertEquals(CDF.of(distribution).p_lessEquals(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     Tolerance.CHOP.requireClose( //
         Mean.of(distribution), //
         RealScalar.of(2.0744998580874503));

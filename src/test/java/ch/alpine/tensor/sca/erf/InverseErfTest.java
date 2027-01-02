@@ -25,7 +25,7 @@ class InverseErfTest {
 
   @Test
   void testCorners() {
-    assertEquals(InverseErf.FUNCTION.apply(RealScalar.MINUS_ONE), DoubleScalar.NEGATIVE_INFINITY);
+    assertEquals(InverseErf.FUNCTION.apply(RealScalar.NEGATIVE_ONE), DoubleScalar.NEGATIVE_INFINITY);
     assertEquals(InverseErf.FUNCTION.apply(RealScalar.of(+1)), DoubleScalar.POSITIVE_INFINITY);
   }
 

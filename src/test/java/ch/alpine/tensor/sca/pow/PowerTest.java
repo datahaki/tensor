@@ -92,9 +92,9 @@ class PowerTest {
   @Test
   void testNegativeOne() {
     assertEquals(Power.of(-1, 0), RealScalar.ONE);
-    assertEquals(Power.of(-1, 1), RealScalar.MINUS_ONE);
+    assertEquals(Power.of(-1, 1), RealScalar.NEGATIVE_ONE);
     assertEquals(Power.of(-1, 2), RealScalar.ONE);
-    assertEquals(Power.of(-1, 3), RealScalar.MINUS_ONE);
+    assertEquals(Power.of(-1, 3), RealScalar.NEGATIVE_ONE);
   }
 
   @Test

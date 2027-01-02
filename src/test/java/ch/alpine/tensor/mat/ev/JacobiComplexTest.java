@@ -62,7 +62,7 @@ class JacobiComplexTest {
     assertEquals(det, RealScalar.of(-8));
     Tensor ns8 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.of(8))));
     assertEquals(ns8.length(), 1);
-    Tensor ns1 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.MINUS_ONE)));
+    Tensor ns1 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.NEGATIVE_ONE)));
     assertEquals(ns1.length(), 1);
     Eigensystem eigensystem = Eigensystem.ofHermitian(matrix);
     new EigensystemQ(matrix).require(eigensystem);
@@ -117,7 +117,7 @@ class JacobiComplexTest {
     assertEquals(det, RealScalar.of(-8));
     Tensor ns8 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.of(8))));
     assertEquals(ns8.length(), 1);
-    Tensor ns1 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.MINUS_ONE)));
+    Tensor ns1 = NullSpace.of(matrix.subtract(IdentityMatrix.of(2).multiply(RealScalar.NEGATIVE_ONE)));
     assertEquals(ns1.length(), 1);
     Eigensystem eigensystem = Eigensystem.ofHermitian(matrix);
     new EigensystemQ(matrix).require(eigensystem);

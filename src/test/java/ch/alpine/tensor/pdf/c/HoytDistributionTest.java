@@ -20,7 +20,7 @@ class HoytDistributionTest {
     Distribution distribution = HoytDistribution.of(0.7, 2.3);
     PDF pdf = PDF.of(distribution);
     Tolerance.CHOP.requireClose(pdf.at(RealScalar.of(0.4)), RealScalar.of(0.34219868854909263));
-    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.NEGATIVE_ONE), RealScalar.ZERO);
     assertTrue(distribution.toString().startsWith("HoytDistribution["));
   }
 

@@ -23,9 +23,9 @@ class DeBoorTest {
     Tensor knots = Tensors.empty().unmodifiable();
     Tensor control = Tensors.vector(-1).unmodifiable();
     DeBoor deBoor = Serialization.copy(DeBoor.of(LinearBinaryAverage.INSTANCE, knots, control));
-    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.MINUS_ONE);
-    assertEquals(deBoor.apply(RealScalar.of(9.25)), RealScalar.MINUS_ONE);
-    assertEquals(deBoor.apply(RealScalar.of(16)), RealScalar.MINUS_ONE);
+    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.NEGATIVE_ONE);
+    assertEquals(deBoor.apply(RealScalar.of(9.25)), RealScalar.NEGATIVE_ONE);
+    assertEquals(deBoor.apply(RealScalar.of(16)), RealScalar.NEGATIVE_ONE);
     assertEquals(deBoor.degree(), 0);
     assertEquals(deBoor.knots(), knots);
     assertEquals(deBoor.control(), control);
@@ -37,7 +37,7 @@ class DeBoorTest {
     Tensor control = Tensors.vector(-1, 3).unmodifiable();
     DeBoor deBoor = DeBoor.of(LinearBinaryAverage.INSTANCE, knots, control);
     assertEquals(deBoor.degree(), 1);
-    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.MINUS_ONE);
+    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.NEGATIVE_ONE);
     assertEquals(deBoor.apply(RealScalar.of(9.25)), RealScalar.of(0));
     assertEquals(deBoor.apply(RealScalar.of(10)), RealScalar.of(3));
   }
@@ -47,7 +47,7 @@ class DeBoorTest {
     Tensor knots = Tensors.vector(9, 11).unmodifiable();
     Tensor control = Tensors.vector(-1, 3).unmodifiable();
     DeBoor deBoor = DeBoor.of(LinearBinaryAverage.INSTANCE, knots, control);
-    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.MINUS_ONE);
+    assertEquals(deBoor.apply(RealScalar.of(9)), RealScalar.NEGATIVE_ONE);
     assertEquals(deBoor.apply(RealScalar.of(9.5)), RealScalar.of(0));
     assertEquals(deBoor.apply(RealScalar.of(10)), RealScalar.of(1));
     assertEquals(deBoor.apply(RealScalar.of(10.5)), RealScalar.of(2));
@@ -193,7 +193,7 @@ class DeBoorTest {
     assertEquals(deBoor.degree(), 3);
     assertEquals(deBoor.apply(RealScalar.of(-2)), RealScalar.of(0));
     assertEquals(deBoor.apply(RealScalar.of(-1.5)), Rational.of(1, 8));
-    assertEquals(deBoor.apply(RealScalar.MINUS_ONE), RealScalar.of(1));
+    assertEquals(deBoor.apply(RealScalar.NEGATIVE_ONE), RealScalar.of(1));
   }
 
   @Test
@@ -202,7 +202,7 @@ class DeBoorTest {
     Tensor control = Tensors.vector(0, 0, 6, 0).unmodifiable();
     DeBoor deBoor = DeBoor.of(LinearBinaryAverage.INSTANCE, knots, control);
     assertEquals(deBoor.degree(), 3);
-    assertEquals(deBoor.apply(RealScalar.MINUS_ONE), RealScalar.of(1));
+    assertEquals(deBoor.apply(RealScalar.NEGATIVE_ONE), RealScalar.of(1));
     assertEquals(deBoor.apply(Rational.of(-1, 2)), Rational.of(23, 8));
     assertEquals(deBoor.apply(RealScalar.of(0)), RealScalar.of(4));
   }

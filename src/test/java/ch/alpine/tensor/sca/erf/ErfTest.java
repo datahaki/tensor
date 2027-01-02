@@ -41,7 +41,7 @@ class ErfTest {
   @Test
   void testLimits() {
     assertEquals(Erf.FUNCTION.apply(DoubleScalar.POSITIVE_INFINITY), RealScalar.ONE);
-    assertEquals(Erf.FUNCTION.apply(DoubleScalar.NEGATIVE_INFINITY), RealScalar.MINUS_ONE);
+    assertEquals(Erf.FUNCTION.apply(DoubleScalar.NEGATIVE_INFINITY), RealScalar.NEGATIVE_ONE);
   }
 
   @Test

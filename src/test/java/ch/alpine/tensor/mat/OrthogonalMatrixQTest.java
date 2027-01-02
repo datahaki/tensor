@@ -30,7 +30,7 @@ class OrthogonalMatrixQTest {
   void testDetNegative() {
     Tensor matrix = DiagonalMatrix.of(-1, 1, 1, -1, -1);
     OrthogonalMatrixQ.INSTANCE.require(matrix);
-    assertEquals(Det.of(matrix), RealScalar.MINUS_ONE);
+    assertEquals(Det.of(matrix), RealScalar.NEGATIVE_ONE);
   }
 
   @Test

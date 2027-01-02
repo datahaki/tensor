@@ -40,7 +40,7 @@ class SubdivideTest {
 
   @Test
   void testSubdivideRev() {
-    Tensor tensor = Subdivide.of(RealScalar.MINUS_ONE, RealScalar.of(-4), 3);
+    Tensor tensor = Subdivide.of(RealScalar.NEGATIVE_ONE, RealScalar.of(-4), 3);
     Tensor result = Tensors.vector(-1, -2, -3, -4);
     assertEquals(tensor, result);
     assertEquals(tensor.toString(), result.toString());

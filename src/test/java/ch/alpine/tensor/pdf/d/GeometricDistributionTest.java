@@ -86,7 +86,7 @@ class GeometricDistributionTest {
   @Test
   void testOutside() {
     PDF pdf = PDF.of(GeometricDistribution.of(Rational.of(1, 3)));
-    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.NEGATIVE_ONE), RealScalar.ZERO);
   }
 
   @Test

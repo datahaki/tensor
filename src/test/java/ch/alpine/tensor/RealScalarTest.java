@@ -30,11 +30,11 @@ class RealScalarTest {
   void testSign() {
     assertEquals(Sign.FUNCTION.apply(RealScalar.ZERO), RealScalar.ZERO);
     assertEquals(Sign.FUNCTION.apply(RealScalar.of(+5)), RealScalar.ONE);
-    assertEquals(Sign.FUNCTION.apply(RealScalar.of(-5)), RealScalar.MINUS_ONE);
+    assertEquals(Sign.FUNCTION.apply(RealScalar.of(-5)), RealScalar.NEGATIVE_ONE);
     RealScalar r1 = (RealScalar) Rational.of(1927365481254298736L, 1927365481254298737L);
     RealScalar r2 = (RealScalar) Rational.of(1927365481254298741L, -1927365481254298739L);
     assertEquals(Sign.FUNCTION.apply(r1), RealScalar.ONE);
-    assertEquals(Sign.FUNCTION.apply(r2), RealScalar.MINUS_ONE);
+    assertEquals(Sign.FUNCTION.apply(r2), RealScalar.NEGATIVE_ONE);
   }
 
   @Test
@@ -89,7 +89,7 @@ class RealScalarTest {
 
   @Test
   void testNumberByte() {
-    assertEquals(RealScalar.MINUS_ONE.number().byteValue(), (byte) 255);
+    assertEquals(RealScalar.NEGATIVE_ONE.number().byteValue(), (byte) 255);
     assertEquals(RealScalar.of(0).number().byteValue(), (byte) 0);
     assertEquals(RealScalar.of(1).number().byteValue(), (byte) 1);
     assertEquals(RealScalar.of(128).number().byteValue(), (byte) 128);
@@ -99,8 +99,8 @@ class RealScalarTest {
 
   @Test
   void testNumberTypes() {
-    assertEquals(RealScalar.of((byte) 0xff), RealScalar.MINUS_ONE);
-    assertEquals(RealScalar.of((short) 0xffff), RealScalar.MINUS_ONE);
+    assertEquals(RealScalar.of((byte) 0xff), RealScalar.NEGATIVE_ONE);
+    assertEquals(RealScalar.of((short) 0xffff), RealScalar.NEGATIVE_ONE);
   }
 
   @Test

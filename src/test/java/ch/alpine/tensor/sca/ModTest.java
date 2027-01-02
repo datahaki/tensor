@@ -30,8 +30,8 @@ class ModTest {
   void testOffset() {
     Mod mod = Mod.function(4, -2);
     assertEquals(mod.apply(RealScalar.ONE), RealScalar.ONE);
-    assertEquals(mod.apply(RealScalar.MINUS_ONE), RealScalar.MINUS_ONE);
-    assertEquals(mod.apply(RealScalar.of(3)), RealScalar.MINUS_ONE);
+    assertEquals(mod.apply(RealScalar.NEGATIVE_ONE), RealScalar.NEGATIVE_ONE);
+    assertEquals(mod.apply(RealScalar.of(3)), RealScalar.NEGATIVE_ONE);
     assertEquals(mod.apply(RealScalar.of(2)), RealScalar.of(-2));
     assertEquals(mod.apply(RealScalar.of(-2)), RealScalar.of(-2));
   }
@@ -40,7 +40,7 @@ class ModTest {
   void testPi() {
     Mod mod = Mod.function(2 * Math.PI, -Math.PI);
     assertEquals(mod.apply(RealScalar.ONE), RealScalar.ONE);
-    assertEquals(mod.apply(RealScalar.MINUS_ONE), RealScalar.MINUS_ONE);
+    assertEquals(mod.apply(RealScalar.NEGATIVE_ONE), RealScalar.NEGATIVE_ONE);
     assertEquals(mod.apply(RealScalar.of(3)), RealScalar.of(3));
     assertEquals(mod.apply(RealScalar.of(2)), RealScalar.of(2));
     assertEquals(mod.apply(RealScalar.of(-2)), RealScalar.of(-2));

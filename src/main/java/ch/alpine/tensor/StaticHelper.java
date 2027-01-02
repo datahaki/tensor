@@ -67,7 +67,7 @@ enum StaticHelper {
   }
 
   public static final Scalar[] SIGN = { //
-      RealScalar.MINUS_ONE, // -1
+      RealScalar.NEGATIVE_ONE, // -1
       RealScalar.ZERO, // 0
       RealScalar.ONE }; // +1
   // ---

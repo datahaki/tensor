@@ -24,7 +24,7 @@ class PiTest {
     Scalar sin_pi = Sin.FUNCTION.apply(pi);
     Scalar cos_pi = Cos.FUNCTION.apply(pi);
     Chop._40.requireClose(sin_pi, RealScalar.ZERO);
-    Chop._40.requireClose(cos_pi, RealScalar.MINUS_ONE);
+    Chop._40.requireClose(cos_pi, RealScalar.NEGATIVE_ONE);
   }
 
   @Test

@@ -26,8 +26,8 @@ class TensorTest {
   void testWrapNullFail() {
     assertThrows(NullPointerException.class, () -> Tensor.wrap((List<Tensor>) null));
     assertThrows(NullPointerException.class, () -> Tensor.wrap((Tensor[]) null));
-    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.MINUS_ONE, null));
-    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.MINUS_ONE, null, Pi.VALUE));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.NEGATIVE_ONE, null));
+    assertThrows(NullPointerException.class, () -> Tensor.wrap(RealScalar.NEGATIVE_ONE, null, Pi.VALUE));
   }
 
   @Test

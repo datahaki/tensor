@@ -38,7 +38,7 @@ class WienerProcessTest {
     RandomFunction randomFunction = RandomFunction.of(WienerProcess.of(0, 0));
     randomFunction.evaluate(RealScalar.ZERO);
     randomFunction.evaluate(RealScalar.ONE);
-    assertThrows(Exception.class, () -> randomFunction.evaluate(RealScalar.MINUS_ONE));
+    assertThrows(Exception.class, () -> randomFunction.evaluate(RealScalar.NEGATIVE_ONE));
   }
 
   @Test

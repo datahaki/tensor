@@ -16,7 +16,7 @@ class SoftThresholdTest {
   void testSimple() {
     ScalarUnaryOperator deadzone = Serialization.copy(SoftThreshold.of(Clips.interval(-2, 1)));
     assertEquals(deadzone.apply(RealScalar.of(3)), RealScalar.of(2));
-    assertEquals(deadzone.apply(RealScalar.of(-3)), RealScalar.MINUS_ONE);
+    assertEquals(deadzone.apply(RealScalar.of(-3)), RealScalar.NEGATIVE_ONE);
     assertEquals(deadzone.apply(RealScalar.of(-2)), RealScalar.of(0));
     assertEquals(deadzone.apply(RealScalar.of(0)), RealScalar.of(0));
     assertEquals(deadzone.apply(RealScalar.of(0.5)), RealScalar.of(0));

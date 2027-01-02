@@ -27,7 +27,7 @@ class ShiftedGompertzDistributionTest {
     Distribution distribution = ShiftedGompertzDistribution.of(2, 3);
     PDF pdf = PDF.of(distribution);
     Tolerance.CHOP.requireClose(pdf.at(RealScalar.of(0.3)), RealScalar.of(0.49789976922337764));
-    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.NEGATIVE_ONE), RealScalar.ZERO);
     CDF cdf = CDF.of(distribution);
     Tolerance.CHOP.requireClose(cdf.p_lessThan(RealScalar.of(1.3)), RealScalar.of(0.7408202479584333));
     assertEquals(cdf.p_lessThan(RealScalar.of(-1.3)), RealScalar.ZERO);

@@ -53,7 +53,7 @@ class BinomialDistributionTest {
       prob = prob.add(pdf.at(RealScalar.of(c)));
     assertTrue(IntegerQ.of(prob));
     assertEquals(prob, RealScalar.ONE);
-    assertEquals(pdf.at(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(pdf.at(RealScalar.NEGATIVE_ONE), RealScalar.ZERO);
     assertEquals(pdf.at(RealScalar.of(11)), RealScalar.ZERO);
     assertEquals(pdf.at(RealScalar.of(12)), RealScalar.ZERO);
   }

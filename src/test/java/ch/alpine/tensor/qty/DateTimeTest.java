@@ -82,7 +82,7 @@ class DateTimeTest {
     assertInstanceOf(Quantity.class, scalar2);
     assertEquals(dt1.add(scalar2), dt2);
     assertThrows(Exception.class, dt1::negate);
-    assertThrows(Exception.class, () -> dt1.multiply(RealScalar.MINUS_ONE));
+    assertThrows(Exception.class, () -> dt1.multiply(RealScalar.NEGATIVE_ONE));
     assertThrows(Exception.class, () -> dt1.subtract(Rational.HALF));
     assertEquals(dt2.subtract(dt1.multiply(RealScalar.of(1))), scalar2);
     Clip clip = Clips.interval(dt1, dt2);

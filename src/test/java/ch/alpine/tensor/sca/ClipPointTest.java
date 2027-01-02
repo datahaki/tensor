@@ -31,7 +31,7 @@ class ClipPointTest {
   @Test
   void testRescaleZeroWidth() {
     Clip clip = Clips.interval(2, 2);
-    assertEquals(clip.rescale(RealScalar.MINUS_ONE), RealScalar.ZERO);
+    assertEquals(clip.rescale(RealScalar.NEGATIVE_ONE), RealScalar.ZERO);
     assertEquals(clip.rescale(RealScalar.ZERO), RealScalar.ZERO);
     assertEquals(clip.rescale(RealScalar.of(2)), RealScalar.ZERO);
     assertEquals(clip.rescale(RealScalar.of(4)), RealScalar.ZERO);

@@ -40,7 +40,7 @@ public enum HaarWaveletTransform implements DiscreteFourierTransform {
     }
 
     private final Tensor PP = Tensors.of(Tensors.of(RealScalar.ONE), Tensors.of(RealScalar.ONE));
-    private final Tensor PN = Tensors.of(Tensors.of(RealScalar.ONE), Tensors.of(RealScalar.MINUS_ONE));
+    private final Tensor PN = Tensors.of(Tensors.of(RealScalar.ONE), Tensors.of(RealScalar.NEGATIVE_ONE));
 
     @Override
     public Tensor matrix(int n) {

@@ -32,12 +32,12 @@ class RayleighDistributionTest {
         PDF.of(distribution).at(RealScalar.of(0.7)), //
         RealScalar.of(0.3583038580505363));
     assertEquals(PDF.of(distribution).at(RealScalar.of(0)), RealScalar.of(0));
-    assertEquals(PDF.of(distribution).at(RealScalar.MINUS_ONE), RealScalar.of(0));
+    assertEquals(PDF.of(distribution).at(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     Tolerance.CHOP.requireClose( //
         CDF.of(distribution).p_lessEquals(RealScalar.of(0.7)), //
         RealScalar.of(0.13495211413513364));
     assertEquals(CDF.of(distribution).p_lessEquals(RealScalar.of(0)), RealScalar.of(0));
-    assertEquals(CDF.of(distribution).p_lessEquals(RealScalar.MINUS_ONE), RealScalar.of(0));
+    assertEquals(CDF.of(distribution).p_lessEquals(RealScalar.NEGATIVE_ONE), RealScalar.of(0));
     Tolerance.CHOP.requireClose( //
         Mean.of(distribution), //
         RealScalar.of(1.6293083785101503));
