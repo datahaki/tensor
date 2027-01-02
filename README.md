@@ -1,4 +1,4 @@
-![alpine_877](https://user-images.githubusercontent.com/4012178/116814864-1b1a1580-ab5b-11eb-97e6-1441af4ececa.png)
+![alpine_header](src/test/resources/img/alpine_header.jpg)
 
 # ch.alpine.tensor
 
@@ -25,25 +25,25 @@ Diverse projects rely on the tensor library:
 <tr>
 <td>
 
-![usecase_amodeus](src/test/resources/info/img/usecase_amodeus.png)
+![usecase_amodeus](src/test/resources/img/usecase_amodeus.png)
 
 Mobility-on-Demand
 
 <td>
 
-![usecase_swisstrolley](https://user-images.githubusercontent.com/4012178/35968228-88547e90-0cc3-11e8-978d-4f822515156f.png)
+![usecase_swisstrolley](src/test/resources/img/usecase_swisstrolley.png)
 
 *SwissTrolley+*
 
 <td>
 
-![usecase_motionplan](https://user-images.githubusercontent.com/4012178/35968244-96577dee-0cc3-11e8-80a1-b38691e863af.png)
+![usecase_motionplan](src/test/resources/img/usecase_motionplan.png)
 
 Motion Planning
 
 <td>
 
-![usecase_gokart](https://user-images.githubusercontent.com/4012178/35968269-a92a3b46-0cc3-11e8-8d5e-1276762cdc36.png)
+![usecase_gokart](src/test/resources/img/usecase_gokart.png)
 
 Autonomous Gokart
 
@@ -64,6 +64,8 @@ Autonomous Gokart
 * parametric functions `LinearInterpolation`, `BSplineFunction`
 * window functions: Gaussian, Hamming, Hann, Blackman, ...
 * spectral analysis: `Fourier`, `SpectrogramArray`
+* permutation groups
+* elliptic curves
 * import from and export to `Mathematica`, `CSV`, and image files
 
 ## 📸 Gallery
@@ -72,25 +74,25 @@ Autonomous Gokart
 <tr>
 <td>
 
-![gammademo](https://user-images.githubusercontent.com/4012178/28755698-bdb96546-7560-11e7-88d5-2d143e155e75.png)
+![compute_gamma](src/test/resources/img/compute_gamma.png)
 
 Gamma function
 
 <td>
 
-![inversetrigdemo2](https://user-images.githubusercontent.com/4012178/28755697-bdb72d58-7560-11e7-8a70-3ef9d82ff48c.png)
+![compute_trigonometry](src/test/resources/img/compute_trigonometry.png)
 
 Trigonometry
 
 <td>
 
-![mandelbulbdemo](https://user-images.githubusercontent.com/4012178/28755696-bd98789a-7560-11e7-8ebc-001c37f0a4fd.png)
+![compute_nylander](src/test/resources/img/compute_nylander.png)
 
 Nylander's formula
 
 <td>
 
-![newtondemo](https://user-images.githubusercontent.com/4012178/35206180-22bed070-ff3b-11e7-8def-407345e3693e.png)
+![compute_newton](src/test/resources/img/compute_newton.png)
 
 Newton's method
 
@@ -273,13 +275,13 @@ Distance-based queries for point sets in Euclidean space
 <tr>
 <td>
 
-![image](https://user-images.githubusercontent.com/4012178/138601155-8324ff52-6de5-41ee-bd5e-726653404b6b.png)
+![ndtree_knearest](src/test/resources/img/ndtree_knearest.png)
 
 k-nearest neighbors
 
 <td>
 
-![image](https://user-images.githubusercontent.com/4012178/138601071-1ebde233-fea9-43a9-9c15-6d38438fc28e.png)
+![ndtree_radius](src/test/resources/img/ndtree_radius.png)
 
 radius search
 
@@ -290,8 +292,8 @@ radius search
 
 Predefined color gradients
 
-![colordatagradients](https://user-images.githubusercontent.com/4012178/200159589-0caea718-f361-4aba-9f4f-004e91cba40f.png)
+![colordata_gradients](src/test/resources/img/colordata_gradients.png)
 
 Predefined color lists
 
-![colordatalists](https://user-images.githubusercontent.com/4012178/42363765-095692fe-80f9-11e8-8376-3e1364937536.png)
+![colordata_lists](src/test/resources/img/colordata_lists.png)
